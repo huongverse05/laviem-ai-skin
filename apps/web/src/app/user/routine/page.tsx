@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { UserPrescribedRoutine, type PrescribedRoutineData } from "@/components/user-prescribed-routine";
 import { LogoMark } from "@/components/site-header";
-import { Home, Store, ArrowLeft, RefreshCw, Stethoscope, Clock, CheckCircle2 } from "lucide-react";
+import { Home, ShoppingBag, ArrowLeft, RefreshCw, Stethoscope, Clock, CheckCircle2 } from "lucide-react";
 import { INITIAL_SHOPEE_PRODUCTS } from "@/app/shop/page";
 import { prescribedRoutineFromCases, type CatalogProduct, type ClinicalCaseRecord } from "@/lib/prescribed-routine";
 
@@ -116,7 +116,7 @@ export default function UserRoutinePage() {
               <LogoMark className="size-8 transition group-hover:scale-105" />
               <div className="flex flex-col">
                 <span className="font-serif text-lg font-bold tracking-tight text-[#191B19]">
-                  SkinSense
+                  LAVIEM
                 </span>
                 <span className="text-[11px] font-medium text-[#5C605C]">
                   Hồ Sơ Điều Trị & Phác Đồ Bác Sĩ Kê
@@ -127,16 +127,16 @@ export default function UserRoutinePage() {
 
           <div className="flex items-center gap-2">
             <Link
-              href="/shop"
-              className="flex items-center gap-1.5 rounded-xl border border-[#D8D4CA] bg-[#F6F4EF] px-3.5 py-1.5 text-xs font-bold text-[#C2410C] hover:bg-white transition"
+              href="/products"
+              className="flex items-center gap-1.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-400 hover:bg-emerald-600 hover:text-white transition"
             >
-              <Store className="size-3.5" />
-              <span>Xem Gian Hàng Shop</span>
+              <ShoppingBag className="size-3.5" />
+              <span>Mua Dược Mỹ Phẩm</span>
             </Link>
 
             <Link
               href="/app"
-              className="flex items-center gap-1.5 rounded-xl border border-[#D8D4CA] bg-[#F6F4EF] px-3.5 py-1.5 text-xs font-semibold text-[#5C605C] hover:text-[#191B19] transition"
+              className="flex items-center gap-1.5 rounded-xl border border-border bg-card px-3.5 py-1.5 text-xs font-semibold text-muted-foreground hover:text-foreground transition"
             >
               <Home className="size-3.5" />
               <span>Trang chủ (Soi da)</span>

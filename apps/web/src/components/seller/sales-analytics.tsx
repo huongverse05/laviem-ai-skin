@@ -71,7 +71,7 @@ export function SalesAnalytics() {
 
         <Card className="border-border/80">
           <CardContent className="p-5">
-            <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Phí Sàn SkinSense (5%)</p>
+            <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Phí Sàn LAVIEM (5%)</p>
             <p className="text-2xl font-bold text-destructive pt-1">-{formatVnd(analyticsData.platformFee)}</p>
             <p className="text-[11px] text-muted-foreground pt-1">Phí duy trì kênh bán hàng & vận hành</p>
           </CardContent>

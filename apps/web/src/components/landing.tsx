@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
 import { AuthModal } from "@/components/auth-modal";
 import { GoogleOAuthButton } from "@/components/google-oauth-button";
+import { HeroAiFace } from "@/components/hero-ai-face";
 import { ParticleFaceSlot } from "@/components/face/particle-face-loader";
 import { LocaleSwitch } from "@/components/locale-switch";
 import { CanvasIcon, SiteHeader } from "@/components/site-header";
@@ -39,19 +40,20 @@ export function Landing() {
   const navLinks = [
     ["#how", t("navHow")],
     ["#ai", t("navAi")],
+    ["/products", t("navProducts")],
     ["#faq", t("navFaq")],
     ["#trust", t("navPrivacy")],
   ];
 
   return (
     <>
-      <section className="relative flex h-[844px] flex-col md:h-[900px]">
+      <section className="relative flex min-h-[844px] flex-col overflow-hidden md:min-h-[880px]">
         <div
           className="absolute inset-0"
           aria-hidden
           style={{
             background:
-              "radial-gradient(38% 46% at 60% 22%, color-mix(in oklab, var(--photo-c) 55%, transparent), transparent 70%), radial-gradient(70% 65% at 25% 85%, var(--photo-a), transparent 75%), linear-gradient(180deg, var(--photo-b), var(--background))",
+              "radial-gradient(48% 55% at 72% 38%, rgba(16, 185, 129, 0.14), transparent 70%), radial-gradient(50% 60% at 18% 82%, var(--photo-a), transparent 75%), linear-gradient(180deg, var(--photo-b), var(--background))",
           }}
         />
         <div
@@ -59,22 +61,44 @@ export function Landing() {
           aria-hidden
           style={{
             background:
-              "linear-gradient(180deg, color-mix(in oklab, var(--background) 40%, transparent), color-mix(in oklab, var(--background) 12%, transparent) 45%, var(--background))",
+              "linear-gradient(180deg, color-mix(in oklab, var(--background) 32%, transparent), color-mix(in oklab, var(--background) 10%, transparent) 45%, var(--background))",
           }}
         />
         <SiteHeader
           drawMark
           nav={
             <nav className="hidden items-center justify-center gap-7 text-sm font-light lg:flex">
-              {navLinks.map(([href, label]) => (
-                <a key={href} href={href} className="flex min-h-11 items-center hover:text-muted-foreground">
-                  {label}
-                </a>
-              ))}
+              {navLinks.map(([href, label]) =>
+                href.startsWith("/") ? (
+                  <Link
+                    key={href}
+                    href={href}
+                    className="flex min-h-11 items-center gap-1.5 px-3 py-1 rounded-full font-medium text-emerald-950 bg-emerald-900/8 hover:bg-emerald-900/14 dark:text-emerald-300 dark:bg-emerald-500/15 dark:hover:bg-emerald-500/20 transition shadow-2xs"
+                  >
+                    <ShoppingBag className="size-4 text-emerald-900 dark:text-emerald-400" />
+                    <span>{label}</span>
+                    <span className="rounded-full bg-emerald-900 dark:bg-emerald-600 px-1.5 py-0.2 text-[9px] font-bold text-white uppercase tracking-wider">
+                      Mall
+                    </span>
+                  </Link>
+                ) : (
+                  <a key={href} href={href} className="flex min-h-11 items-center hover:text-muted-foreground transition">
+                    {label}
+                  </a>
+                )
+              )}
             </nav>
           }
         >
           <div className="flex items-center gap-2.5 justify-self-end md:gap-3">
+            <Link
+              href="/products"
+              className="flex h-10 items-center justify-center gap-1.5 rounded-lg border border-emerald-900/20 bg-emerald-900/8 px-3 text-xs font-semibold text-emerald-950 hover:bg-emerald-900/14 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300 dark:hover:bg-emerald-500/20 transition shadow-2xs cursor-pointer whitespace-nowrap"
+              title="Mua sắm Dược mỹ phẩm chính hãng"
+            >
+              <ShoppingBag className="size-3.5 text-emerald-900 dark:text-emerald-400" />
+              <span>{t("navProducts")}</span>
+            </Link>
             {/* PhoneLanding has no switch: the phone locale comes from Accept-Language (i18n/request.ts). */}
             <span className="hidden md:block">
               <LocaleSwitch />
@@ -87,44 +111,91 @@ export function Landing() {
           </div>
         </SiteHeader>
 
-        <div className="relative mt-auto flex flex-col gap-[22px] px-6 pb-9 md:mt-0 md:items-center md:gap-[26px] md:px-24 md:pt-[130px] md:pb-0 md:text-center">
-          <h1 className="font-display text-[40px] leading-[1.14] font-light tracking-[0.01em] uppercase text-balance md:max-w-[1080px] md:text-[clamp(36px,5.2vw,74px)]">
-            {t("headline")}
-          </h1>
-          <p className="text-base font-light leading-[1.6] text-pretty md:max-w-[560px] md:text-lg">{t("subtitle")}</p>
-          
-          <div id="cta" className="flex flex-col gap-4 w-full md:items-center">
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center justify-center flex-wrap w-full max-w-2xl">
-              <GoogleOAuthButton
-                className="flex h-[54px] w-full sm:w-auto items-center justify-center gap-2.5 rounded-xl border border-foreground/30 bg-card/90 px-6 text-[15px] font-semibold text-foreground shadow-md backdrop-blur-xs transition hover:scale-[1.02] hover:border-foreground active:scale-[0.98] cursor-pointer"
-                label={t("signInGoogle")}
-              />
-              <AuthModal
-                defaultTab="doctor-approval"
-                autoOpenApplyParam="doctor"
-                triggerLabel={locale === "vi" ? "Bác sĩ: Gửi hồ sơ duyệt" : "Doctor registration"}
-                triggerClassName="flex h-[54px] w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-emerald-600/40 bg-emerald-500/10 px-6 text-[15px] font-semibold text-emerald-800 dark:text-emerald-300 transition hover:border-emerald-600 hover:bg-emerald-500/20 cursor-pointer shadow-md"
-              />
-              <AuthModal
-                defaultTab="shop-approval"
-                autoOpenApplyParam="shop"
-                triggerLabel={locale === "vi" ? "Gian hàng: Gửi hồ sơ mở shop" : "Store registration"}
-                triggerClassName="flex h-[54px] w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-amber-600/40 bg-amber-500/10 px-6 text-[15px] font-semibold text-amber-800 dark:text-amber-300 transition hover:border-amber-600 hover:bg-amber-500/20 cursor-pointer shadow-md"
-              />
-              <Link
-                href="/products"
-                className="flex h-[52px] w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#2D5A43] px-6 text-[15px] font-semibold text-white shadow-sm transition hover:bg-[#234835] active:scale-[0.98] cursor-pointer"
-              >
-                <ShoppingBag className="size-4 shrink-0" strokeWidth={1.75} aria-hidden />
-                <span>{locale === "vi" ? "Sàn Dược Mỹ Phẩm" : "Skincare store"}</span>
-              </Link>
+        {/* Split 2-Column Editorial Hero: Copy & CTAs on Left, Animated 3D AI Woman Face on Right */}
+        <div className="relative mx-auto my-auto grid w-full max-w-[1360px] grid-cols-1 items-center gap-10 px-6 pt-6 pb-16 lg:grid-cols-12 lg:gap-12 lg:px-14 lg:py-12">
+          <div className="flex flex-col items-start gap-6 text-left lg:col-span-6">
+            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-900/20 bg-emerald-900/8 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-emerald-950 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300 backdrop-blur-xs">
+              <span className="size-2 rounded-full bg-emerald-800 dark:bg-emerald-500 animate-pulse" />
+              <span>{locale === "vi" ? "LAVIEM AI • Chẩn Đoán Da Liễu 3D" : "LAVIEM AI • 3D Clinical Dermatology"}</span>
+            </div>
+
+            <h1 className="font-display text-[40px] leading-[1.1] font-light tracking-[0.01em] text-balance text-foreground sm:text-[52px] lg:text-[clamp(44px,4.2vw,66px)]">
+              {t("headline")}
+            </h1>
+
+            <p className="max-w-[540px] text-[15.5px] font-light leading-[1.65] text-muted-foreground text-pretty sm:text-[17px]">
+              {t("subtitle")}
+            </p>
+
+            {/* Primary & Partner CTAs cleanly structured */}
+            <div id="cta" className="flex w-full flex-col gap-3.5 pt-1">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                <GoogleOAuthButton
+                  className="flex h-[54px] w-full sm:w-auto items-center justify-center gap-2.5 rounded-xl bg-primary px-7 text-[15px] font-semibold text-primary-foreground shadow-lg transition hover:opacity-90 active:scale-[0.98] cursor-pointer"
+                  label={t("signInGoogle")}
+                />
+                <Link
+                  href="/products"
+                  className="flex h-[54px] w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-emerald-900/25 bg-emerald-900/8 px-6 text-[15px] font-semibold text-emerald-950 backdrop-blur-xs transition hover:bg-emerald-900 hover:text-white dark:border-emerald-500/40 dark:bg-emerald-500/12 dark:text-emerald-300 dark:hover:bg-emerald-600 dark:hover:text-white active:scale-[0.98] cursor-pointer"
+                >
+                  <ShoppingBag className="size-4 shrink-0" strokeWidth={1.75} aria-hidden />
+                  <span>{locale === "vi" ? "Sàn Dược Mỹ Phẩm" : "Skincare store"}</span>
+                </Link>
+              </div>
+
+              <div className="flex flex-col gap-2 pt-1.5">
+                <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
+                  {locale === "vi" ? "Dành cho Đối tác & Chuyên gia" : "For Clinical & Store Partners"}
+                </span>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <AuthModal
+                    defaultTab="doctor-approval"
+                    autoOpenApplyParam="doctor"
+                    triggerLabel={locale === "vi" ? "Bác sĩ: Gửi hồ sơ duyệt" : "Doctor registration"}
+                    triggerClassName="flex h-11 items-center justify-center gap-2 rounded-xl border border-emerald-900/20 bg-card/85 px-4 text-[13px] font-medium text-foreground shadow-2xs backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-900/45 hover:bg-emerald-900/6 dark:border-emerald-500/25 dark:bg-card/75 dark:hover:border-emerald-500/60 dark:hover:bg-emerald-500/10 cursor-pointer"
+                  />
+                  <AuthModal
+                    defaultTab="shop-approval"
+                    autoOpenApplyParam="shop"
+                    triggerLabel={locale === "vi" ? "Gian hàng: Gửi hồ sơ mở shop" : "Store registration"}
+                    triggerClassName="flex h-11 items-center justify-center gap-2 rounded-xl border border-emerald-900/20 bg-card/85 px-4 text-[13px] font-medium text-foreground shadow-2xs backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-900/45 hover:bg-emerald-900/6 dark:border-emerald-500/25 dark:bg-card/75 dark:hover:border-emerald-500/60 dark:hover:bg-emerald-500/10 cursor-pointer"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Clean Clinical Trust Strip */}
+            <div className="mt-2 grid w-full max-w-[520px] grid-cols-3 gap-4 border-t border-border/80 pt-5">
+              <div>
+                <p className="font-display text-2xl font-light text-foreground">5</p>
+                <p className="text-[11.5px] font-light text-muted-foreground">
+                  {locale === "vi" ? "Phân vùng da mặt" : "Clinical face zones"}
+                </p>
+              </div>
+              <div>
+                <p className="font-display text-2xl font-light text-emerald-900 dark:text-emerald-400">3D AI</p>
+                <p className="text-[11.5px] font-light text-muted-foreground">
+                  {locale === "vi" ? "Quét mụn & mẩn đỏ" : "Acne & redness scan"}
+                </p>
+              </div>
+              <div>
+                <p className="font-display text-2xl font-light text-foreground">100%</p>
+                <p className="text-[11.5px] font-light text-muted-foreground">
+                  {locale === "vi" ? "Dược mỹ phẩm chuẩn" : "Verified skincare"}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-1 text-[11.5px] tracking-[0.06em] uppercase text-muted-foreground">
+              <span>{t("finePrint")}</span>
+              <a href={APK_URL} className="flex min-h-9 items-center text-foreground hover:text-emerald-900 dark:hover:text-emerald-400 transition">
+                {t("downloadAndroid")} →
+              </a>
             </div>
           </div>
-          <div className="flex flex-col gap-0.5 text-[11.5px] tracking-[0.06em] uppercase md:flex-row md:items-center md:gap-6 md:text-xs md:tracking-[0.08em]">
-            <span>{t("finePrint")}</span>
-            <a href={APK_URL} className="flex min-h-11 items-center">
-              {t("downloadAndroid")} →
-            </a>
+
+          <div className="lg:col-span-6">
+            <HeroAiFace locale={locale} />
           </div>
         </div>
       </section>
@@ -273,23 +344,29 @@ export function Landing() {
           <AuthModal
             defaultTab="doctor-approval"
             triggerLabel={locale === "vi" ? "Bác sĩ: Gửi hồ sơ duyệt" : "Doctor registration"}
-            triggerClassName="flex h-[52px] items-center justify-center gap-2 rounded-lg border border-emerald-600/40 bg-emerald-500/10 px-6 text-[15px] font-semibold text-emerald-800 dark:text-emerald-300 transition hover:border-emerald-600 hover:bg-emerald-500/20 cursor-pointer"
+            triggerClassName="flex h-[52px] items-center justify-center gap-2 rounded-xl border border-emerald-900/20 bg-card/85 px-6 text-[14.5px] font-medium text-foreground backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-900/45 hover:bg-emerald-900/6 dark:border-emerald-500/30 dark:bg-card/80 dark:hover:border-emerald-500/60 dark:hover:bg-emerald-500/10 cursor-pointer"
           />
           <AuthModal
             defaultTab="shop-approval"
             triggerLabel={locale === "vi" ? "Gian hàng: Gửi hồ sơ mở shop" : "Store registration"}
-            triggerClassName="flex h-[52px] items-center justify-center gap-2 rounded-lg border border-amber-600/40 bg-amber-500/10 px-6 text-[15px] font-semibold text-amber-800 dark:text-amber-300 transition hover:border-amber-600 hover:bg-amber-500/20 cursor-pointer"
+            triggerClassName="flex h-[52px] items-center justify-center gap-2 rounded-xl border border-emerald-900/20 bg-card/85 px-6 text-[14.5px] font-medium text-foreground backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-900/45 hover:bg-emerald-900/6 dark:border-emerald-500/30 dark:bg-card/80 dark:hover:border-emerald-500/60 dark:hover:bg-emerald-500/10 cursor-pointer"
           />
         </div>
       </section>
 
       <footer className="flex flex-col border-t border-border px-6 pt-5 pb-3 text-[13px] font-light md:h-[88px] md:flex-row md:items-center md:justify-between md:px-14 md:py-0">
-        <span className="text-muted-foreground">© SkinSense</span>
+        <span className="text-muted-foreground">© LAVIEM</span>
         <span className="flex flex-col md:flex-row md:gap-6">
-          <a href={APK_URL} className="flex min-h-11 items-center">
+          <Link href="/shop" className="flex min-h-11 items-center text-muted-foreground hover:text-foreground transition">
+            {locale === "vi" ? "Kênh Người Bán" : "Seller channel"}
+          </Link>
+          <Link href="/specialist" className="-mt-2 flex min-h-11 items-center text-muted-foreground hover:text-foreground transition md:mt-0">
+            {locale === "vi" ? "Cổng Bác Sĩ" : "Doctor portal"}
+          </Link>
+          <a href={APK_URL} className="-mt-2 flex min-h-11 items-center text-muted-foreground hover:text-foreground transition md:mt-0">
             {t("downloadAndroid")}
           </a>
-          <Link href="/privacy" className="-mt-2 flex min-h-11 items-center md:mt-0">
+          <Link href="/privacy" className="-mt-2 flex min-h-11 items-center text-muted-foreground hover:text-foreground transition md:mt-0">
             {t("privacyPolicy")}
           </Link>
         </span>

@@ -33,6 +33,8 @@ import { toast } from "sonner";
 import { SafeProductImage } from "@/components/safe-product-image";
 import { LogoMark } from "@/components/site-header";
 import { INITIAL_SHOPEE_PRODUCTS, ShopeeProduct } from "@/app/shop/page";
+import { useLocale } from "next-intl";
+import { LocaleSwitch } from "@/components/locale-switch";
 
 // ============================================================================
 // 1. CẤU HÌNH SHOP & MÃ QR MOMO CỐ ĐỊNH CHO TỪNG GIAN HÀNG ("MỖI SHOP 1 MÃ CỐ ĐỊNH")
@@ -56,7 +58,7 @@ export const SHOP_MOMO_PROFILES: Record<string, ShopMoMoProfile> = {
     momoReceiver: "L'OREAL VIETNAM - LA ROCHE-POSAY",
     momoPhone: "0901 234 567",
     momoCode: "DEMO-LRP",
-    badge: "SkinSense Mall chính hãng",
+    badge: "LAVIEM Mall chính hãng",
     address: "Tòa nhà L'Oreal, Quận 1, TP. Hồ Chí Minh",
   },
   "CeraVe": {
@@ -66,7 +68,7 @@ export const SHOP_MOMO_PROFILES: Record<string, ShopMoMoProfile> = {
     momoReceiver: "CERAVE OFFICIAL STORE VN",
     momoPhone: "0902 345 678",
     momoCode: "DEMO-CERAVE",
-    badge: "SkinSense Mall chính hãng",
+    badge: "LAVIEM Mall chính hãng",
     address: "Tòa nhà CentrePoint, Quận Phú Nhuận, TP. HCM",
   },
   "Paula's Choice": {
@@ -76,7 +78,7 @@ export const SHOP_MOMO_PROFILES: Record<string, ShopMoMoProfile> = {
     momoReceiver: "PAULA CHOICE VN CO., LTD",
     momoPhone: "0903 456 789",
     momoCode: "DEMO-PAULA",
-    badge: "SkinSense Mall chính hãng",
+    badge: "LAVIEM Mall chính hãng",
     address: "Phường Thảo Điền, TP. Thủ Đức, TP. HCM",
   },
   "Skin1004": {
@@ -86,7 +88,7 @@ export const SHOP_MOMO_PROFILES: Record<string, ShopMoMoProfile> = {
     momoReceiver: "SKIN1004 VIETNAM STORE",
     momoPhone: "0905 678 901",
     momoCode: "DEMO-SKIN1004",
-    badge: "SkinSense Mall chính hãng",
+    badge: "LAVIEM Mall chính hãng",
     address: "Phường 2, Quận Tân Bình, TP. HCM",
   },
   "The Ordinary": {
@@ -96,7 +98,7 @@ export const SHOP_MOMO_PROFILES: Record<string, ShopMoMoProfile> = {
     momoReceiver: "DECIEM BEAUTY VIETNAM",
     momoPhone: "0906 789 012",
     momoCode: "DEMO-TO",
-    badge: "SkinSense Mall chính hãng",
+    badge: "LAVIEM Mall chính hãng",
     address: "Tòa nhà Bitexco, Quận 1, TP. HCM",
   },
   "Anua": {
@@ -106,7 +108,7 @@ export const SHOP_MOMO_PROFILES: Record<string, ShopMoMoProfile> = {
     momoReceiver: "ANUA KOREA & VIETNAM",
     momoPhone: "0907 890 123",
     momoCode: "DEMO-ANUA",
-    badge: "SkinSense Mall chính hãng",
+    badge: "LAVIEM Mall chính hãng",
     address: "Quận Hoàn Kiếm, Hà Nội",
   },
   "Dear Klairs": {
@@ -116,7 +118,7 @@ export const SHOP_MOMO_PROFILES: Record<string, ShopMoMoProfile> = {
     momoReceiver: "KLAIRS OFFICIAL VIETNAM",
     momoPhone: "0908 901 234",
     momoCode: "DEMO-KLAIRS",
-    badge: "SkinSense Mall chính hãng",
+    badge: "LAVIEM Mall chính hãng",
     address: "Phường Đa Kao, Quận 1, TP. HCM",
   },
   "COSRX": {
@@ -126,17 +128,17 @@ export const SHOP_MOMO_PROFILES: Record<string, ShopMoMoProfile> = {
     momoReceiver: "COSRX VIETNAM STORE",
     momoPhone: "0909 012 345",
     momoCode: "DEMO-COSRX",
-    badge: "SkinSense Mall chính hãng",
+    badge: "LAVIEM Mall chính hãng",
     address: "Quận Cầu Giấy, Hà Nội",
   },
   default: {
     shopId: "shop_skinsense",
-    shopName: "SkinSense Official Medical Mall",
-    brand: "SkinSense",
-    momoReceiver: "SKINSENSE CLINIC & PHARMACY",
+    shopName: "LAVIEM Official Medical Mall",
+    brand: "LAVIEM",
+    momoReceiver: "LAVIEM CLINIC & PHARMACY",
     momoPhone: "0901 888 999",
-    momoCode: "DEMO-SKINSENSE",
-    badge: "SkinSense Mall chính hãng",
+    momoCode: "DEMO-LAVIEM",
+    badge: "LAVIEM Mall chính hãng",
     address: "Tòa nhà Landmark 72, Nam Từ Liêm, Hà Nội",
   },
 };
@@ -187,6 +189,8 @@ function formatMoney(amount: number) {
 // 2. CHECKOUT INNER COMPONENT (WRAPPED IN SUSPENSE FOR NEXT.JS)
 // ============================================================================
 function CheckoutInner() {
+  const locale = useLocale();
+  const isEn = locale === "en";
   const searchParams = useSearchParams();
 
   const productIdParam = searchParams.get("productId");
@@ -739,28 +743,28 @@ function CheckoutInner() {
   };
 
   return (
-    <div className="min-h-screen bg-[#E8E5DE] text-[#191B19] antialiased">
-      {/* Header - SkinSense Mall Checkout Style */}
-      <header className="sticky top-0 z-40 border-b border-[#D8D4CA] bg-[#E8E5DE]/95 backdrop-blur-md">
+    <div className="min-h-screen bg-background text-foreground antialiased">
+      {/* Header - LAVIEM Mall Checkout Style */}
+      <header className="sticky top-0 z-40 border-b border-border bg-card/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-[1280px] items-center justify-between px-4 py-3.5 sm:px-6">
           <div className="flex items-center gap-3">
             <Link href="/products" className="flex items-center gap-2.5 group">
               <LogoMark className="size-8 transition group-hover:scale-105" />
               <div className="flex flex-col">
-                <span className="font-serif text-lg font-bold tracking-tight text-[#191B19] leading-tight">
-                  SkinSense <span className="text-[#C2410C] font-sans text-xs font-bold tracking-wider">MALL</span>
+                <span className="font-serif text-lg font-bold tracking-tight text-foreground leading-tight">
+                  LAVIEM <span className="text-emerald-600 dark:text-emerald-400 font-sans text-xs font-bold tracking-wider">MALL</span>
                 </span>
-                <span className="text-[11px] font-medium text-[#5C605C]">
-                  Thanh Toán Đơn Hàng An Toàn
+                <span className="text-[11px] font-medium text-muted-foreground">
+                  {isEn ? "Secure Order Checkout" : "Thanh Toán Đơn Hàng An Toàn"}
                 </span>
               </div>
             </Link>
 
-            <span className="h-5 w-px bg-[#D8D4CA] hidden sm:inline-block" />
+            <span className="h-5 w-px bg-border hidden sm:inline-block" />
 
-            <div className="hidden sm:flex items-center gap-2 text-xs font-bold text-[#C2410C]">
-              <span className="rounded-full bg-[#C2410C]/10 px-3 py-1">
-                Thanh Toán Mô Phỏng & Dược Mỹ Phẩm Chính Hãng
+            <div className="hidden sm:flex items-center gap-2 text-xs font-bold text-emerald-700 dark:text-emerald-400">
+              <span className="rounded-full bg-emerald-500/10 px-3 py-1">
+                {isEn ? "Official Clinical Skincare Checkout" : "Thanh Toán Mô Phỏng & Dược Mỹ Phẩm Chính Hãng"}
               </span>
             </div>
           </div>
@@ -768,66 +772,67 @@ function CheckoutInner() {
           <div className="flex items-center gap-2">
             <Link
               href="/products"
-              className="flex items-center gap-1.5 rounded-xl border border-[#D8D4CA] bg-[#F6F4EF] px-3.5 py-1.5 text-xs font-semibold text-[#5C605C] hover:text-[#191B19] transition"
+              className="flex items-center gap-1.5 rounded-xl border border-border bg-card px-3.5 py-1.5 text-xs font-semibold text-muted-foreground hover:text-foreground transition"
             >
               <ArrowLeft className="size-3.5" />
-              <span>Quay lại Mua Sắm</span>
+              <span>{isEn ? "Back to Store" : "Quay lại Mua Sắm"}</span>
             </Link>
+            <LocaleSwitch />
           </div>
         </div>
       </header>
 
       {/* Main Container */}
       <main className="mx-auto max-w-[1280px] px-4 py-6 sm:px-6 space-y-5">
-        {/* KHỐI 1: ĐỊA CHỈ NHẬN HÀNG (VIỀN PHONG THƯ ĐẶC TRƯNG SHOPEE) */}
-        <div className="rounded-3xl border border-[#D8D4CA] bg-white overflow-hidden shadow-xs">
-          {/* Sọc phong thư Shopee */}
+        {/* KHỐI 1: ĐỊA CHỈ NHẬN HÀNG */}
+        <div className="rounded-3xl border border-border bg-card overflow-hidden shadow-xs">
+          {/* Sọc phong thư */}
           <div className="h-1.5 w-full bg-[repeating-linear-gradient(45deg,#E11D48,#E11D48_24px,#fff_24px,#fff_32px,#2563EB_32px,#2563EB_56px,#fff_56px,#fff_64px)]" />
 
           <div className="p-5 sm:p-6 space-y-3">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 text-[#C2410C] font-bold text-sm uppercase tracking-wider">
+              <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 font-bold text-sm uppercase tracking-wider">
                 <MapPin className="size-4.5" />
-                <span>Địa Chỉ Nhận Hàng</span>
+                <span>{isEn ? "Delivery Address" : "Địa Chỉ Nhận Hàng"}</span>
               </div>
 
               <button
                 type="button"
                 onClick={() => setIsAddressModalOpen(true)}
-                className="text-xs font-semibold text-blue-600 hover:text-blue-800 transition cursor-pointer"
+                className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline transition cursor-pointer"
               >
-                Thay đổi
+                {isEn ? "Change" : "Thay đổi"}
               </button>
             </div>
 
             <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-xs">
-              <div className="font-bold text-[#191B19]">
-                {recipientName || "Chưa có người nhận"}{" "}
-                {recipientPhone && <span className="font-mono font-medium text-[#5C605C]">({recipientPhone})</span>}
+              <div className="font-bold text-foreground">
+                {recipientName || (isEn ? "No recipient name set" : "Chưa có người nhận")}{" "}
+                {recipientPhone && <span className="font-mono font-medium text-muted-foreground">({recipientPhone})</span>}
               </div>
-              <div className="text-[#5C605C] flex-1 line-clamp-2">
-                {recipientAddress || "Chưa có địa chỉ, bấm “Thay đổi” để nhập."}
+              <div className="text-muted-foreground flex-1 line-clamp-2">
+                {recipientAddress || (isEn ? "No delivery address. Click 'Change' to enter." : "Chưa có địa chỉ, bấm “Thay đổi” để nhập.")}
               </div>
-              <span className="self-start sm:self-auto rounded-md border border-[#C2410C] bg-[#C2410C]/5 px-2 py-0.5 text-[10px] font-bold text-[#C2410C]">
-                Mặc định
+              <span className="self-start sm:self-auto rounded-md border border-emerald-600/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-400">
+                {isEn ? "Default" : "Mặc định"}
               </span>
             </div>
           </div>
         </div>
 
         {/* KHỐI 2: DANH SÁCH SẢN PHẨM THANH TOÁN (THEO TỪNG GIAN HÀNG) */}
-        <div className="rounded-3xl border border-[#D8D4CA] bg-white overflow-hidden shadow-xs">
-          {/* Header Shop SkinSense Mall & Mã Cố Định */}
-          <div className="border-b border-[#D8D4CA] bg-[#FAF8F5] px-5 py-3.5 sm:px-6 flex flex-wrap items-center justify-between gap-3">
+        <div className="rounded-3xl border border-border bg-card overflow-hidden shadow-xs">
+          {/* Header Shop LAVIEM Mall & Mã Cố Định */}
+          <div className="border-b border-border bg-muted/40 px-5 py-3.5 sm:px-6 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <span className="rounded-md bg-[#C2410C] px-2 py-0.5 text-[11px] font-bold text-white">
-                SkinSense Mall
+              <span className="rounded-md bg-emerald-600 dark:bg-emerald-500 px-2.5 py-0.5 text-[11px] font-bold text-white tracking-wide">
+                LAVIEM Mall
               </span>
-              <Store className="size-4 text-[#5C605C]" />
-              <span className="font-serif font-bold text-sm text-[#191B19]">
+              <Store className="size-4 text-muted-foreground" />
+              <span className="font-serif font-bold text-sm text-foreground">
                 {activeShop.shopName}
               </span>
-              <span className="rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-800 flex items-center gap-1">
+              <span className="rounded-full bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 flex items-center gap-1">
                 <ShieldCheck className="size-3 text-emerald-600" />
                 <span>100% Chính Hãng</span>
               </span>
@@ -835,26 +840,26 @@ function CheckoutInner() {
 
             {/* Thông tin mã MoMo cố định của shop */}
             <div className="flex items-center gap-2 text-xs">
-              <span className="rounded-lg bg-stone-50 border border-stone-200 px-2.5 py-1 text-[11px] font-bold text-[#1C1F1C] flex items-center gap-1.5">
+              <span className="rounded-lg bg-card border border-border px-2.5 py-1 text-[11px] font-bold text-foreground flex items-center gap-1.5">
                 <Smartphone className="size-3.5" />
-                <span>Mã thanh toán demo: <strong className="font-mono">{activeShop.momoCode}</strong></span>
+                <span>Mã thanh toán demo: <strong className="font-mono text-emerald-600 dark:text-emerald-400">{activeShop.momoCode}</strong></span>
               </span>
             </div>
           </div>
 
           {/* Ô chọn đổi nhanh sản phẩm khác nếu muốn */}
-          <div className="bg-[#FFFBEB] border-b border-amber-200/80 px-5 py-2.5 sm:px-6 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <div className="flex items-center gap-1.5 text-amber-900 font-medium">
+          <div className="bg-amber-500/10 border-b border-amber-500/20 px-5 py-2.5 sm:px-6 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div className="flex items-center gap-1.5 text-amber-900 dark:text-amber-200 font-medium">
               <Sparkles className="size-4 text-amber-600 shrink-0" />
               <span>Đang thanh toán cho gian hàng <strong>{activeShop.brand}</strong>. Muốn đổi món khác?</span>
             </div>
             <div className="flex w-full min-w-0 items-center gap-2 sm:w-auto">
-              <label htmlFor="prodSelect" className="shrink-0 text-amber-800 font-semibold text-[11px]">Đổi sản phẩm:</label>
+              <label htmlFor="prodSelect" className="shrink-0 text-amber-800 dark:text-amber-300 font-semibold text-[11px]">Đổi sản phẩm:</label>
               <select
                 id="prodSelect"
                 value={selectedItems[0]?.productId || ""}
                 onChange={(e) => handleSelectAnotherProduct(e.target.value)}
-                className="min-h-9 min-w-0 flex-1 truncate rounded-lg border border-amber-300 bg-white px-2 py-1 text-xs text-[#191B19] focus:outline-none focus:ring-1 focus:ring-amber-500 font-medium cursor-pointer sm:max-w-xs"
+                className="min-h-9 min-w-0 flex-1 truncate rounded-lg border border-border bg-card px-2 py-1 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-emerald-500 font-medium cursor-pointer sm:max-w-xs"
               >
                 {INITIAL_SHOPEE_PRODUCTS.map((p) => (
                   <option key={p.id} value={p.id}>
@@ -866,7 +871,7 @@ function CheckoutInner() {
           </div>
 
           {/* Bảng sản phẩm */}
-          <div className="divide-y divide-[#D8D4CA]/60">
+          <div className="divide-y divide-border/60">
             {items.map((item) => (
               <div key={item.id} className="p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div className="flex items-center gap-4 flex-1">
@@ -878,7 +883,7 @@ function CheckoutInner() {
                         prev.map((i) => (i.id === item.id ? { ...i, selected: e.target.checked } : i)),
                       );
                     }}
-                    className="size-4 rounded border-[#D8D4CA] text-[#C2410C] focus:ring-[#C2410C] cursor-pointer"
+                    className="size-4 rounded border-border text-emerald-600 focus:ring-emerald-500 cursor-pointer"
                   />
 
                   <SafeProductImage
@@ -886,64 +891,64 @@ function CheckoutInner() {
                     alt={item.name}
                     brand={item.brand}
                     seed={item.productId}
-                    className="size-20 rounded-2xl border border-[#D8D4CA] object-cover shrink-0"
+                    className="size-20 rounded-2xl border border-border object-cover shrink-0"
                   />
 
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
-                      <span className="rounded bg-rose-100 px-1.5 py-0.5 text-[10px] font-bold text-rose-700">
+                      <span className="rounded bg-rose-500/10 border border-rose-500/20 px-1.5 py-0.5 text-[10px] font-bold text-rose-600 dark:text-rose-400">
                         {item.brand}
                       </span>
-                      <span className="text-[11px] font-mono text-[#5C605C] bg-[#FAF8F5] px-1.5 py-0.5 rounded border border-[#D8D4CA]">
+                      <span className="text-[11px] font-mono text-muted-foreground bg-muted/50 px-1.5 py-0.5 rounded border border-border">
                         {item.volume}
                       </span>
                     </div>
 
-                    <h4 className="text-xs sm:text-sm font-semibold text-[#191B19] line-clamp-2 leading-snug">
+                    <h4 className="text-xs sm:text-sm font-semibold text-foreground line-clamp-2 leading-snug">
                       {item.name}
                     </h4>
 
-                    <div className="text-[11px] text-[#5C605C]">
-                      Phân loại: <span className="font-medium text-[#191B19]">{item.variant}</span>
+                    <div className="text-[11px] text-muted-foreground">
+                      Phân loại: <span className="font-medium text-foreground">{item.variant}</span>
                     </div>
                   </div>
                 </div>
 
                 {/* Cột giá & số lượng */}
-                <div className="flex items-center justify-between sm:justify-end gap-6 w-full sm:w-auto pt-2 sm:pt-0 border-t sm:border-0 border-[#D8D4CA]/40">
+                <div className="flex items-center justify-between sm:justify-end gap-6 w-full sm:w-auto pt-2 sm:pt-0 border-t sm:border-0 border-border/40">
                   <div className="text-right">
-                    <div className="font-serif font-bold text-sm text-[#C2410C]">
+                    <div className="font-serif font-bold text-sm text-emerald-600 dark:text-emerald-400">
                       {formatMoney(item.priceVnd)}
                     </div>
                     {item.originalPriceVnd > item.priceVnd && (
-                      <div className="text-[11px] text-[#5C605C] line-through">
+                      <div className="text-[11px] text-muted-foreground line-through">
                         {formatMoney(item.originalPriceVnd)}
                       </div>
                     )}
                   </div>
 
                   {/* Quantity Stepper */}
-                  <div className="flex items-center rounded-xl border border-[#D8D4CA] bg-[#FAF8F5] overflow-hidden">
+                  <div className="flex items-center rounded-xl border border-border bg-muted/40 overflow-hidden">
                     <button
                       type="button"
                       onClick={() => updateQuantity(item.id, -1)}
-                      className="size-7 flex items-center justify-center text-[#5C605C] hover:bg-white transition cursor-pointer"
+                      className="size-7 flex items-center justify-center text-muted-foreground hover:bg-card hover:text-foreground transition cursor-pointer"
                     >
                       -
                     </button>
-                    <span className="w-8 text-center text-xs font-bold text-[#191B19]">
+                    <span className="w-8 text-center text-xs font-bold text-foreground">
                       {item.quantity}
                     </span>
                     <button
                       type="button"
                       onClick={() => updateQuantity(item.id, 1)}
-                      className="size-7 flex items-center justify-center text-[#5C605C] hover:bg-white transition cursor-pointer"
+                      className="size-7 flex items-center justify-center text-muted-foreground hover:bg-card hover:text-foreground transition cursor-pointer"
                     >
                       +
                     </button>
                   </div>
 
-                  <div className="min-w-[100px] text-right font-serif font-bold text-sm text-[#191B19]">
+                  <div className="min-w-[100px] text-right font-serif font-bold text-sm text-foreground">
                     {formatMoney(item.priceVnd * item.quantity)}
                   </div>
                 </div>
@@ -952,66 +957,66 @@ function CheckoutInner() {
           </div>
 
           {/* Lời nhắn cho shop */}
-          <div className="border-t border-[#D8D4CA] bg-[#FAF8F5]/50 px-5 py-3 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-            <div className="flex items-center gap-2 text-[#5C605C]">
+          <div className="border-t border-border bg-muted/20 px-5 py-3 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+            <div className="flex items-center gap-2 text-muted-foreground">
               <span>Lời nhắn cho shop:</span>
               <input
                 type="text"
                 value={sellerNote}
                 onChange={(e) => setSellerNote(e.target.value)}
                 placeholder="Lưu ý cho Người bán..."
-                className="flex-1 sm:w-80 rounded-xl border border-[#D8D4CA] bg-white px-3 py-1.5 text-xs text-[#191B19] focus:outline-none focus:border-[#C2410C]"
+                className="flex-1 sm:w-80 rounded-xl border border-border bg-background px-3 py-1.5 text-xs text-foreground focus:outline-none focus:border-emerald-600"
               />
             </div>
 
-            <div className="flex items-center gap-2 text-[#5C605C] text-[11px]">
-              <Truck className="size-4 text-[#2D5A43]" />
+            <div className="flex items-center gap-2 text-muted-foreground text-[11px]">
+              <Truck className="size-4 text-emerald-600 dark:text-emerald-400" />
               <span>Được đồng kiểm khi nhận hàng</span>
             </div>
           </div>
         </div>
 
         {/* KHỐI 3: PHƯƠNG THỨC VẬN CHUYỂN (FREESHIP XTRA) */}
-        <div className="rounded-3xl border border-[#D8D4CA] bg-white p-5 sm:p-6 shadow-xs space-y-4">
+        <div className="rounded-3xl border border-border bg-card p-5 sm:p-6 shadow-xs space-y-4">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 font-bold text-sm text-[#191B19]">
-              <Truck className="size-4.5 text-[#2D5A43]" />
+            <div className="flex items-center gap-2 font-bold text-sm text-foreground">
+              <Truck className="size-4.5 text-emerald-600 dark:text-emerald-400" />
               <span>Phương Thức Vận Chuyển</span>
             </div>
-            <span className="rounded-md bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800">
+            <span className="rounded-md bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-400">
               Miễn phí ship
             </span>
           </div>
 
-          <div className="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="rounded-2xl border border-emerald-500/20 bg-emerald-500/5 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="space-y-1">
-              <div className="flex items-center gap-2 font-bold text-xs text-[#191B19]">
+              <div className="flex items-center gap-2 font-bold text-xs text-foreground">
                 <span>Giao nhanh (tiết kiệm)</span>
                 <span className="rounded bg-emerald-600 px-1.5 py-0.2 text-[9px] font-bold text-white uppercase">
                   Miễn phí
                 </span>
               </div>
-              <p className="text-[11px] text-[#5C605C]">
+              <p className="text-[11px] text-muted-foreground">
                 Nhận hàng vào <strong>{deliveryWindow}</strong> (Giao hỏa tốc dược mỹ phẩm đóng gói cẩn thận)
               </p>
             </div>
 
             <div className="text-right">
-              <span className="text-xs text-[#5C605C] line-through mr-2">{formatMoney(shippingFeeVnd)}</span>
-              <span className="font-serif font-bold text-sm text-[#2D5A43]">0&nbsp;₫</span>
+              <span className="text-xs text-muted-foreground line-through mr-2">{formatMoney(shippingFeeVnd)}</span>
+              <span className="font-serif font-bold text-sm text-emerald-600 dark:text-emerald-400">0&nbsp;₫</span>
             </div>
           </div>
         </div>
 
         {/* KHỐI 4: VOUCHER GIẢM GIÁ & XU SHOPEE */}
-        <div className="rounded-3xl border border-[#D8D4CA] bg-white p-5 sm:p-6 shadow-xs space-y-4">
+        <div className="rounded-3xl border border-border bg-card p-5 sm:p-6 shadow-xs space-y-4">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 font-bold text-sm text-[#191B19]">
-              <Tag className="size-4.5 text-[#C2410C]" />
+            <div className="flex items-center gap-2 font-bold text-sm text-foreground">
+              <Tag className="size-4.5 text-emerald-600 dark:text-emerald-400" />
               <span>Voucher của shop</span>
             </div>
 
-            <span className="text-xs font-semibold text-[#C2410C]">
+            <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
               Tiết kiệm đến 90.000&nbsp;₫
             </span>
           </div>
@@ -1022,24 +1027,24 @@ function CheckoutInner() {
               onClick={() => setUseShopVoucher(!useShopVoucher)}
               className={`rounded-2xl border p-3.5 flex items-center justify-between transition cursor-pointer ${
                 useShopVoucher
-                  ? "border-[#C2410C] bg-[#C2410C]/5"
-                  : "border-[#D8D4CA] bg-[#FAF8F5] opacity-80"
+                  ? "border-emerald-600 bg-emerald-500/10 ring-1 ring-emerald-500/30"
+                  : "border-border bg-muted/40 opacity-80 hover:opacity-100"
               }`}
             >
               <div className="flex items-center gap-3">
-                <div className="size-8 rounded-xl bg-[#C2410C] text-white flex items-center justify-center font-bold text-xs">
+                <div className="size-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-xs">
                   %
                 </div>
                 <div>
-                  <div className="font-bold text-[#191B19]">Voucher Shop Giảm 50.000₫</div>
-                  <div className="text-[11px] text-[#5C605C]">Áp dụng cho đơn từ 300k</div>
+                  <div className="font-bold text-foreground">Voucher Shop Giảm 50.000₫</div>
+                  <div className="text-[11px] text-muted-foreground">Áp dụng cho đơn từ 300k</div>
                 </div>
               </div>
               <input
                 type="checkbox"
                 checked={useShopVoucher}
                 onChange={() => {}}
-                className="size-4 rounded text-[#C2410C] focus:ring-[#C2410C] cursor-pointer"
+                className="size-4 rounded text-emerald-600 focus:ring-emerald-500 cursor-pointer"
               />
             </div>
 
@@ -1048,8 +1053,8 @@ function CheckoutInner() {
               onClick={() => setUseCoins(!useCoins)}
               className={`rounded-2xl border p-3.5 flex items-center justify-between transition cursor-pointer ${
                 useCoins
-                  ? "border-amber-500 bg-amber-50/60"
-                  : "border-[#D8D4CA] bg-[#FAF8F5] opacity-80"
+                  ? "border-amber-500 bg-amber-500/10 ring-1 ring-amber-500/30"
+                  : "border-border bg-muted/40 opacity-80 hover:opacity-100"
               }`}
             >
               <div className="flex items-center gap-3">
@@ -1057,8 +1062,8 @@ function CheckoutInner() {
                   <Coins className="size-4" />
                 </div>
                 <div>
-                  <div className="font-bold text-[#191B19]">Dùng 20.000 điểm thưởng</div>
-                  <div className="text-[11px] text-[#5C605C]">Giảm trực tiếp 20.000₫</div>
+                  <div className="font-bold text-foreground">Dùng 20.000 điểm thưởng</div>
+                  <div className="text-[11px] text-muted-foreground">Giảm trực tiếp 20.000₫</div>
                 </div>
               </div>
               <input
@@ -1072,14 +1077,14 @@ function CheckoutInner() {
         </div>
 
         {/* KHỐI 5: PHƯƠNG THỨC THANH TOÁN (ƯU TIÊN QUÉT MÃ MOMO CỐ ĐỊNH CỦA SHOP) */}
-        <div className="rounded-3xl border border-[#D8D4CA] bg-white p-5 sm:p-6 shadow-xs space-y-4">
+        <div className="rounded-3xl border border-border bg-card p-5 sm:p-6 shadow-xs space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2 font-bold text-sm text-[#191B19]">
-              <Wallet className="size-4.5 text-[#1C1F1C]" />
+            <div className="flex items-center gap-2 font-bold text-sm text-foreground">
+              <Wallet className="size-4.5 text-foreground" />
               <span>Phương Thức Thanh Toán</span>
             </div>
 
-            <span className="text-xs font-semibold text-[#1C1F1C] bg-stone-50 border border-stone-200 rounded-full px-3 py-0.5 flex items-center gap-1">
+            <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 rounded-full px-3 py-0.5 flex items-center gap-1">
               <Zap className="size-3" />
               <span>Thanh toán mô phỏng (demo) - tự tắt sau khi quét</span>
             </span>
@@ -1092,27 +1097,27 @@ function CheckoutInner() {
               onClick={() => setPaymentMethod("momo")}
               className={`rounded-2xl border p-3.5 text-left transition cursor-pointer flex flex-col justify-between space-y-2 relative overflow-hidden ${
                 paymentMethod === "momo"
-                  ? "border-[#1C1F1C] bg-stone-50/70 ring-2 ring-[#1C1F1C]/25"
-                  : "border-[#D8D4CA] bg-[#FAF8F5] hover:bg-white"
+                  ? "border-emerald-600 dark:border-emerald-500 bg-emerald-500/10 ring-2 ring-emerald-500/25"
+                  : "border-border bg-muted/40 hover:bg-card"
               }`}
             >
               <div className="flex items-center justify-between">
-                <span className="font-bold text-[#1C1F1C] flex items-center gap-1.5">
-                  <Smartphone className="size-4 text-[#1C1F1C]" />
+                <span className="font-bold text-foreground flex items-center gap-1.5">
+                  <Smartphone className="size-4 text-emerald-600 dark:text-emerald-400" />
                   <span>Thanh toán mô phỏng (demo)</span>
                 </span>
                 <span className={`size-4 rounded-full border flex items-center justify-center ${
-                  paymentMethod === "momo" ? "border-[#1C1F1C] bg-[#1C1F1C]" : "border-[#D8D4CA]"
+                  paymentMethod === "momo" ? "border-emerald-600 bg-emerald-600" : "border-border"
                 }`}>
                   {paymentMethod === "momo" && <span className="size-1.5 rounded-full bg-white" />}
                 </span>
               </div>
-              <p className="text-[11px] text-[#5C605C]">
+              <p className="text-[11px] text-muted-foreground">
                 Hiện mã QR mô phỏng của shop (không trừ tiền thật), quét xong tự tắt và tạo đơn hàng.
               </p>
-              <div className="flex items-center gap-1 text-[10px] font-bold text-[#1C1F1C] pt-1">
-                <span className="rounded bg-stone-200/60 px-1.5 py-0.5">Khuyên dùng</span>
-                <span>{activeShop.momoCode}</span>
+              <div className="flex items-center gap-1 text-[10px] font-bold text-foreground pt-1">
+                <span className="rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 px-1.5 py-0.5">Khuyên dùng</span>
+                <span className="font-mono">{activeShop.momoCode}</span>
               </div>
             </button>
 
@@ -1122,19 +1127,19 @@ function CheckoutInner() {
               onClick={() => setPaymentMethod("cod")}
               className={`rounded-2xl border p-3.5 text-left transition cursor-pointer flex flex-col justify-between space-y-2 ${
                 paymentMethod === "cod"
-                  ? "border-[#C2410C] bg-[#C2410C]/5 ring-2 ring-[#C2410C]/25"
-                  : "border-[#D8D4CA] bg-[#FAF8F5] hover:bg-white"
+                  ? "border-emerald-600 dark:border-emerald-500 bg-emerald-500/10 ring-2 ring-emerald-500/25"
+                  : "border-border bg-muted/40 hover:bg-card"
               }`}
             >
               <div className="flex items-center justify-between">
-                <span className="font-bold text-[#191B19]">Thanh Toán Khi Nhận Hàng</span>
+                <span className="font-bold text-foreground">Thanh Toán Khi Nhận Hàng</span>
                 <span className={`size-4 rounded-full border flex items-center justify-center ${
-                  paymentMethod === "cod" ? "border-[#C2410C] bg-[#C2410C]" : "border-[#D8D4CA]"
+                  paymentMethod === "cod" ? "border-emerald-600 bg-emerald-600" : "border-border"
                 }`}>
                   {paymentMethod === "cod" && <span className="size-1.5 rounded-full bg-white" />}
                 </span>
               </div>
-              <p className="text-[11px] text-[#5C605C]">Thanh toán tiền mặt cho shipper (COD) khi nhận bưu phẩm.</p>
+              <p className="text-[11px] text-muted-foreground">Thanh toán tiền mặt cho shipper (COD) khi nhận bưu phẩm.</p>
             </button>
 
             {/* 3. VietQR Ngân Hàng */}
@@ -1143,22 +1148,22 @@ function CheckoutInner() {
               onClick={() => setPaymentMethod("vietqr")}
               className={`rounded-2xl border p-3.5 text-left transition cursor-pointer flex flex-col justify-between space-y-2 ${
                 paymentMethod === "vietqr"
-                  ? "border-blue-600 bg-blue-50/60 ring-2 ring-blue-500/25"
-                  : "border-[#D8D4CA] bg-[#FAF8F5] hover:bg-white"
+                  ? "border-blue-600 bg-blue-500/10 ring-2 ring-blue-500/25"
+                  : "border-border bg-muted/40 hover:bg-card"
               }`}
             >
               <div className="flex items-center justify-between">
-                <span className="font-bold text-[#191B19] flex items-center gap-1">
-                  <QrCode className="size-3.5 text-blue-600" />
+                <span className="font-bold text-foreground flex items-center gap-1">
+                  <QrCode className="size-3.5 text-blue-600 dark:text-blue-400" />
                   <span>Quét Mã VietQR</span>
                 </span>
                 <span className={`size-4 rounded-full border flex items-center justify-center ${
-                  paymentMethod === "vietqr" ? "border-blue-600 bg-blue-600" : "border-[#D8D4CA]"
+                  paymentMethod === "vietqr" ? "border-blue-600 bg-blue-600" : "border-border"
                 }`}>
                   {paymentMethod === "vietqr" && <span className="size-1.5 rounded-full bg-white" />}
                 </span>
               </div>
-              <p className="text-[11px] text-[#5C605C]">Chuyển khoản 24/7 qua mã VietQR liên ngân hàng.</p>
+              <p className="text-[11px] text-muted-foreground">Chuyển khoản 24/7 qua mã VietQR liên ngân hàng.</p>
             </button>
 
             {/* 4. Thẻ Quốc Tế Visa / Mastercard */}
@@ -1167,40 +1172,40 @@ function CheckoutInner() {
               onClick={() => setPaymentMethod("card")}
               className={`rounded-2xl border p-3.5 text-left transition cursor-pointer flex flex-col justify-between space-y-2 ${
                 paymentMethod === "card"
-                  ? "border-[#C2410C] bg-[#C2410C]/5 ring-2 ring-[#C2410C]/25"
-                  : "border-[#D8D4CA] bg-[#FAF8F5] hover:bg-white"
+                  ? "border-purple-600 bg-purple-500/10 ring-2 ring-purple-500/25"
+                  : "border-border bg-muted/40 hover:bg-card"
               }`}
             >
               <div className="flex items-center justify-between">
-                <span className="font-bold text-[#191B19]">Thẻ Visa / Master</span>
+                <span className="font-bold text-foreground">Thẻ Visa / Master</span>
                 <span className={`size-4 rounded-full border flex items-center justify-center ${
-                  paymentMethod === "card" ? "border-[#C2410C] bg-[#C2410C]" : "border-[#D8D4CA]"
+                  paymentMethod === "card" ? "border-purple-600 bg-purple-600" : "border-border"
                 }`}>
                   {paymentMethod === "card" && <span className="size-1.5 rounded-full bg-white" />}
                 </span>
               </div>
-              <p className="text-[11px] text-[#5C605C]">Hỗ trợ thẻ tín dụng và ghi nợ quốc tế mọi ngân hàng.</p>
+              <p className="text-[11px] text-muted-foreground">Hỗ trợ thẻ tín dụng và ghi nợ quốc tế mọi ngân hàng.</p>
             </button>
           </div>
 
           {/* Banner hướng dẫn thanh toán MoMo cố định theo lời Hà */}
           {paymentMethod === "momo" && (
-            <div className="rounded-2xl border border-stone-200 bg-gradient-to-r from-stone-50 to-white p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
+            <div className="rounded-2xl border border-border bg-muted/30 p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
               <div className="flex items-center gap-3">
-                <div className="size-10 rounded-2xl bg-[#1C1F1C] text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-xs">
+                <div className="size-10 rounded-2xl bg-foreground text-background flex items-center justify-center font-bold text-sm shrink-0 shadow-xs">
                   <QrCode className="size-5" aria-hidden />
                 </div>
                 <div>
-                  <h5 className="font-bold text-[#1C1F1C] flex items-center gap-1.5">
+                  <h5 className="font-bold text-foreground flex items-center gap-1.5">
                     <span>Mã QR thanh toán mô phỏng - {activeShop.shopName}</span>
                   </h5>
-                  <p className="text-[11px] text-[#5C605C]">
-                    Số tài khoản: <strong>{activeShop.momoPhone}</strong> ({activeShop.momoReceiver}) • Mã nhận diện: <strong>{activeShop.momoCode}</strong>
+                  <p className="text-[11px] text-muted-foreground">
+                    Số tài khoản: <strong className="text-foreground">{activeShop.momoPhone}</strong> ({activeShop.momoReceiver}) • Mã nhận diện: <strong className="text-foreground">{activeShop.momoCode}</strong>
                   </p>
                 </div>
               </div>
 
-              <div className="text-[11px] text-stone-700 bg-stone-100/70 border border-stone-300 rounded-xl px-3 py-1 font-medium">
+              <div className="text-[11px] text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 border border-emerald-500/20 rounded-xl px-3 py-1 font-medium">
                 ⚡ Khi bấm &quot;Thanh Toán&quot;, quét bằng điện thoại và bấm xác nhận để màn hình tự động tắt mã.
               </div>
             </div>
@@ -1208,41 +1213,41 @@ function CheckoutInner() {
         </div>
 
         {/* KHỐI 6: TỔNG KẾT CHI PHÍ & NÚT ĐẶT HÀNG / THANH TOÁN MOMO */}
-        <div className="rounded-3xl border border-[#D8D4CA] bg-white p-5 sm:p-6 shadow-xs space-y-4">
+        <div className="rounded-3xl border border-border bg-card p-5 sm:p-6 shadow-xs space-y-4">
           <div className="flex flex-col sm:flex-row justify-end items-end gap-2 text-xs">
             <div className="w-full sm:w-96 space-y-2">
-              <div className="flex justify-between text-[#5C605C]">
+              <div className="flex justify-between text-muted-foreground">
                 <span>Tổng tiền hàng ({selectedItems.length} sản phẩm):</span>
-                <span className="font-medium text-[#191B19]">{formatMoney(rawTotal)}</span>
+                <span className="font-medium text-foreground">{formatMoney(rawTotal)}</span>
               </div>
 
-              <div className="flex justify-between text-[#5C605C]">
+              <div className="flex justify-between text-muted-foreground">
                 <span>Phí vận chuyển:</span>
                 <span>{formatMoney(shippingFeeVnd)}</span>
               </div>
 
-              <div className="flex justify-between text-[#2D5A43]">
+              <div className="flex justify-between text-emerald-600 dark:text-emerald-400">
                 <span>Giảm giá phí vận chuyển (Freeship):</span>
                 <span>-{formatMoney(shippingDiscountVnd)}</span>
               </div>
 
               {useShopVoucher && voucherDiscount > 0 && (
-                <div className="flex justify-between text-[#C2410C]">
+                <div className="flex justify-between text-emerald-600 dark:text-emerald-400">
                   <span>Voucher giảm giá của Shop:</span>
                   <span>-{formatMoney(shopVoucherDiscountVnd)}</span>
                 </div>
               )}
 
               {useCoins && (
-                <div className="flex justify-between text-amber-700">
+                <div className="flex justify-between text-amber-700 dark:text-amber-400">
                   <span>Dùng điểm thưởng:</span>
                   <span>-{formatMoney(coinsDeduction)}</span>
                 </div>
               )}
 
-              <div className="pt-2 border-t border-[#D8D4CA] flex justify-between items-baseline">
-                <span className="text-sm font-bold text-[#191B19]">Tổng thanh toán:</span>
-                <span className="text-2xl sm:text-3xl font-bold font-serif text-[#C2410C]">
+              <div className="pt-2 border-t border-border flex justify-between items-baseline">
+                <span className="text-sm font-bold text-foreground">Tổng thanh toán:</span>
+                <span className="text-2xl sm:text-3xl font-bold font-serif text-emerald-600 dark:text-emerald-400">
                   {formatMoney(finalTotal)}
                 </span>
               </div>
@@ -1250,8 +1255,8 @@ function CheckoutInner() {
           </div>
 
           {/* Nút Đặt Hàng To Bản */}
-          <div className="pt-2 border-t border-[#D8D4CA]/60 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="text-xs text-[#5C605C] hidden sm:block">
+          <div className="pt-2 border-t border-border/60 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="text-xs text-muted-foreground hidden sm:block">
               Phương thức: <strong>{
                 paymentMethod === "momo" ? `Thanh toán mô phỏng (QR shop ${activeShop.brand})` :
                 paymentMethod === "cod" ? "Thanh toán khi nhận hàng (COD)" :
@@ -1264,8 +1269,8 @@ function CheckoutInner() {
               onClick={handlePlaceOrder}
               className={`w-full sm:w-auto h-12 px-10 flex items-center justify-center gap-2 rounded-2xl text-sm font-bold text-white shadow-md active:scale-[0.98] transition cursor-pointer ${
                 paymentMethod === "momo"
-                  ? "bg-[#1C1F1C] hover:bg-[#2C302C] shadow-stone-900/20"
-                  : "bg-[#C2410C] hover:bg-[#9A3412]"
+                  ? "bg-foreground text-background hover:bg-foreground/90 shadow-stone-900/20"
+                  : "bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-600"
               }`}
             >
               {paymentMethod === "momo" ? (
@@ -1289,23 +1294,23 @@ function CheckoutInner() {
       {/* ==================================================================== */}
       {isMomoModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-xs animate-in fade-in duration-200">
-          <div className="w-full max-w-md rounded-3xl border border-[#D8D4CA] bg-white overflow-hidden shadow-2xl space-y-0 text-center">
+          <div className="w-full max-w-md rounded-3xl border border-border bg-card text-foreground overflow-hidden shadow-2xl space-y-0 text-center">
             {/* Header MoMo chuẩn nhận diện thương hiệu */}
-            <div className="bg-[#1C1F1C] p-5 text-white flex items-center justify-between">
+            <div className="bg-muted/80 border-b border-border p-5 text-foreground flex items-center justify-between">
               <div className="flex items-center gap-2.5 text-left">
-                <div className="size-9 rounded-2xl bg-white text-[#1C1F1C] flex items-center justify-center font-bold text-base shadow-sm">
+                <div className="size-9 rounded-2xl bg-emerald-600 text-white flex items-center justify-center font-bold text-base shadow-sm">
                   <QrCode className="size-5" aria-hidden />
                 </div>
                 <div>
                   <h4 className="font-bold text-sm tracking-wide leading-tight">Quét mã QR thanh toán (demo)</h4>
-                  <p className="text-[11px] text-stone-300">Quét Camera Điện Thoại • {activeShop.shopName}</p>
+                  <p className="text-[11px] text-muted-foreground">Quét Camera Điện Thoại • {activeShop.shopName}</p>
                 </div>
               </div>
 
               <button
                 type="button"
                 onClick={() => setIsMomoModalOpen(false)}
-                className="size-8 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center transition cursor-pointer"
+                className="size-8 rounded-full bg-muted hover:bg-muted/80 text-foreground flex items-center justify-center transition cursor-pointer"
               >
                 <X className="size-4" />
               </button>
@@ -1314,36 +1319,36 @@ function CheckoutInner() {
             {/* Nội dung Popup QR */}
             <div className="p-6 space-y-3.5">
               {/* Thẻ thông tin Shop & Số tiền */}
-              <div className="rounded-2xl bg-stone-50/60 border border-stone-100 p-3.5 text-xs text-left space-y-1.5">
+              <div className="rounded-2xl bg-muted/40 border border-border p-3.5 text-xs text-left space-y-1.5">
                 <div className="flex justify-between items-center">
-                  <span className="text-[#5C605C]">Gian hàng nhận tiền:</span>
-                  <span className="font-bold text-[#191B19]">{activeShop.shopName}</span>
+                  <span className="text-muted-foreground">Gian hàng nhận tiền:</span>
+                  <span className="font-bold text-foreground">{activeShop.shopName}</span>
                 </div>
                 <div className="flex justify-between items-center">
-                  <span className="text-[#5C605C]">Người nhận (demo):</span>
-                  <span className="font-semibold text-[#191B19]">{activeShop.momoReceiver}</span>
+                  <span className="text-muted-foreground">Người nhận (demo):</span>
+                  <span className="font-semibold text-foreground">{activeShop.momoReceiver}</span>
                 </div>
                 <div className="flex justify-between items-center">
-                  <span className="text-[#5C605C]">Số điện thoại (demo):</span>
-                  <span className="font-mono font-bold text-[#1C1F1C]">{activeShop.momoPhone}</span>
+                  <span className="text-muted-foreground">Số điện thoại (demo):</span>
+                  <span className="font-mono font-bold text-emerald-600 dark:text-emerald-400">{activeShop.momoPhone}</span>
                 </div>
                 <div className="flex justify-between items-center">
-                  <span className="text-[#5C605C]">Mã đơn hàng:</span>
-                  <span className="font-mono font-bold text-[#191B19]">{orderCode}</span>
+                  <span className="text-muted-foreground">Mã đơn hàng:</span>
+                  <span className="font-mono font-bold text-foreground">{orderCode}</span>
                 </div>
-                <div className="pt-1 border-t border-stone-200/80 flex justify-between items-center text-sm">
-                  <span className="font-bold text-[#191B19]">Số tiền cần thanh toán:</span>
-                  <span className="font-serif font-bold text-lg text-[#1C1F1C]">
+                <div className="pt-1 border-t border-border flex justify-between items-center text-sm">
+                  <span className="font-bold text-foreground">Số tiền cần thanh toán:</span>
+                  <span className="font-serif font-bold text-lg text-emerald-600 dark:text-emerald-400">
                     {formatMoney(finalTotal)}
                   </span>
                 </div>
               </div>
 
               {/* Khung hiển thị Mã QR MoMo + Tia Laser quét */}
-              <div className="relative mx-auto w-64 h-64 rounded-3xl border-2 border-stone-300 bg-white p-3 shadow-inner flex flex-col items-center justify-center overflow-hidden">
+              <div className="relative mx-auto w-64 h-64 rounded-3xl border-2 border-border bg-white p-3 shadow-inner flex flex-col items-center justify-center overflow-hidden">
                 {/* Tia Laser Quét Động */}
                 {momoScanningState === "waiting" && (
-                  <div className="absolute inset-x-3 h-1 bg-gradient-to-r from-transparent via-[#3A6537] to-transparent shadow-[0_0_12px_#3A6537] animate-bounce pointer-events-none z-10 opacity-80" />
+                  <div className="absolute inset-x-3 h-1 bg-gradient-to-r from-transparent via-emerald-500 to-transparent shadow-[0_0_12px_#10B981] animate-bounce pointer-events-none z-10 opacity-80" />
                 )}
 
                 {/* Mã QR dẫn trực tiếp tới trang xác nhận điện thoại pay-demo (Base64 nội bộ cực nét, quét nhạy 100%) */}
@@ -1357,32 +1362,32 @@ function CheckoutInner() {
                   </div>
                 ) : (
                   <div role="status" className="flex flex-col items-center gap-2 text-xs text-muted-foreground">
-                    <Loader2 className="size-6 animate-spin" aria-hidden />
+                    <Loader2 className="size-6 animate-spin text-emerald-600" aria-hidden />
                     <span>Đang tạo mã QR…</span>
                   </div>
                 )}
 
                 {/* Lớp phủ thông báo khi quét xong ("SAU QUÉT TỰ TẮT") */}
                 {momoScanningState === "success" && (
-                  <div className="absolute inset-0 bg-white/95 backdrop-blur-xs flex flex-col items-center justify-center p-4 animate-in zoom-in-95 duration-200 z-20">
-                    <div className="size-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mb-2 animate-bounce">
+                  <div className="absolute inset-0 bg-background/95 backdrop-blur-xs flex flex-col items-center justify-center p-4 animate-in zoom-in-95 duration-200 z-20">
+                    <div className="size-16 rounded-full bg-emerald-500/10 text-emerald-600 flex items-center justify-center mb-2 animate-bounce">
                       <CheckCircle2 className="size-10" />
                     </div>
-                    <h5 className="font-bold text-sm text-emerald-700">Đã Nhận Thanh Toán!</h5>
-                    <p className="text-[11px] text-[#5C605C] mt-1">Cửa sổ sẽ tự đóng trong giây lát...</p>
+                    <h5 className="font-bold text-sm text-emerald-700 dark:text-emerald-400">Đã Nhận Thanh Toán!</h5>
+                    <p className="text-[11px] text-muted-foreground mt-1">Cửa sổ sẽ tự đóng trong giây lát...</p>
                   </div>
                 )}
               </div>
 
               {/* Nút bấm test mở nhanh trang điện thoại trên tab mới (không cần điện thoại vẫn test được) */}
-              <div className="rounded-2xl bg-stone-50 border border-stone-200 p-2.5 flex items-center justify-between gap-2 text-left">
-                <div className="text-[11px] text-[#1C1F1C] font-medium leading-tight">
+              <div className="rounded-2xl bg-muted/40 border border-border p-2.5 flex items-center justify-between gap-2 text-left">
+                <div className="text-[11px] text-foreground font-medium leading-tight">
                   <span className="font-bold">📱 Test trực tiếp:</span> Dùng camera điện thoại quét QR hoặc:
                 </div>
                 <button
                   type="button"
                   onClick={() => window.open(payDemoPath, "_blank")}
-                  className="rounded-xl bg-[#1C1F1C] hover:bg-[#2C302C] active:scale-95 text-white text-[11px] font-bold px-3 py-1.5 transition shrink-0 flex items-center gap-1.5 cursor-pointer shadow-xs"
+                  className="rounded-xl bg-foreground hover:bg-foreground/90 active:scale-95 text-background text-[11px] font-bold px-3 py-1.5 transition shrink-0 flex items-center gap-1.5 cursor-pointer shadow-xs"
                 >
                   <ExternalLink className="size-3" />
                   <span>Mở Tab Điện Thoại</span>
@@ -1392,29 +1397,29 @@ function CheckoutInner() {
               {/* Trạng thái quét & Thời gian đếm ngược */}
               <div className="space-y-1">
                 {momoScanningState === "waiting" ? (
-                  <div className="flex items-center justify-center gap-2 text-xs font-semibold text-[#1C1F1C]">
-                    <span className="size-2 rounded-full bg-[#1C1F1C] animate-ping" />
+                  <div className="flex items-center justify-center gap-2 text-xs font-semibold text-foreground">
+                    <span className="size-2 rounded-full bg-emerald-500 animate-ping" />
                     <span>Đang chờ điện thoại quét mã & bấm xác nhận...</span>
                   </div>
                 ) : (
-                  <div className="flex items-center justify-center gap-1.5 text-xs font-bold text-emerald-700">
+                  <div className="flex items-center justify-center gap-1.5 text-xs font-bold text-emerald-600 dark:text-emerald-400">
                     <CheckCircle2 className="size-4" />
                     <span>Backend xác nhận thành công! Đang chuyển hướng...</span>
                   </div>
                 )}
 
-                <div className="flex items-center justify-center gap-1.5 text-[11px] text-[#5C605C]">
+                <div className="flex items-center justify-center gap-1.5 text-[11px] text-muted-foreground">
                   <Clock className="size-3.5" />
-                  <span>Mã có hiệu lực trong: <strong className="font-mono text-[#191B19]">{formatCountdown(momoCountdown)}</strong></span>
+                  <span>Mã có hiệu lực trong: <strong className="font-mono text-foreground">{formatCountdown(momoCountdown)}</strong></span>
                 </div>
               </div>
 
               {/* Nút đóng / đổi phương thức */}
-              <div className="pt-2 border-t border-[#D8D4CA]/50 flex items-center justify-center">
+              <div className="pt-2 border-t border-border flex items-center justify-center">
                 <button
                   type="button"
                   onClick={() => setIsMomoModalOpen(false)}
-                  className="rounded-xl border border-[#D8D4CA] px-4 py-2 text-xs font-semibold text-[#5C605C] hover:bg-[#FAF8F5] transition cursor-pointer"
+                  className="rounded-xl border border-border px-4 py-2 text-xs font-semibold text-muted-foreground hover:bg-muted transition cursor-pointer"
                 >
                   Đóng / Đổi phương thức khác
                 </button>
@@ -1429,71 +1434,64 @@ function CheckoutInner() {
       {/* ==================================================================== */}
       {isSuccessModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs animate-in fade-in duration-200">
-          <div className="w-full max-w-lg rounded-3xl border border-[#D8D4CA] bg-[#FAF8F5] p-6 sm:p-8 shadow-2xl space-y-6 text-center">
-            <div className="size-16 rounded-full bg-[#2D5A43]/10 text-[#2D5A43] flex items-center justify-center mx-auto">
+          <div className="w-full max-w-lg rounded-3xl border border-border bg-card p-6 sm:p-8 shadow-2xl space-y-6 text-center text-foreground">
+            <div className="size-16 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto">
               <CheckCircle2 className="size-10" />
             </div>
 
             <div className="space-y-1">
-              <span className="rounded-md bg-rose-600 px-2.5 py-0.5 text-xs font-bold text-white">
-                SkinSense Mall chính hãng
+              <span className="rounded-md bg-emerald-600 text-white px-2.5 py-0.5 text-xs font-bold">
+                LAVIEM Mall chính hãng
               </span>
-              <h3 className="font-serif text-2xl font-bold text-[#191B19] mt-2">
+              <h3 className="font-serif text-2xl font-bold text-foreground mt-2">
                 Đặt Hàng Thành Công!
               </h3>
-              <p className="text-xs text-[#5C605C]">
+              <p className="text-xs text-muted-foreground">
                 Cảm ơn bạn đã tin dùng sản phẩm chăm sóc da chính hãng từ gian hàng <strong>{activeShop.shopName}</strong>.
               </p>
             </div>
 
-            <div className="rounded-2xl bg-white border border-[#D8D4CA] p-4 text-xs space-y-2 text-left">
+            <div className="rounded-2xl bg-card border border-border p-4 text-xs space-y-2 text-left">
               <div className="flex justify-between">
-                <span className="text-[#5C605C]">Mã vận đơn:</span>
-                <strong className="font-mono text-[#C2410C] text-sm">{orderCode}</strong>
+                <span className="text-muted-foreground">{isEn ? "Order code:" : "Mã vận đơn:"}</span>
+                <strong className="font-mono text-emerald-700 dark:text-emerald-400 text-sm">{orderCode}</strong>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#5C605C]">Tổng thanh toán:</span>
-                <strong className="font-bold text-[#191B19]">{formatMoney(finalTotal)}</strong>
+                <span className="text-muted-foreground">{isEn ? "Total payment:" : "Tổng thanh toán:"}</span>
+                <strong className="font-bold text-foreground">{formatMoney(finalTotal)}</strong>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-[#5C605C]">Hình thức thanh toán:</span>
-                <span className="font-semibold text-[#191B19]">
+                <span className="text-muted-foreground">{isEn ? "Payment method:" : "Hình thức thanh toán:"}</span>
+                <span className="font-semibold text-foreground">
                   {paymentMethod === "momo" ? (
-                    <span className="text-[#1C1F1C] font-bold">Thanh toán mô phỏng (đã quét mã QR của shop)</span>
+                    <span className="font-bold">{isEn ? "Demo Payment (QR scanned)" : "Thanh toán mô phỏng (đã quét mã QR của shop)"}</span>
                   ) : paymentMethod === "cod" ? (
-                    "Thanh toán khi nhận hàng (COD)"
+                    isEn ? "Cash on Delivery (COD)" : "Thanh toán khi nhận hàng (COD)"
                   ) : (
-                    "Chuyển khoản VietQR"
+                    isEn ? "Bank Transfer (VietQR)" : "Chuyển khoản VietQR"
                   )}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#5C605C]">Đơn vị vận chuyển:</span>
-                <span className="text-[#191B19]">Giao nhanh (miễn phí vận chuyển)</span>
+                <span className="text-muted-foreground">{isEn ? "Shipping provider:" : "Đơn vị vận chuyển:"}</span>
+                <span className="text-foreground">{isEn ? "Express Delivery (Free shipping)" : "Giao nhanh (miễn phí vận chuyển)"}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#5C605C]">Dự kiến nhận hàng:</span>
-                <span className="font-medium text-[#2D5A43]">{deliveryWindow}</span>
+                <span className="text-muted-foreground">{isEn ? "Estimated delivery:" : "Dự kiến nhận hàng:"}</span>
+                <span className="font-medium text-emerald-700 dark:text-emerald-400">{deliveryWindow}</span>
               </div>
-              <div className="pt-2 border-t border-[#D8D4CA]/60 flex justify-between">
-                <span className="text-[#5C605C]">Địa chỉ giao:</span>
-                <span className="text-[#191B19] text-right max-w-[240px] truncate">{recipientAddress}</span>
+              <div className="pt-2 border-t border-border flex justify-between">
+                <span className="text-muted-foreground">{isEn ? "Delivery address:" : "Địa chỉ giao:"}</span>
+                <span className="text-foreground text-right max-w-[240px] truncate">{recipientAddress}</span>
               </div>
             </div>
 
             <div className="flex flex-col sm:flex-row gap-3">
               <Link
-                href="/user/profile"
-                className="flex-1 rounded-2xl bg-[#2D5A43] py-3 text-xs font-bold text-white shadow-xs hover:bg-[#214332] text-center flex items-center justify-center gap-1.5"
-              >
-                <Package className="size-4" />
-                <span>Theo Dõi Đơn Hàng</span>
-              </Link>
-              <Link
                 href="/products"
-                className="flex-1 rounded-2xl border border-[#D8D4CA] bg-white py-3 text-xs font-semibold text-[#191B19] hover:bg-[#FAF8F5] text-center flex items-center justify-center gap-1.5"
+                className="flex-1 rounded-2xl bg-foreground py-3 text-xs font-bold text-background shadow-xs hover:bg-emerald-700 hover:text-white text-center flex items-center justify-center gap-1.5 transition"
               >
-                <span>Tiếp Tục Mua Sắm</span>
+                <span>{isEn ? "Continue Shopping" : "Tiếp Tục Mua Sắm"}</span>
               </Link>
             </div>
           </div>
@@ -1503,13 +1501,13 @@ function CheckoutInner() {
       {/* MODAL: SỬA ĐỊA CHỈ NHẬN HÀNG */}
       {isAddressModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-md rounded-3xl border border-[#D8D4CA] bg-white p-6 shadow-xl space-y-4">
-            <div className="flex items-center justify-between border-b border-[#D8D4CA] pb-3">
-              <h4 className="font-bold text-sm text-[#191B19]">Cập Nhật Địa Chỉ Nhận Hàng</h4>
+          <div className="w-full max-w-md rounded-3xl border border-border bg-card p-6 shadow-xl space-y-4">
+            <div className="flex items-center justify-between border-b border-border pb-3">
+              <h4 className="font-bold text-sm text-foreground">{isEn ? "Update Delivery Address" : "Cập Nhật Địa Chỉ Nhận Hàng"}</h4>
               <button
                 type="button"
                 onClick={() => setIsAddressModalOpen(false)}
-                className="text-[#5C605C] hover:text-[#191B19] cursor-pointer"
+                className="text-muted-foreground hover:text-foreground cursor-pointer"
               >
                 <X className="size-5" />
               </button>
@@ -1517,53 +1515,53 @@ function CheckoutInner() {
 
             <div className="space-y-3 text-xs">
               <div>
-                <label className="block text-[#191B19] font-semibold mb-1">Họ và tên người nhận</label>
+                <label className="block text-foreground font-semibold mb-1">{isEn ? "Recipient Full Name" : "Họ và tên người nhận"}</label>
                 <input
                   type="text"
                   value={recipientName}
                   onChange={(e) => setRecipientName(e.target.value)}
-                  className="w-full rounded-xl border border-[#D8D4CA] bg-white px-3 py-2 text-xs text-[#191B19] focus:outline-none focus:border-[#C2410C]"
+                  className="w-full rounded-xl border border-border bg-background px-3 py-2 text-xs text-foreground focus:outline-none focus:border-primary"
                 />
               </div>
 
               <div>
-                <label className="block text-[#191B19] font-semibold mb-1">Số điện thoại</label>
+                <label className="block text-foreground font-semibold mb-1">{isEn ? "Phone Number" : "Số điện thoại"}</label>
                 <input
                   type="text"
                   value={recipientPhone}
                   onChange={(e) => setRecipientPhone(e.target.value)}
-                  className="w-full rounded-xl border border-[#D8D4CA] bg-white px-3 py-2 text-xs text-[#191B19] focus:outline-none focus:border-[#C2410C]"
+                  className="w-full rounded-xl border border-border bg-background px-3 py-2 text-xs text-foreground focus:outline-none focus:border-primary"
                 />
               </div>
 
               <div>
-                <label className="block text-[#191B19] font-semibold mb-1">Địa chỉ giao hàng chi tiết</label>
+                <label className="block text-foreground font-semibold mb-1">{isEn ? "Detailed Delivery Address" : "Địa chỉ giao hàng chi tiết"}</label>
                 <textarea
                   rows={2}
                   value={recipientAddress}
                   onChange={(e) => setRecipientAddress(e.target.value)}
-                  className="w-full rounded-xl border border-[#D8D4CA] bg-white px-3 py-2 text-xs text-[#191B19] focus:outline-none focus:border-[#C2410C]"
+                  className="w-full rounded-xl border border-border bg-background px-3 py-2 text-xs text-foreground focus:outline-none focus:border-primary"
                 />
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#D8D4CA]">
+            <div className="flex items-center justify-end gap-2 pt-2 border-t border-border">
               <button
                 type="button"
                 onClick={() => setIsAddressModalOpen(false)}
-                className="rounded-xl border border-[#D8D4CA] bg-white px-4 py-2 text-xs font-semibold text-[#5C605C]"
+                className="rounded-xl border border-border bg-card px-4 py-2 text-xs font-semibold text-muted-foreground hover:text-foreground cursor-pointer"
               >
-                Hủy
+                {isEn ? "Cancel" : "Hủy"}
               </button>
               <button
                 type="button"
                 onClick={() => {
                   setIsAddressModalOpen(false);
-                  toast.success("Đã cập nhật địa chỉ giao hàng!");
+                  toast.success(isEn ? "Delivery address updated!" : "Đã cập nhật địa chỉ giao hàng!");
                 }}
-                className="rounded-xl bg-[#C2410C] px-5 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#9A3412]"
+                className="rounded-xl bg-foreground px-5 py-2 text-xs font-bold text-background hover:bg-emerald-700 hover:text-white shadow-xs cursor-pointer transition"
               >
-                Lưu Địa Chỉ
+                {isEn ? "Save Address" : "Lưu Địa Chỉ"}
               </button>
             </div>
           </div>
@@ -1578,10 +1576,10 @@ export default function ShopCheckoutPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#E8E5DE] flex items-center justify-center p-6">
-          <div className="rounded-2xl border border-[#D8D4CA] bg-white p-6 shadow-sm flex items-center gap-3">
-            <span className="size-5 rounded-full border-2 border-[#C2410C] border-t-transparent animate-spin" />
-            <span className="text-sm font-semibold text-[#191B19]">Đang tải trang thanh toán...</span>
+        <div className="min-h-screen bg-background flex items-center justify-center p-6">
+          <div className="rounded-2xl border border-border bg-card p-6 shadow-sm flex items-center gap-3">
+            <span className="size-5 rounded-full border-2 border-emerald-600 border-t-transparent animate-spin" />
+            <span className="text-sm font-semibold text-foreground">Đang tải trang thanh toán...</span>
           </div>
         </div>
       }

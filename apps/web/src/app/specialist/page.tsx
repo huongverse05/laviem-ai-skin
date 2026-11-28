@@ -364,7 +364,7 @@ function SpecialistContent() {
               const slot = inferUsageSlot({ name: p.name, category: p.category });
               return {
                 name: p.name,
-                brand: p.brand || p.shopName || "Đối tác SkinSense",
+                brand: p.brand || p.shopName || "Đối tác LAVIEM",
                 category: p.category || "Dược mỹ phẩm đã duyệt",
                 imageUrl: p.coverImage || undefined,
                 activeIngredients: p.description ? p.description.slice(0, 80) : "Hoạt chất chuẩn y khoa",
@@ -820,7 +820,7 @@ function SpecialistContent() {
               <LogoMark className="size-9 transition group-hover:scale-105" />
               <div className="flex flex-col">
                 <span className="font-serif text-xl font-bold tracking-tight text-[#191B19] leading-tight">
-                  SkinSense <span className="text-[#2D5A43] font-sans text-xs font-bold tracking-wider">CLINICAL</span>
+                  LAVIEM <span className="text-[#2D5A43] font-sans text-xs font-bold tracking-wider">CLINICAL</span>
                 </span>
                 <span className="text-xs font-medium text-[#5C605C]">
                   Cổng Bác sĩ Da liễu & Kê Phác đồ

@@ -47,7 +47,7 @@ function PayDemoInner() {
       const s = sp.get("shop");
       if (s) return s;
     }
-    return searchParams.get("shop") || "SkinSense Mall Flagship";
+    return searchParams.get("shop") || "LAVIEM Mall Flagship";
   });
 
   // Tự động đồng bộ với Backend: Lấy chính xác giá và mã đơn hàng vừa bấm trên máy tính
@@ -63,7 +63,7 @@ function PayDemoInner() {
         const a = sp.get("amount");
         if (a) amt = parseInt(a, 10);
       }
-      if (!shop || shop === "SkinSense Mall Flagship") {
+      if (!shop || shop === "LAVIEM Mall Flagship") {
         const s = sp.get("shop");
         if (s) shop = s;
       }

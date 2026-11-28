@@ -120,7 +120,7 @@ const ROLE_SETTINGS: Record<RoleType, RoleConfig> = {
     badgeClass: "bg-[#2D5A43]/10 text-[#2D5A43] border-[#2D5A43]/30",
     primaryColor: "#2D5A43",
     backHref: "/products",
-    backLabel: "Cửa hàng SkinSense",
+    backLabel: "Cửa hàng LAVIEM",
     portalHref: "/user/routine",
     portalLabel: "Xem Phác Đồ Routine",
     icon: User,
@@ -140,12 +140,12 @@ const ROLE_SETTINGS: Record<RoleType, RoleConfig> = {
   shop: {
     role: "shop",
     title: "Hồ Sơ Cửa Hàng (Shop)",
-    roleBadge: "SkinSense Mall",
-    badgeClass: "bg-[#C2410C]/10 text-[#C2410C] border-[#C2410C]/30",
-    primaryColor: "#C2410C",
-    backHref: "/shop",
+    roleBadge: "LAVIEM Mall",
+    badgeClass: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/30",
+    primaryColor: "#059669",
+    backHref: "/seller/dashboard",
     backLabel: "Kênh Bán Hàng",
-    portalHref: "/shop",
+    portalHref: "/seller/dashboard",
     portalLabel: "Quản Lý Gian Hàng",
     icon: Store,
   },
@@ -335,7 +335,7 @@ export function RoleProfileView({ role }: { role: RoleType }) {
   const [isChatOpen, setIsChatOpen] = useState(false);
   const [chatOrder, setChatOrder] = useState<UserOrder | null>(null);
   const [activeChatShopId, setActiveChatShopId] = useState<string>("skinsense_mall");
-  const [activeChatShopName, setActiveChatShopName] = useState<string>("Gian hàng SkinSense Mall");
+  const [activeChatShopName, setActiveChatShopName] = useState<string>("Gian hàng LAVIEM Mall");
   const [chatMessages, setChatMessages] = useState<ChatMessageItem[]>([]);
   const [chatInput, setChatInput] = useState("");
   const [isShopTyping, setIsShopTyping] = useState(false);
@@ -672,7 +672,7 @@ export function RoleProfileView({ role }: { role: RoleType }) {
 
   // Mở chat với Shop (TÁCH BIỆT THEO TỪNG SHOP)
   async function openChatWithShop(order?: UserOrder) {
-    const sName = order?.shopName || "SkinSense Mall";
+    const sName = order?.shopName || "LAVIEM Mall";
     const sId = normalizeShopId(sName);
     setChatOrder(order || null);
     setIsChatOpen(true);
@@ -823,7 +823,7 @@ export function RoleProfileView({ role }: { role: RoleType }) {
 
   return (
     <div className="min-h-screen bg-[#E8E5DE] text-[#191B19] antialiased">
-      {/* HEADER TƯƠNG ĐỒNG VỚI HỆ THỐNG SKINSENSE */}
+      {/* HEADER TƯƠNG ĐỒNG VỚI HỆ THỐNG LAVIEM */}
       <header className="sticky top-0 z-30 border-b border-[#D8D4CA] bg-[#E8E5DE]/95 backdrop-blur-md">
         <div className="mx-auto flex min-h-16 max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-2.5 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
@@ -852,17 +852,17 @@ export function RoleProfileView({ role }: { role: RoleType }) {
             {role === "customer" && (
               <Link
                 href="/products"
-                className="flex items-center gap-1.5 h-9 rounded-xl border border-[#C2410C]/40 bg-[#C2410C]/10 px-3.5 text-xs font-bold text-[#C2410C] hover:bg-[#C2410C] hover:text-white transition shadow-2xs"
+                className="flex items-center gap-1.5 h-9 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3.5 text-xs font-bold text-emerald-700 dark:text-emerald-400 hover:bg-emerald-600 hover:text-white transition shadow-2xs"
                 title="Khám phá danh sách dược mỹ phẩm chính hãng"
               >
                 <ShoppingBag className="size-3.5" />
-                <span>Cửa Hàng Mua Sắm</span>
+                <span>Mua Dược Mỹ Phẩm</span>
               </Link>
             )}
             {role === "shop" && (
               <Link
-                href="/shop"
-                className="flex items-center gap-1.5 h-9 rounded-xl border border-[#C2410C]/40 bg-[#C2410C]/10 px-3.5 text-xs font-bold text-[#C2410C] hover:bg-[#C2410C] hover:text-white transition shadow-2xs"
+                href="/seller/products"
+                className="flex items-center gap-1.5 h-9 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3.5 text-xs font-bold text-emerald-700 dark:text-emerald-400 hover:bg-emerald-600 hover:text-white transition shadow-2xs"
                 title="Xem danh sách quản lý sản phẩm của gian hàng"
               >
                 <Package className="size-3.5" />
@@ -1090,7 +1090,7 @@ export function RoleProfileView({ role }: { role: RoleType }) {
                       <ShoppingBag className="size-12 text-[#D8D4CA] mx-auto stroke-1" />
                       <h4 className="text-sm font-bold text-[#191B19]">Chưa có đơn hàng nào</h4>
                       <p className="text-xs text-[#5C605C] max-w-sm mx-auto">
-                        Bạn chưa có đơn hàng nào trong mục này. Hãy ghé qua SkinSense Mall để chọn mua sản phẩm chăm sóc da nhé!
+                        Bạn chưa có đơn hàng nào trong mục này. Hãy ghé qua LAVIEM Mall để chọn mua sản phẩm chăm sóc da nhé!
                       </p>
                       <Link
                         href="/products"
@@ -1129,8 +1129,8 @@ export function RoleProfileView({ role }: { role: RoleType }) {
                             <div className="border-b border-[#D8D4CA] bg-white px-5 py-3.5 flex items-center justify-between flex-wrap gap-2 text-xs">
                               <div className="flex items-center gap-2.5 font-bold text-[#191B19]">
                                 <div className="flex items-center gap-1.5">
-                                  <Store className="size-3.5 text-[#C2410C]" />
-                                  <span>{order.shopName || "Gian hàng SkinSense Mall"}</span>
+                                  <Store className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+                                  <span>{order.shopName || "Gian hàng LAVIEM Mall"}</span>
                                   <span className="rounded bg-rose-600 px-1.5 py-0.2 text-[9px] text-white font-bold">
                                     Mall
                                   </span>
@@ -1355,8 +1355,8 @@ export function RoleProfileView({ role }: { role: RoleType }) {
 
                               <div className="flex items-center gap-2.5 flex-wrap">
                                 <div className="text-right mr-1">
-                                  <span className="text-[11px] text-[#5C605C] mr-1.5">Thành tiền:</span>
-                                  <strong className={`text-sm font-extrabold ${isCancelled ? "text-[#5C605C] line-through" : "text-[#C2410C]"}`}>
+                                  <span className="text-[11px] text-muted-foreground mr-1.5">Thành tiền:</span>
+                                  <strong className={`text-sm font-extrabold ${isCancelled ? "text-muted-foreground line-through" : "text-emerald-600 dark:text-emerald-400"}`}>
                                     {formatMoney(order.totalAmount)}
                                   </strong>
                                 </div>
@@ -1433,7 +1433,7 @@ export function RoleProfileView({ role }: { role: RoleType }) {
                                           <button
                                             type="button"
                                             onClick={() => handleOpenReviewModal(order, "create")}
-                                            className="flex items-center gap-1.5 h-8.5 px-3.5 rounded-xl bg-[#C2410C] text-xs font-bold text-white hover:bg-[#9A3412] transition shadow-xs cursor-pointer"
+                                            className="flex items-center gap-1.5 h-8.5 px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs font-bold text-white transition shadow-xs cursor-pointer"
                                           >
                                             <Star className="size-3.5 fill-amber-300 text-amber-300" />
                                             <span>Viết Đánh Giá</span>
@@ -1458,7 +1458,7 @@ export function RoleProfileView({ role }: { role: RoleType }) {
                                     {isPending && (
                                       <Link
                                         href={`/shop/checkout?orderCode=${order.orderCode}&amount=${order.totalAmount}`}
-                                        className="flex items-center gap-1 h-8.5 px-3.5 rounded-xl bg-[#C2410C] text-xs font-bold text-white shadow-2xs hover:bg-[#9A3412] transition"
+                                        className="flex items-center gap-1 h-8.5 px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs font-bold text-white shadow-2xs transition"
                                       >
                                         <QrCode className="size-3" />
                                         <span>Thanh toán</span>
@@ -1764,7 +1764,7 @@ export function RoleProfileView({ role }: { role: RoleType }) {
                             <div className="rounded-xl border border-[#D8D4CA] bg-white p-3.5">
                               <span className="text-[11px] font-semibold text-[#5C605C] block">Địa chỉ nhận hàng mặc định</span>
                               <p className="text-sm font-bold text-[#191B19] mt-1 flex items-center gap-2">
-                                <MapPin className="size-4 text-[#C2410C] shrink-0" />
+                                <MapPin className="size-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                                 <span>{custAddress || "Chưa cập nhật"}</span>
                               </p>
                             </div>
@@ -1834,27 +1834,27 @@ export function RoleProfileView({ role }: { role: RoleType }) {
                         {role === "shop" && (
                           <div className="space-y-3">
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                              <div className="rounded-xl border border-[#D8D4CA] bg-white p-3.5">
-                                <span className="text-[11px] font-semibold text-[#5C605C] block">Tên gian hàng chính thức</span>
-                                <p className="text-sm font-bold text-[#191B19] mt-1 flex items-center gap-2">
-                                  <Store className="size-4 text-[#C2410C]" />
+                              <div className="rounded-xl border border-border bg-card p-3.5">
+                                <span className="text-[11px] font-semibold text-muted-foreground block">Tên gian hàng chính thức</span>
+                                <p className="text-sm font-bold text-foreground mt-1 flex items-center gap-2">
+                                  <Store className="size-4 text-emerald-600 dark:text-emerald-400" />
                                   <span>{shopName || "Chưa cập nhật"}</span>
                                 </p>
                               </div>
 
-                              <div className="rounded-xl border border-[#D8D4CA] bg-white p-3.5">
-                                <span className="text-[11px] font-semibold text-[#5C605C] block">Mã số GPKD / CBMP</span>
-                                <p className="text-sm font-bold text-[#191B19] mt-1 flex items-center gap-2">
-                                  <FileText className="size-4 text-[#5C605C]" />
+                              <div className="rounded-xl border border-border bg-card p-3.5">
+                                <span className="text-[11px] font-semibold text-muted-foreground block">Mã số GPKD / CBMP</span>
+                                <p className="text-sm font-bold text-foreground mt-1 flex items-center gap-2">
+                                  <FileText className="size-4 text-muted-foreground" />
                                   <span>{shopLicense || "Chưa cập nhật"}</span>
                                 </p>
                               </div>
                             </div>
 
-                            <div className="rounded-xl border border-[#D8D4CA] bg-white p-3.5">
-                              <span className="text-[11px] font-semibold text-[#5C605C] block">Địa chỉ kho hàng & Trụ sở đăng ký</span>
-                              <p className="text-sm font-bold text-[#191B19] mt-1 flex items-center gap-2">
-                                <MapPin className="size-4 text-[#C2410C] shrink-0" />
+                            <div className="rounded-xl border border-border bg-card p-3.5">
+                              <span className="text-[11px] font-semibold text-muted-foreground block">Địa chỉ kho hàng & Trụ sở đăng ký</span>
+                              <p className="text-sm font-bold text-foreground mt-1 flex items-center gap-2">
+                                <MapPin className="size-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                                 <span>{shopAddress || "Chưa cập nhật"}</span>
                               </p>
                             </div>
@@ -1876,7 +1876,7 @@ export function RoleProfileView({ role }: { role: RoleType }) {
                               <span>Đặc quyền Quản trị Toàn quyền (Super Admin)</span>
                             </div>
                             <p className="text-xs text-[#5C605C] leading-relaxed">
-                              Toàn quyền kiểm soát cơ sở dữ liệu Supabase, kiểm duyệt phê duyệt tài khoản Bác sĩ, cấp phép gian hàng SkinSense Mall và cấu hình luồng thanh toán.
+                              Toàn quyền kiểm soát cơ sở dữ liệu Supabase, kiểm duyệt phê duyệt tài khoản Bác sĩ, cấp phép gian hàng LAVIEM Mall và cấu hình luồng thanh toán.
                             </p>
                             <div className="pt-2 text-xs text-[#191B19] font-medium">
                               <strong>Đơn vị trực thuộc:</strong> Viện CNTT & Y tế Số VKU
@@ -2192,7 +2192,7 @@ export function RoleProfileView({ role }: { role: RoleType }) {
                 <p className="text-[11px] text-[#5C605C] mt-0.5">
                   Phân loại: <span className="font-medium text-[#191B19]">{reviewOrder.items?.[0]?.variant || "Mặc định"}</span>
                 </p>
-                <p className="text-[11px] font-semibold text-[#C2410C]">
+                <p className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
                   {formatMoney(reviewOrder.totalAmount)}
                 </p>
               </div>
@@ -2364,7 +2364,7 @@ export function RoleProfileView({ role }: { role: RoleType }) {
                       type="button"
                       disabled={reviewSubmitting}
                       onClick={handleSubmitReview}
-                      className="flex items-center gap-1.5 h-8.5 px-4 rounded-xl bg-[#C2410C] text-xs font-bold text-white shadow-xs hover:bg-[#9A3412] transition cursor-pointer disabled:opacity-50"
+                      className="flex items-center gap-1.5 h-8.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs font-bold text-white shadow-xs transition cursor-pointer disabled:opacity-50"
                     >
                       {reviewSubmitting && <RefreshCw className="size-3 animate-spin" />}
                       <span>Gửi Đánh Giá Của Bạn</span>
@@ -2427,7 +2427,7 @@ export function RoleProfileView({ role }: { role: RoleType }) {
               { id: "larocheposay", name: "La Roche-Posay" },
               { id: "bioderma", name: "Bioderma" },
               { id: "cerave", name: "CeraVe" },
-              { id: "skinsense_mall", name: "SkinSense Mall" },
+              { id: "skinsense_mall", name: "LAVIEM Mall" },
             ].map((s) => (
               <button
                 key={s.id}
@@ -2440,7 +2440,7 @@ export function RoleProfileView({ role }: { role: RoleType }) {
                       ? "Bioderma Official Store"
                       : s.id === "cerave"
                       ? "CeraVe Official Mall"
-                      : "SkinSense Official Medical Mall";
+                      : "LAVIEM Official Medical Mall";
                   void loadChatThreadForShop(s.id, sName, chatOrder);
                 }}
                 className={`px-2.5 py-0.5 rounded-md text-[10px] font-bold transition shrink-0 cursor-pointer ${

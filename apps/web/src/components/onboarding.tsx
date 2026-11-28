@@ -22,7 +22,7 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
       <div className="mt-auto flex flex-col gap-[22px] px-6 pt-20 pb-9 md:my-0 md:flex-1 md:justify-center md:gap-8 md:pt-0 md:pr-[120px] md:pb-0 md:pl-[72px]">
         <div className="hidden items-center gap-3 md:flex">
           <LogoMark className="size-8" />
-          <span className="font-display text-[18px] tracking-[0.2em]">SKINSENSE</span>
+          <span className="font-display text-[18px] tracking-[0.2em]">LAVIEM</span>
         </div>
         <h1 className="font-display text-[44px] leading-[1.15] font-light text-balance md:text-[54px] md:leading-[1.12]">{t("title")}</h1>
 

@@ -606,7 +606,7 @@ export default function AdminDashboardPage() {
               <LogoMark className="size-7 transition group-hover:scale-105" />
               <div className="flex flex-col">
                 <span className="font-display text-sm tracking-[0.2em] uppercase font-bold text-foreground">
-                  SkinSense
+                  LAVIEM
                 </span>
                 <span className="text-[10px] tracking-wider uppercase text-muted-foreground font-semibold">
                   Cổng Quản Trị Hệ Thống Sàn
@@ -1246,7 +1246,7 @@ export default function AdminDashboardPage() {
             <div className="rounded-xl border border-emerald-600/30 bg-emerald-500/10 p-4 text-xs sm:text-sm">
               <div className="flex items-center gap-2 font-semibold text-emerald-900 dark:text-emerald-200">
                 <ShieldCheck className="size-4.5 text-emerald-600" />
-                <span>Quy trình đảm bảo chuyên môn Y tế SkinSense</span>
+                <span>Quy trình đảm bảo chuyên môn Y tế LAVIEM</span>
               </div>
               <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
                 Khi Bác sĩ đăng ký, tài khoản mặc định ở trạng thái <strong>Chờ duyệt (Pending)</strong>. Sau khi Super Admin Trần Thị Ngọc Hà kiểm tra số CCHN trên Cổng thông tin Bộ Y tế và bấm <strong>&quot;Phê duyệt&quot;</strong>, Bác sĩ mới có thể truy cập cổng <code>/specialist</code> để kê phác đồ da và tư vấn bệnh nhân.

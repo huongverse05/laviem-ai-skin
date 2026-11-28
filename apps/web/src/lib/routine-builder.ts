@@ -28,6 +28,17 @@ export const ROUTINE_STEP_LABELS: Record<RoutineStepCategory, string> = {
   Sunscreen: "Chống nắng",
 };
 
+export const ROUTINE_STEP_LABELS_EN: Record<RoutineStepCategory, string> = {
+  Cleanser: "Cleanser",
+  Treatment: "Treatment & Serums",
+  Moisturizer: "Moisturizer & Repair",
+  Sunscreen: "Sunscreen",
+};
+
+export function getRoutineStepLabel(category: RoutineStepCategory, locale?: string): string {
+  return locale === "en" ? ROUTINE_STEP_LABELS_EN[category] : ROUTINE_STEP_LABELS[category];
+}
+
 const FALLBACK_NAME_ACTIVES: Array<{ pattern: RegExp; label: string }> = [
   { pattern: /\bhyalu\b|hyaluronic/i, label: "Hyaluronic Acid" },
   { pattern: /\bb5\b|panthenol|cicaplast/i, label: "Panthenol B5" },
@@ -119,8 +130,12 @@ function combinedText(p: RoutineCandidateProduct): string {
 }
 
 /** Checks a user-assembled routine for common irritating or destabilizing active combinations. */
-export function detectActiveConflicts(products: RoutineCandidateProduct[]): RoutineConflictWarning[] {
+export function detectActiveConflicts(
+  products: RoutineCandidateProduct[],
+  locale?: string,
+): RoutineConflictWarning[] {
   const warnings: RoutineConflictWarning[] = [];
+  const isEn = locale === "en";
 
   const retinoids = products.filter((p) => /retinol|retinal|retinoid|tretinoin|adapalene/.test(combinedText(p)));
   const exfoliants = products.filter((p) =>
@@ -135,8 +150,12 @@ export function detectActiveConflicts(products: RoutineCandidateProduct[]): Rout
       warnings.push({
         id: "retinoid-exfoliant",
         severity: "caution",
-        title: "Không dùng chung buổi: Retinol + Acid tẩy da chết (BHA/LHA/AHA)",
-        advice: "Nên tách sử dụng cách ngày hoặc dùng BHA/LHA buổi sáng, Retinol buổi tối để tránh đỏ rát hàng rào da.",
+        title: isEn
+          ? "Do not combine in same session: Retinol + Exfoliating Acids (BHA/LHA/AHA)"
+          : "Không dùng chung buổi: Retinol + Acid tẩy da chết (BHA/LHA/AHA)",
+        advice: isEn
+          ? "Alternate days or use BHA/LHA in the morning and Retinol at night to avoid skin irritation."
+          : "Nên tách sử dụng cách ngày hoặc dùng BHA/LHA buổi sáng, Retinol buổi tối để tránh đỏ rát hàng rào da.",
         products: names,
       });
     }
@@ -148,8 +167,12 @@ export function detectActiveConflicts(products: RoutineCandidateProduct[]): Rout
       warnings.push({
         id: "retinoid-vitc",
         severity: "info",
-        title: "Tách buổi: Vitamin C (Sáng) & Retinol (Tối)",
-        advice: "Dùng Vitamin C trước kem chống nắng vào buổi sáng và giữ Retinol riêng cho chu trình buổi tối.",
+        title: isEn
+          ? "Separate sessions: Vitamin C (AM) & Retinol (PM)"
+          : "Tách buổi: Vitamin C (Sáng) & Retinol (Tối)",
+        advice: isEn
+          ? "Use Vitamin C before sunscreen in the morning and keep Retinol for your evening routine."
+          : "Dùng Vitamin C trước kem chống nắng vào buổi sáng và giữ Retinol riêng cho chu trình buổi tối.",
         products: names,
       });
     }
@@ -161,8 +184,12 @@ export function detectActiveConflicts(products: RoutineCandidateProduct[]): Rout
       warnings.push({
         id: "retinoid-bpo",
         severity: "caution",
-        title: "Tránh bôi đè: Retinol + Benzoyl Peroxide",
-        advice: "Benzoyl Peroxide có thể làm giảm hoạt tính Retinol thông thường. Nên dùng BPO buổi sáng hoặc cách ngày.",
+        title: isEn
+          ? "Avoid layering: Retinol + Benzoyl Peroxide"
+          : "Tránh bôi đè: Retinol + Benzoyl Peroxide",
+        advice: isEn
+          ? "Benzoyl Peroxide may reduce the efficacy of traditional Retinol. Use BPO in the morning or on alternate days."
+          : "Benzoyl Peroxide có thể làm giảm hoạt tính Retinol thông thường. Nên dùng BPO buổi sáng hoặc cách ngày.",
         products: names,
       });
     }
@@ -172,8 +199,12 @@ export function detectActiveConflicts(products: RoutineCandidateProduct[]): Rout
     warnings.push({
       id: "multi-exfoliant",
       severity: "info",
-      title: "Routine có nhiều hơn 1 sản phẩm chứa Acid (BHA/LHA/AHA)",
-      advice: "Theo dõi tình trạng khô căng và ưu tiên kết hợp kem phục hồi Panthenol B5 hoặc Ceramides.",
+      title: isEn
+        ? "Routine contains more than 1 exfoliating acid product (BHA/LHA/AHA)"
+        : "Routine có nhiều hơn 1 sản phẩm chứa Acid (BHA/LHA/AHA)",
+      advice: isEn
+        ? "Monitor skin for tightness and pair with Panthenol B5 or Ceramides for recovery."
+        : "Theo dõi tình trạng khô căng và ưu tiên kết hợp kem phục hồi Panthenol B5 hoặc Ceramides.",
       products: exfoliants.map((p) => p.name),
     });
   }

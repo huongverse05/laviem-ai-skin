@@ -25,6 +25,7 @@ import {
   SidebarFooter,
 } from "@/components/ui/sidebar";
 import { Badge } from "@/components/ui/badge";
+import { LogoMark } from "@/components/site-header";
 
 const SELLER_NAV_ITEMS = [
   { key: "dashboard", href: "/seller/dashboard", icon: LayoutDashboard, label: "Bảng điều khiển", short: "Tổng quan" },
@@ -42,9 +43,9 @@ function DesktopSellerNav() {
     <Sidebar collapsible="none" className="sticky top-0 hidden h-svh gap-6 border-r px-4 py-6 md:flex bg-card">
       <SidebarHeader className="p-0 px-3 flex flex-col gap-1">
         <div className="flex items-center justify-between">
-          <span className="font-display text-[22px] font-medium leading-tight text-foreground flex items-center gap-2">
-            <Sparkles className="size-5 text-emerald-600" />
-            SkinSense
+          <span className="font-display text-[22px] font-medium tracking-[0.08em] leading-tight text-foreground flex items-center gap-2">
+            <LogoMark className="size-6 shrink-0" />
+            LAVIEM
           </span>
           <Badge variant="outline" className="bg-emerald-500/10 text-emerald-600 border-emerald-500/20 text-[10px] uppercase font-bold">
             SELLER
@@ -86,7 +87,7 @@ function DesktopSellerNav() {
             >
               <Link href="/app">
                 <ArrowLeft className="size-4 shrink-0 text-muted-foreground" />
-                <span>Về ứng dụng SkinSense</span>
+                <span>Về ứng dụng LAVIEM</span>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>

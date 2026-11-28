@@ -103,8 +103,8 @@ export function UserPrescribedRoutine({ routine }: { routine: PrescribedRoutineD
   return (
     <div className="space-y-6 max-w-6xl mx-auto">
       {/* 1. KHỐI THÔNG TIN BỆNH ÁN & BÁC SĨ (ĐẦY ĐẶN, THOÁNG ĐÃNG, VỪA KHUNG MÀN HÌNH) */}
-      <div className="rounded-3xl border border-[#D8D4CA] bg-[#FAF8F5] p-5 sm:p-6 shadow-xs space-y-4">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#D8D4CA]/70 pb-4">
+      <div className="rounded-3xl border border-border bg-card p-5 sm:p-6 shadow-xs space-y-4">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-border/70 pb-4">
           {/* Thông tin Bác sĩ */}
           <div className="flex items-center gap-3.5">
             {ownImageUrl(routine.doctor.avatar) ? (
@@ -112,25 +112,25 @@ export function UserPrescribedRoutine({ routine }: { routine: PrescribedRoutineD
                 name={routine.doctor.name}
                 src={routine.doctor.avatar}
                 label={routine.doctor.name}
-                className="size-14 rounded-2xl border-2 border-[#2D5A43] shadow-xs"
+                className="size-14 rounded-2xl border-2 border-emerald-600 shadow-xs"
               />
             ) : (
-              <span className="size-14 rounded-2xl border-2 border-[#2D5A43] bg-[#2D5A43]/10 text-[#2D5A43] flex items-center justify-center shrink-0">
+              <span className="size-14 rounded-2xl border-2 border-emerald-600 bg-emerald-500/10 text-emerald-600 flex items-center justify-center shrink-0">
                 <Stethoscope className="size-6" />
               </span>
             )}
             <div>
               <div className="flex items-center gap-2">
-                <span className="rounded bg-[#2D5A43] px-2 py-0.5 text-[10px] font-bold text-white flex items-center gap-1">
+                <span className="rounded bg-emerald-600 px-2 py-0.5 text-[10px] font-bold text-white flex items-center gap-1">
                   <BadgeCheck className="size-3" />
                   <span>Bác Sĩ Phụ Trách</span>
                 </span>
-                <span className="text-xs text-[#5C605C] font-mono">{routine.doctor.licenseNumber}</span>
+                <span className="text-xs text-muted-foreground font-mono">{routine.doctor.licenseNumber}</span>
               </div>
-              <h3 className="font-serif text-lg font-bold text-[#191B19] mt-0.5">
+              <h3 className="font-serif text-lg font-bold text-foreground mt-0.5">
                 {routine.doctor.name}
               </h3>
-              <p className="text-xs text-[#5C605C]">
+              <p className="text-xs text-muted-foreground">
                 {[routine.doctor.hospital, routine.doctor.title].filter(Boolean).join(" • ")}
               </p>
             </div>
@@ -138,15 +138,15 @@ export function UserPrescribedRoutine({ routine }: { routine: PrescribedRoutineD
 
           {/* Phác đồ & Lịch khám */}
           <div className="flex flex-wrap items-center gap-3 text-xs">
-            <div className="rounded-2xl bg-white border border-[#D8D4CA] px-3.5 py-2">
-              <span className="text-[10px] text-[#5C605C] block uppercase font-semibold">Tên Phác Đồ:</span>
-              <strong className="text-[#C2410C] text-sm font-serif">{routine.planTitle}</strong>
+            <div className="rounded-2xl bg-muted/40 border border-border px-3.5 py-2">
+              <span className="text-[10px] text-muted-foreground block uppercase font-semibold">Tên Phác Đồ:</span>
+              <strong className="text-emerald-600 dark:text-emerald-400 text-sm font-serif">{routine.planTitle}</strong>
             </div>
 
-            <div className="rounded-2xl bg-white border border-[#D8D4CA] px-3.5 py-2">
-              <span className="text-[10px] text-[#5C605C] block uppercase font-semibold">Tái Khám:</span>
-              <strong className="text-[#191B19] flex items-center gap-1">
-                <Calendar className="size-3 text-[#2D5A43]" />
+            <div className="rounded-2xl bg-muted/40 border border-border px-3.5 py-2">
+              <span className="text-[10px] text-muted-foreground block uppercase font-semibold">Tái Khám:</span>
+              <strong className="text-foreground flex items-center gap-1">
+                <Calendar className="size-3 text-emerald-600 dark:text-emerald-400" />
                 {routine.revisitDate}
               </strong>
             </div>
@@ -235,32 +235,32 @@ export function UserPrescribedRoutine({ routine }: { routine: PrescribedRoutineD
         {filteredProducts.map((prod) => (
           <div
             key={prod.id}
-            className="group rounded-3xl border border-[#D8D4CA] bg-white p-5 shadow-xs hover:border-[#C2410C]/60 hover:shadow-md transition-all flex flex-col justify-between space-y-4"
+            className="group rounded-3xl border border-border bg-card p-5 shadow-xs hover:border-emerald-600/60 hover:shadow-md transition-all flex flex-col justify-between space-y-4"
           >
             {/* Header Thẻ: Bước & Thời điểm dùng */}
-            <div className="flex items-center justify-between border-b border-[#D8D4CA]/60 pb-3">
+            <div className="flex items-center justify-between border-b border-border/60 pb-3">
               <div className="flex items-center gap-2">
-                <span className="rounded-xl bg-[#2D5A43] px-2.5 py-1 text-xs font-bold text-white shadow-2xs">
+                <span className="rounded-xl bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white shadow-2xs">
                   {prod.stepName.split("•")[0].trim()}
                 </span>
-                <span className="text-xs font-semibold text-[#C2410C]">
+                <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
                   {prod.stepName.split("•")[1]?.trim()}
                 </span>
               </div>
 
               <div className="flex items-center gap-1.5 text-xs">
                 {prod.timing === "morning" && (
-                  <span className="flex items-center gap-1 rounded-lg bg-amber-50 border border-amber-200 px-2 py-0.5 text-amber-800 font-bold text-[11px]">
+                  <span className="flex items-center gap-1 rounded-lg bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 text-amber-800 dark:text-amber-300 font-bold text-[11px]">
                     <Sun className="size-3" /> Buổi Sáng
                   </span>
                 )}
                 {prod.timing === "evening" && (
-                  <span className="flex items-center gap-1 rounded-lg bg-indigo-50 border border-indigo-200 px-2 py-0.5 text-indigo-800 font-bold text-[11px]">
+                  <span className="flex items-center gap-1 rounded-lg bg-indigo-500/10 border border-indigo-500/20 px-2 py-0.5 text-indigo-800 dark:text-indigo-300 font-bold text-[11px]">
                     <Moon className="size-3" /> Buổi Tối
                   </span>
                 )}
                 {prod.timing === "both" && (
-                  <span className="rounded-lg bg-teal-50 border border-teal-200 px-2 py-0.5 text-teal-800 font-bold text-[11px]">
+                  <span className="rounded-lg bg-teal-500/10 border border-teal-500/20 px-2 py-0.5 text-teal-800 dark:text-teal-300 font-bold text-[11px]">
                     Sáng & Tối
                   </span>
                 )}
@@ -269,7 +269,7 @@ export function UserPrescribedRoutine({ routine }: { routine: PrescribedRoutineD
 
             {/* Thân Thẻ: Ảnh to rõ + Tên sản phẩm + Hoạt chất + Cách dùng (Đầy đặn vừa vặn) */}
             <div className="flex items-start gap-4">
-              <div className="relative size-24 sm:size-28 shrink-0 overflow-hidden rounded-2xl border border-[#D8D4CA] bg-neutral-100 shadow-2xs">
+              <div className="relative size-24 sm:size-28 shrink-0 overflow-hidden rounded-2xl border border-border bg-muted/30 shadow-2xs">
                 <SafeProductImage
                   src={prod.image}
                   alt={prod.name}
@@ -285,45 +285,45 @@ export function UserPrescribedRoutine({ routine }: { routine: PrescribedRoutineD
               </div>
 
               <div className="space-y-1.5 flex-1 min-w-0">
-                <span className="text-[11px] font-bold text-[#5C605C] uppercase tracking-wider block">
-                  {prod.brand} (SkinSense Mall)
+                <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider block">
+                  {prod.brand} (LAVIEM Mall)
                 </span>
 
-                <h4 className="font-bold text-base text-[#191B19] leading-snug">
+                <h4 className="font-bold text-base text-foreground leading-snug">
                   {prod.name}
                 </h4>
 
-                <p className="text-xs text-[#2D5A43] font-medium leading-relaxed">
+                <p className="text-xs text-emerald-700 dark:text-emerald-400 font-medium leading-relaxed">
                   <strong>Mục tiêu:</strong> {prod.targetGoal}
                 </p>
               </div>
             </div>
 
             {/* Chi tiết hoạt chất y tế & Hướng dẫn sử dụng */}
-            <div className="rounded-2xl bg-[#FAF8F5] border border-[#D8D4CA]/80 p-3.5 text-xs space-y-2">
-              <div className="flex items-start gap-1.5 text-[#4A4D4A]">
-                <FlaskConical className="size-3.5 text-[#C2410C] shrink-0 mt-0.5" />
+            <div className="rounded-2xl bg-muted/40 border border-border/80 p-3.5 text-xs space-y-2">
+              <div className="flex items-start gap-1.5 text-muted-foreground">
+                <FlaskConical className="size-3.5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
                 <span>
-                  <strong className="text-[#191B19]">Hoạt chất:</strong> {prod.actives}
+                  <strong className="text-foreground">Hoạt chất:</strong> {prod.actives}
                 </span>
               </div>
-              <div className="flex items-start gap-1.5 text-[#4A4D4A]">
-                <Droplets className="size-3.5 text-[#2D5A43] shrink-0 mt-0.5" />
+              <div className="flex items-start gap-1.5 text-muted-foreground">
+                <Droplets className="size-3.5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
                 <span>
-                  <strong className="text-[#191B19]">Cách dùng:</strong> {prod.usageGuide}
+                  <strong className="text-foreground">Cách dùng:</strong> {prod.usageGuide}
                 </span>
               </div>
             </div>
 
             {/* Giá tham khảo tại Shop + Liên kết chi tiết nếu sản phẩm đang bán trên sàn */}
-            <div className="pt-2 border-t border-[#D8D4CA]/60 flex flex-wrap items-center justify-between gap-2 text-xs">
-              <div className="flex items-center gap-2 text-[#5C605C]">
-                <ShieldCheck className="size-4 text-[#2D5A43]" />
-                <span>Chính hãng tại SkinSense Mall</span>
+            <div className="pt-2 border-t border-border/60 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div className="flex items-center gap-2 text-muted-foreground">
+                <ShieldCheck className="size-4 text-emerald-600 dark:text-emerald-400" />
+                <span>Chính hãng tại LAVIEM Mall</span>
                 {prod.productId && (
                   <Link
                     href={`/products?productId=${encodeURIComponent(prod.productId)}`}
-                    className="font-bold text-[#2D5A43] hover:underline"
+                    className="font-bold text-emerald-600 dark:text-emerald-400 hover:underline"
                   >
                     Xem sản phẩm →
                   </Link>
@@ -331,11 +331,11 @@ export function UserPrescribedRoutine({ routine }: { routine: PrescribedRoutineD
               </div>
 
               {prod.priceVnd > 0 && <div className="flex items-baseline gap-2">
-                <span className="text-[11px] text-[#5C605C]">Giá tham khảo:</span>
-                <span className="text-base font-bold font-serif text-[#C2410C]">
+                <span className="text-[11px] text-muted-foreground">Giá tham khảo:</span>
+                <span className="text-base font-bold font-serif text-emerald-600 dark:text-emerald-400">
                   {formatMoney(prod.priceVnd)}
                 </span>
-                <span className="text-xs text-[#5C605C] line-through">
+                <span className="text-xs text-muted-foreground line-through">
                   {formatMoney(prod.originalPriceVnd)}
                 </span>
               </div>}
@@ -345,23 +345,23 @@ export function UserPrescribedRoutine({ routine }: { routine: PrescribedRoutineD
       </div>
 
       {/* 4. THANH HÀNH ĐỘNG DƯỚI CÙNG: DUY NHẤT 1 NÚT ĐI ĐẾN TRANG SẢN PHẨM ĐỂ MUA HÀNG */}
-      <div className="rounded-3xl border-2 border-[#C2410C]/40 bg-gradient-to-r from-[#FAF8F5] via-white to-[#FAF8F5] p-6 sm:p-7 shadow-md flex flex-col md:flex-row items-center justify-between gap-6">
+      <div className="rounded-3xl border border-border bg-card p-6 sm:p-7 shadow-md flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="space-y-1.5 text-center md:text-left">
           <div className="flex flex-wrap items-center justify-center md:justify-start gap-2">
-            <span className="rounded-md bg-[#C2410C] px-2.5 py-0.5 text-xs font-bold text-white">
+            <span className="rounded-md bg-emerald-600 dark:bg-emerald-500 px-2.5 py-0.5 text-xs font-bold text-white">
               Trọn Bộ {routine.products.length} Sản Phẩm Theo Phác Đồ Bác Sĩ
             </span>
             {totalSaved > 0 && (
-              <span className="rounded-md bg-[#2D5A43]/10 text-[#2D5A43] px-2.5 py-0.5 text-xs font-bold">
+              <span className="rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 px-2.5 py-0.5 text-xs font-bold">
                 Tiết kiệm {formatMoney(totalSaved)} khi mua cả bộ
               </span>
             )}
-            <span className="text-xs text-[#5C605C]">• Miễn phí vận chuyển toàn quốc</span>
+            <span className="text-xs text-muted-foreground">• Miễn phí vận chuyển toàn quốc</span>
           </div>
-          <h3 className="font-serif text-lg sm:text-xl font-bold text-[#191B19]">
-            Hoàn Tất Đơn Kê & Mua Sản Phẩm Tại Gian Hàng SkinSense
+          <h3 className="font-serif text-lg sm:text-xl font-bold text-foreground">
+            Hoàn Tất Đơn Kê & Mua Sản Phẩm Tại Gian Hàng LAVIEM
           </h3>
-          <p className="text-xs text-[#5C605C]">
+          <p className="text-xs text-muted-foreground">
             Tất cả {routine.products.length} sản phẩm chính hãng sẽ được chuẩn bị sẵn tại Shop để bạn đặt hàng và nhận thuốc/dược mỹ phẩm tại nhà.
           </p>
         </div>
@@ -369,8 +369,8 @@ export function UserPrescribedRoutine({ routine }: { routine: PrescribedRoutineD
         <div className="flex flex-col sm:flex-row items-center gap-5 shrink-0 w-full md:w-auto justify-between md:justify-end">
           {totalPrice > 0 && (
             <div className="text-center sm:text-right">
-              <span className="text-xs text-[#5C605C] block">Tổng chi phí dự kiến:</span>
-              <div className="text-2xl sm:text-3xl font-bold font-serif text-[#C2410C]">
+              <span className="text-xs text-muted-foreground block">Tổng chi phí dự kiến:</span>
+              <div className="text-2xl sm:text-3xl font-bold font-serif text-emerald-600 dark:text-emerald-400">
                 {formatMoney(totalPrice)}
               </div>
             </div>
@@ -380,7 +380,7 @@ export function UserPrescribedRoutine({ routine }: { routine: PrescribedRoutineD
           <button
             type="button"
             onClick={handleGoToShop}
-            className="w-full sm:w-auto h-12 px-7 flex items-center justify-center gap-2.5 rounded-2xl bg-[#C2410C] text-sm font-bold text-white shadow-md hover:bg-[#9A3412] active:scale-[0.98] transition cursor-pointer"
+            className="w-full sm:w-auto h-12 px-7 flex items-center justify-center gap-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-600 text-sm font-bold text-white shadow-md active:scale-[0.98] transition cursor-pointer"
           >
             <ShoppingBag className="size-5" />
             <span>Đi Đến Trang Sản Phẩm Để Mua Hàng</span>

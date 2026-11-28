@@ -460,7 +460,7 @@ export function AuthModal({
         category: payload.category,
         address: payload.address,
       },
-      "Hồ sơ mở Gian hàng đã được gửi thành công! Super Admin Trần Thị Ngọc Hà sẽ xét duyệt Giấy phép kinh doanh & Danh mục sản phẩm. Sau khi duyệt, bạn có thể đăng nhập vào Kênh Người Bán (SkinSense Mall).",
+      "Hồ sơ mở Gian hàng đã được gửi thành công! Super Admin Trần Thị Ngọc Hà sẽ xét duyệt Giấy phép kinh doanh & Danh mục sản phẩm. Sau khi duyệt, bạn có thể đăng nhập vào Kênh Người Bán (LAVIEM Mall).",
       "Gửi yêu cầu mở gian hàng thất bại.",
     );
   }
@@ -475,7 +475,13 @@ export function AuthModal({
           "flex h-11 items-center justify-center gap-2 rounded-lg border border-foreground/50 px-5 text-[14px] font-medium transition hover:border-foreground hover:bg-foreground/5 cursor-pointer"
         }
       >
-        {triggerLabel || "Đăng nhập / Đăng ký"}
+        {defaultTab === "doctor-approval" && (
+          <Stethoscope className="size-4 shrink-0 text-emerald-800 dark:text-emerald-400" strokeWidth={1.75} aria-hidden />
+        )}
+        {defaultTab === "shop-approval" && (
+          <Store className="size-4 shrink-0 text-emerald-800 dark:text-emerald-400" strokeWidth={1.75} aria-hidden />
+        )}
+        <span>{triggerLabel || "Đăng nhập / Đăng ký"}</span>
       </button>
 
       {/* Rendered into document.body: the trigger sits inside sticky headers with backdrop-blur, which
@@ -493,7 +499,7 @@ export function AuthModal({
               <div className="flex items-center gap-2.5">
                 <LogoMark className="size-6 text-foreground" />
                 <span className="font-display text-[15px] font-semibold tracking-wider text-foreground">
-                  SKINSENSE AUTH & XÉT DUYỆT
+                  LAVIEM AUTH & XÉT DUYỆT
                 </span>
               </div>
               <button
@@ -1005,7 +1011,7 @@ export function AuthModal({
                   <div className="rounded-xl border border-amber-600/30 bg-amber-500/10 p-3 text-xs text-foreground">
                     <div className="flex items-center gap-1.5 font-semibold text-amber-800 dark:text-amber-300">
                       <Store className="size-4" />
-                      <span>Quy trình xét duyệt Mở Gian Hàng Đối Tác (SkinSense Mall / đối tác)</span>
+                      <span>Quy trình xét duyệt Mở Gian Hàng Đối Tác (LAVIEM Mall / đối tác)</span>
                     </div>
                     <p className="mt-1 text-[11.5px] leading-relaxed text-muted-foreground">
                       Chủ shop gửi thông tin Giấy phép ĐKKD / Mã số thuế và địa chỉ kho hàng để được Super Admin Trần Thị Ngọc Hà kiểm duyệt và cấp quyền đăng bán sản phẩm.

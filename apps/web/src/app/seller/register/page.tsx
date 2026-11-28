@@ -35,7 +35,7 @@ export default function RegisterPage() {
           Đăng Ký Trở Thành Người Bán
         </h1>
         <p className="text-sm text-muted-foreground pt-0.5">
-          Gia nhập nền tảng dược mỹ phẩm SkinSense để tiếp cận hàng triệu khách hàng chăm sóc da chuyên sâu
+          Gia nhập nền tảng dược mỹ phẩm LAVIEM để tiếp cận hàng triệu khách hàng chăm sóc da chuyên sâu
         </p>
       </div>
 
@@ -43,7 +43,7 @@ export default function RegisterPage() {
         <div className="space-y-4">
           <SellerStatusCard
             status={status}
-            shopName="Gian Hàng SkinSense Đăng Ký"
+            shopName="Gian Hàng LAVIEM Đăng Ký"
             ownerName="Chủ Gian Hàng"
             onManageShop={() => router.push("/seller/dashboard")}
           />
@@ -69,7 +69,7 @@ export default function RegisterPage() {
               Quyền Lợi Gian Hàng Dược Mỹ Phẩm Chính Hãng
             </CardTitle>
             <CardDescription>
-              Đồng hành cùng SkinSense đưa các sản phẩm chăm sóc da đạt chuẩn y khoa tới người dùng
+              Đồng hành cùng LAVIEM đưa các sản phẩm chăm sóc da đạt chuẩn y khoa tới người dùng
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">

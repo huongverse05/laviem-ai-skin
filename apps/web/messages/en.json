@@ -20,6 +20,7 @@
     "today": "Today",
     "capture": "Capture",
     "trends": "Trends",
+    "products": "Shop",
     "settings": "Settings",
     "sellerChannel": "Seller channel"
   },
@@ -46,7 +47,7 @@
     "idea": "Idea",
     "other": "Other",
     "message": "Message",
-    "placeholder": "What isn't working, or what would you like SkinSense to do?",
+    "placeholder": "What isn't working, or what would you like LAVIEM to do?",
     "attach": "Attach browser and app version",
     "noData": "Your photos and skin data are never attached.",
     "tooLong": "Keep it to {max} characters.",
@@ -137,10 +138,11 @@
     "howToUse": "How to use: "
   },
   "Landing": {
-    "title": "SkinSense",
+    "title": "LAVIEM",
     "tagline": "A private skin diary, one photo a night.",
     "navHow": "How it works",
     "navAi": "On-device AI",
+    "navProducts": "Shop",
     "navFaq": "FAQ",
     "navPrivacy": "Privacy",
     "navSignIn": "Sign in",
@@ -238,7 +240,7 @@
         "a": "At each capture the app finds the face landmarks, separates the skin and splits it into five zones. Each skin pixel's colour is converted to CIELAB, where the a* axis measures redness. A zone's redness index is the median a* of that zone minus the median a* of all the skin in the same photo: a positive number means the zone is redder than the rest of your own skin. It is a relative measure for tracking over time, with no disease threshold."
       },
       {
-        "q": "Does SkinSense diagnose skin conditions?",
+        "q": "Does LAVIEM diagnose skin conditions?",
         "a": "No. It is a personal diary: no severity thresholds, no \"skin health\" score, and it does not replace a dermatologist."
       },
       {
@@ -246,8 +248,8 @@
         "a": "Photos and readings live on Supabase (servers in Sydney, Australia) in a private store. Row-level security lets only your own account read or write them, and photos open only through short-lived signed links. Nothing is shared, sold or used to train models; Delete account removes everything immediately."
       },
       {
-        "q": "Does SkinSense cost anything?",
-        "a": "No. SkinSense is a graduation project: free, no ads, no paid plan."
+        "q": "Does LAVIEM cost anything?",
+        "a": "No. LAVIEM is a graduation project: free, no ads, no paid plan."
       },
       {
         "q": "Which devices does it work on?",
@@ -256,13 +258,13 @@
     ],
     "trustBadge": "Not a medical diagnosis",
     "trustTitle": "This is a personal diary, not a diagnosis.",
-    "trustBody": "SkinSense does not replace a dermatologist. It is a tool for observing your own skin consistently — no severity thresholds, no \"skin health\" score.",
+    "trustBody": "LAVIEM does not replace a dermatologist. It is a tool for observing your own skin consistently — no severity thresholds, no \"skin health\" score.",
     "downloadAndroid": "Download for Android (APK)",
     "privacyPolicy": "Privacy policy",
     "tryDemo": "Try it, no sign-in needed",
     "tryDemoShort": "Try the demo",
     "authErrorTitle": "Sign-in didn't complete.",
-    "authErrorBody": "Please try again. If it keeps failing, close other SkinSense tabs and sign in again."
+    "authErrorBody": "Please try again. If it keeps failing, close other LAVIEM tabs and sign in again."
   },
   "Capture": {
     "title": "Tonight's photo",
@@ -307,7 +309,7 @@
     "again": "Take another",
     "markSpots": "Mark spots",
     "done": "Done",
-    "desktopHint": "On a computer, open SkinSense in Chrome or Edge with a webcam to take photos."
+    "desktopHint": "On a computer, open LAVIEM in Chrome or Edge with a webcam to take photos."
   },
   "MarkSpots": {
     "title": "Mark spots",
@@ -417,7 +419,7 @@
     "title": "Privacy policy",
     "back": "Home",
     "updated": "Updated 13 Sep 2026 · Graduation project, free of charge",
-    "intro": "SkinSense is a personal skin diary. What you create is shown only to you, on your own account. This page lists exactly what the app stores and why.",
+    "intro": "LAVIEM is a personal skin diary. What you create is shown only to you, on your own account. This page lists exactly what the app stores and why.",
     "sections": [
       {
         "title": "What is stored",
@@ -449,7 +451,7 @@
         "title": "Deleting your data",
         "body": [
           "The “Delete account” button in the app immediately removes every photo, spot, reading, routine and the account itself. No copy is kept and it cannot be undone.",
-          "You can also revoke SkinSense's access in your Google account's security settings."
+          "You can also revoke LAVIEM's access in your Google account's security settings."
         ]
       },
       {
@@ -459,5 +461,118 @@
         ]
       }
     ]
+  },
+  "Products": {
+    "title": "LAVIEM Dermocosmetics Store",
+    "tagline": "100% authentic clinical skincare integrated with your daily routine",
+    "searchPlaceholder": "Search by product name, brand, active ingredients (e.g. BHA, Retinol, Niacinamide)...",
+    "routineBuilder": "Routine Builder",
+    "cart": "Cart",
+    "orders": "My Orders",
+    "allSkinTypes": "All Skin Types",
+    "oilyAcne": "Oily & Acne-Prone",
+    "sensitive": "Sensitive Skin",
+    "dry": "Dry & Dehydrated",
+    "recovery": "B5 Barrier Recovery",
+    "allBrands": "All Brands",
+    "brandLabel": "Brand: ",
+    "allActives": "All Actives",
+    "filterByActives": "Filter by clinical actives:",
+    "officialBadge": "100% Authentic",
+    "freeShipping": "Free Shipping",
+    "keyActives": "Key Actives:",
+    "sold": "Sold",
+    "inStock": "In Stock",
+    "outOfStock": "Out of Stock",
+    "addToCart": "Add to Cart",
+    "addedToCart": "Added to cart!",
+    "addToRoutine": "+ Routine",
+    "inRoutine": "In Routine",
+    "quickView": "Quick View",
+    "noProductsFound": "No products match the selected filters",
+    "resetFilter": "Reset filters",
+    "productDetails": "Product Details",
+    "brand": "Brand",
+    "volume": "Volume / Size",
+    "expiry": "Expiry Date",
+    "origin": "Country of Origin",
+    "recommendedStep": "Recommended Step",
+    "usageSlot": "Usage Slot",
+    "morningSlot": "Morning (AM)",
+    "eveningSlot": "Evening (PM)",
+    "anytimeSlot": "Morning & Evening (AM/PM)",
+    "ingredientsAndActives": "Key Ingredients & Actives",
+    "howToUse": "How to Use",
+    "quantity": "Quantity",
+    "buyNow": "Buy Now",
+    "cartTitle": "Your Shopping Cart",
+    "cartEmpty": "Your cart is empty",
+    "cartEmptyDesc": "Explore clinical skincare products formulated for your skin profile",
+    "subtotal": "Subtotal",
+    "shipping": "Shipping",
+    "free": "Free",
+    "total": "Total Amount",
+    "proceedToCheckout": "Proceed to Checkout",
+    "remove": "Remove",
+    "clearCart": "Clear cart",
+    "routineTitle": "Personalized Routine Builder",
+    "routineSubtitle": "Check ingredient compatibility and organize daily steps in clinical sequence",
+    "morningRoutine": "Morning Routine (AM)",
+    "eveningRoutine": "Evening Routine (PM)",
+    "noProductInStep": "No product assigned to this step",
+    "addFromStore": "Browse from store",
+    "conflictAlertTitle": "Active Ingredient Interaction Alert",
+    "noConflictTitle": "Safe routine: actives work harmoniously together",
+    "ordersTitle": "My Orders",
+    "noOrders": "No orders found",
+    "orderCode": "Order Code",
+    "orderDate": "Order Date",
+    "orderStatus": "Status",
+    "paymentMethod": "Payment Method",
+    "orderTotal": "Total Amount",
+    "orderPending": "Pending",
+    "orderProcessing": "Processing",
+    "orderShipping": "Shipping",
+    "orderDelivered": "Delivered",
+    "orderCancelled": "Cancelled"
+  },
+  "Checkout": {
+    "title": "Checkout & Order Confirmation",
+    "backToProducts": "Back to Store",
+    "deliveryAddress": "Shipping Information",
+    "fullName": "Recipient Full Name",
+    "fullNamePlaceholder": "e.g. John Doe",
+    "phone": "Phone Number",
+    "phonePlaceholder": "e.g. +84 912 345 678",
+    "address": "Detailed Delivery Address",
+    "addressPlaceholder": "House number, street, ward, district, city/province...",
+    "note": "Delivery Notes (optional)",
+    "notePlaceholder": "e.g. Deliver during business hours, call before arrival...",
+    "paymentMethod": "Payment Method",
+    "cod": "Cash on Delivery (COD)",
+    "codDesc": "Inspect package and pay cash directly upon delivery",
+    "momo": "MoMo Transfer / E-Wallet",
+    "momoDesc": "Scan MoMo QR code or transfer instantly",
+    "bankQr": "Bank QR Code (VietQR)",
+    "bankQrDesc": "Supports all domestic banking apps",
+    "orderSummary": "Order Summary",
+    "product": "Product",
+    "quantity": "Quantity",
+    "unitPrice": "Unit Price",
+    "subtotal": "Subtotal",
+    "shippingFee": "Shipping Fee",
+    "freeShipping": "Free Nationwide",
+    "totalPayment": "Total Payment",
+    "placeOrder": "Confirm & Place Order",
+    "placingOrder": "Processing your order...",
+    "orderSuccessTitle": "Order Placed Successfully!",
+    "orderSuccessDesc": "Thank you for shopping at LAVIEM. Your order has been placed and is being prepared.",
+    "orderId": "Order ID:",
+    "continueShopping": "Continue Shopping",
+    "viewOrders": "View My Orders",
+    "validationName": "Please enter recipient name",
+    "validationPhone": "Please enter a valid phone number",
+    "validationAddress": "Please enter delivery address",
+    "orderCreatedToast": "Order placed successfully! Order ID: "
   }
 }

@@ -125,10 +125,10 @@ export function SellerRegistrationModal({
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2.5 text-xl font-bold">
             <Store className="size-6 text-emerald-600" />
-            <span>Đăng Ký Gian Hàng / Người Bán SkinSense</span>
+            <span>Đăng Ký Gian Hàng / Người Bán LAVIEM</span>
           </DialogTitle>
           <DialogDescription className="text-muted-foreground text-sm">
-            Trở thành đối tác cung cấp dược mỹ phẩm chính hãng trên hệ thống SkinSense Vietnam.
+            Trở thành đối tác cung cấp dược mỹ phẩm chính hãng trên hệ thống LAVIEM Vietnam.
           </DialogDescription>
         </DialogHeader>
 
@@ -140,7 +140,7 @@ export function SellerRegistrationModal({
             <h3 className="text-lg font-bold text-foreground">Gửi đơn đăng ký thành công!</h3>
             <p className="text-sm text-muted-foreground max-w-md mx-auto">
               Đơn đăng ký Gian hàng <strong>{shopName}</strong> của bạn đã được tiếp nhận và đang ở trạng thái{" "}
-              <span className="text-amber-600 font-semibold">PENDING (Chờ xét duyệt)</span>. Ban Quản Trị SkinSense sẽ
+              <span className="text-amber-600 font-semibold">PENDING (Chờ xét duyệt)</span>. Ban Quản Trị LAVIEM sẽ
               kiểm duyệt và phản hồi trong vòng 24 giờ.
             </p>
             <div className="pt-4">

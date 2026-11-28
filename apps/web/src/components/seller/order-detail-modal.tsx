@@ -92,7 +92,7 @@ export function OrderDetailModal({
               <span className="font-semibold text-foreground">{formatVnd(order.totalVnd)}</span>
             </div>
             <div className="flex items-center justify-between text-muted-foreground">
-              <span>Phí hoa hồng sàn SkinSense (5%):</span>
+              <span>Phí hoa hồng sàn LAVIEM (5%):</span>
               <span className="text-destructive">-{formatVnd(platformFeeVnd)}</span>
             </div>
             <div className="flex items-center justify-between font-bold text-emerald-600 pt-1 border-t text-sm">

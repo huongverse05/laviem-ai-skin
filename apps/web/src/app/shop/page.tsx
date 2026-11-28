@@ -81,7 +81,7 @@ export interface ShopeeProduct {
   category: string;
   brand: string;
   origin: string;
-  isMall: boolean; // SkinSense Mall badge
+  isMall: boolean; // LAVIEM Mall badge
   isPreferredPlus: boolean; // Yêu thích+
   images: string[];
   coverImage: string;
@@ -561,7 +561,7 @@ interface AdminProductApiRecord {
 
 export default function ShopProductPage() {
   const router = useRouter();
-  // Page mode: "seller" (Kênh người bán SkinSense) vs "buyer" (Shopee Marketplace Storefront)
+  // Page mode: "seller" (Kênh người bán LAVIEM) vs "buyer" (Shopee Marketplace Storefront)
   const [viewMode, setViewModeState] = useState<"seller" | "buyer">("seller");
   // Set once the user picks a mode themselves, so the post-auth default never overrides it.
   const viewModeChosen = useRef(false);
@@ -640,11 +640,11 @@ export default function ShopProductPage() {
 
                 newAdminItems.push({
                   id: ap.id,
-                  shopName: ap.shopName || "SkinSense Flagship",
+                  shopName: ap.shopName || "LAVIEM Flagship",
                   sku: ap.sku || `SKU-${ap.id}`,
                   name: ap.name,
                   category: ap.category || "Chăm sóc da mặt > Kem dưỡng & Trị mụn",
-                  brand: ap.brand || ap.shopName || "SkinSense Flagship",
+                  brand: ap.brand || ap.shopName || "LAVIEM Flagship",
                   origin: ap.origin || "Pháp",
                   isMall: true,
                   isPreferredPlus: false,
@@ -831,7 +831,7 @@ export default function ShopProductPage() {
 
     const newShopeeProduct: ShopeeProduct = {
       id: `sp_${Date.now()}`,
-      shopName: currentShopName || formBrand.trim() || "Gian Hàng Đối Tác SkinSense",
+      shopName: currentShopName || formBrand.trim() || "Gian Hàng Đối Tác LAVIEM",
       sku: formSku.trim() || `SKU-${Date.now().toString().slice(-6)}`,
       name: formName.trim(),
       category: formCategory,
@@ -928,7 +928,7 @@ export default function ShopProductPage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground antialiased">
-      {/* Top Header - Shopee Style with SkinSense Palette */}
+      {/* Top Header - Shopee Style with LAVIEM Palette */}
       <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-[1440px] flex-col gap-3 px-4 py-3 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex min-w-0 items-center justify-between gap-3 lg:justify-start">
@@ -936,7 +936,7 @@ export default function ShopProductPage() {
               <LogoMark className="size-8 transition group-hover:scale-105" />
               <div className="flex flex-col">
                 <span className="font-display text-lg font-medium tracking-tight text-foreground leading-tight">
-                  SkinSense <span className="font-sans text-[11px] font-semibold tracking-wider text-primary">GIAN HÀNG</span>
+                  LAVIEM <span className="font-sans text-[11px] font-semibold tracking-wider text-primary">GIAN HÀNG</span>
                 </span>
                 <span className="text-[11px] font-medium text-muted-foreground">
                   Quản lý sản phẩm và gian hàng
@@ -953,7 +953,7 @@ export default function ShopProductPage() {
               <Store className="size-3.5" />
               <span>
                 {currentUser?.shopDetails?.shopName ||
-                  (currentUser?.isSuperAdmin ? "SkinSense Super Admin Hub" : "Gian hàng")}
+                  (currentUser?.isSuperAdmin ? "LAVIEM Super Admin Hub" : "Gian hàng")}
               </span>
               {currentUser?.status === "pending" ? (
                 <span className="rounded bg-amber-500/20 text-amber-900 dark:text-amber-300 px-1.5 py-0.5 text-[9px] font-bold">
@@ -1013,7 +1013,7 @@ export default function ShopProductPage() {
 
             <Link
               href="/shop/checkout"
-              className="flex min-h-11 items-center gap-1.5 rounded-xl border border-[#C2410C]/40 bg-[#C2410C]/10 px-3 py-1.5 text-xs font-bold text-[#C2410C] dark:text-orange-300 hover:bg-[#C2410C] hover:text-white transition shadow-2xs"
+              className="flex min-h-11 items-center gap-1.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-400 hover:bg-emerald-600 hover:text-white transition shadow-2xs"
             >
               <ShoppingBag className="size-3.5" />
               <span>Thanh Toán</span>
@@ -1025,7 +1025,7 @@ export default function ShopProductPage() {
               title={viewMode === "seller" ? "Xem hồ sơ Cửa hàng (Shop)" : "Xem hồ sơ Người mua (Khách hàng)"}
               aria-label={viewMode === "seller" ? "Hồ sơ shop" : "Hồ sơ"}
             >
-              <User className="size-3.5 text-[#C2410C] dark:text-orange-300" />
+              <User className="size-3.5 text-emerald-600 dark:text-emerald-400" />
               <span className="hidden sm:inline">
                 {viewMode === "seller" ? "Hồ Sơ Shop" : "Hồ Sơ"}
               </span>
@@ -1124,7 +1124,7 @@ export default function ShopProductPage() {
                   <Store className="size-7" />
                 </div>
                 <h2 className="font-display text-xl sm:text-2xl font-bold text-foreground">
-                  Kênh Quản Lý Người Bán SkinSense Mall
+                  Kênh Quản Lý Người Bán LAVIEM Mall
                 </h2>
                 <p className="text-sm text-muted-foreground leading-relaxed">
                   Kênh Người Bán chỉ dành cho các Gian hàng Dược mỹ phẩm đối tác đã được Super Admin Trần Thị Ngọc Hà kiểm duyệt và cấp phép. Vui lòng đăng nhập tài khoản Gian hàng hoặc nộp hồ sơ xin mở gian hàng để bắt đầu.
@@ -1369,7 +1369,7 @@ export default function ShopProductPage() {
                         title="Bấm để xem trang chi tiết sản phẩm trên sàn"
                       >
                         <SafeProductImage src={prod.coverImage} alt={prod.name} brand={prod.brand} category={prod.category} seed={prod.id} className="size-full object-cover transition-transform duration-300 group-hover:scale-105" />
-                        {/* Overlay Badges SkinSense Mall & Freeship & Approval Status */}
+                        {/* Overlay Badges LAVIEM Mall & Freeship & Approval Status */}
                         <div className="absolute top-2.5 left-2.5 flex flex-col gap-1 items-start">
                           {prod.status === "pending" && (
                             <span className="flex items-center gap-1 rounded bg-amber-600 px-2 py-0.5 text-[9px] font-bold text-white shadow-xs">
@@ -1639,18 +1639,28 @@ export default function ShopProductPage() {
         {viewMode === "buyer" && selectedProduct && (
           <div className="space-y-6">
             {/* Back button & Breadcrumbs */}
-            <div className="flex items-center justify-between">
-              <button
-                type="button"
-                onClick={() => setViewMode("seller")}
-                className="flex min-h-11 items-center gap-1.5 rounded-xl border border-border bg-card px-3.5 py-2 text-xs font-semibold text-foreground transition hover:bg-surface-2 cursor-pointer"
-              >
-                <ArrowRight className="size-3.5 rotate-180" />
-                <span>Quay lại Kênh Quản Lý Người Bán</span>
-              </button>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setViewMode("seller")}
+                  className="flex min-h-11 items-center gap-1.5 rounded-xl border border-border bg-card px-3.5 py-2 text-xs font-semibold text-foreground transition hover:bg-surface-2 cursor-pointer"
+                >
+                  <ArrowRight className="size-3.5 rotate-180" />
+                  <span>Quay lại Kênh Quản Lý Người Bán</span>
+                </button>
+
+                <Link
+                  href="/products"
+                  className="flex min-h-11 items-center gap-1.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2 text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:bg-emerald-600 hover:text-white transition"
+                >
+                  <ShoppingBag className="size-3.5" />
+                  <span>Xem Danh Mục Dược Mỹ Phẩm (/products)</span>
+                </Link>
+              </div>
 
               <div className="hidden text-xs text-muted-foreground sm:block">
-                SkinSense Mall {">"} {selectedProduct.category} {">"} <strong className="text-foreground">{selectedProduct.brand}</strong>
+                LAVIEM Mall {">"} {selectedProduct.category} {">"} <strong className="text-foreground">{selectedProduct.brand}</strong>
               </div>
             </div>
 
@@ -1681,7 +1691,7 @@ export default function ShopProductPage() {
                     Sản phẩm bị từ chối phê duyệt
                   </strong>
                   <p className="text-muted-foreground">
-                    Sản phẩm này không đủ điều kiện mở bán trên sàn SkinSense theo đánh giá của Super Admin.
+                    Sản phẩm này không đủ điều kiện mở bán trên sàn LAVIEM theo đánh giá của Super Admin.
                   </p>
                 </div>
               </div>
@@ -1696,14 +1706,16 @@ export default function ShopProductPage() {
                   <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-border bg-surface-2 shadow-xs">
                     <SafeProductImage src={selectedProduct.images[activeImageIndex] || selectedProduct.coverImage} alt={selectedProduct.name} brand={selectedProduct.brand} category={selectedProduct.category} seed={selectedProduct.id} className="size-full object-cover" />
                     {selectedProduct.isMall && (
-                      <div className="absolute top-3 left-3 rounded-md bg-rose-600 px-2 py-0.5 text-xs font-bold text-white shadow-xs flex items-center gap-1">
-                        <BadgeCheck className="size-3.5" />
-                        <span>SkinSense Mall</span>
+                      <div className="absolute top-3 left-3 rounded-md bg-background/80 backdrop-blur-md border border-border px-2.5 py-1 text-[11px] font-medium text-foreground flex items-center gap-1">
+                        <BadgeCheck className="size-3.5 text-success" strokeWidth={1.5} />
+                        <span>LAVIEM Mall</span>
                       </div>
                     )}
-                    <span className="absolute top-3 right-3 rounded-md bg-amber-500 px-2 py-0.5 text-xs font-bold text-white shadow-xs">
-                      GIẢM {selectedProduct.discountPercent}%
-                    </span>
+                    {selectedProduct.discountPercent > 0 && (
+                      <span className="absolute top-3 right-3 rounded-md bg-background/80 backdrop-blur-md border border-border px-2.5 py-1 text-[11px] font-medium text-foreground">
+                        -{selectedProduct.discountPercent}%
+                      </span>
+                    )}
                   </div>
 
                   {/* Thumbnail Row - Các ảnh đều là 1 mặt hàng */}
@@ -1726,7 +1738,7 @@ export default function ShopProductPage() {
                   <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-surface-2/50 p-3 text-xs text-muted-foreground">
                     <span className="flex items-center gap-1.5 font-semibold text-foreground">
                       <ShieldCheck className="size-4 text-success" />
-                      <span>SkinSense Đảm Bảo</span>
+                      <span>LAVIEM Đảm Bảo</span>
                     </span>
                     <span>3 Ngày Trả Hàng / Hoàn Tiền 100%</span>
                   </div>
@@ -1931,7 +1943,7 @@ export default function ShopProductPage() {
                   </div>
                   <div className="grid grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] gap-2 py-2 sm:grid-cols-3">
                     <span className="text-muted-foreground">Thương Hiệu</span>
-                    <span className="font-semibold text-primary sm:col-span-2">{selectedProduct.brand} (SkinSense Mall)</span>
+                    <span className="font-semibold text-primary sm:col-span-2">{selectedProduct.brand} (LAVIEM Mall)</span>
                   </div>
                   <div className="grid grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] gap-2 py-2 sm:grid-cols-3">
                     <span className="text-muted-foreground">Xuất Xứ</span>
@@ -2051,7 +2063,7 @@ export default function ShopProductPage() {
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="rounded bg-rose-600 px-1.5 py-0.2 text-[9px] font-bold text-white">
-                      SkinSense Mall
+                      LAVIEM Mall
                     </span>
                     <span className="font-mono text-[11px] text-muted-foreground">{inspectingProduct.sku}</span>
                   </div>
@@ -2075,7 +2087,7 @@ export default function ShopProductPage() {
               <div className="space-y-2.5 rounded-xl border border-border bg-background p-4">
                 <h4 className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-primary">
                   <ShieldCheck className="size-3.5" />
-                  <span>1. Thông số kỹ thuật & Pháp lý Y tế (tiêu chuẩn SkinSense)</span>
+                  <span>1. Thông số kỹ thuật & Pháp lý Y tế (tiêu chuẩn LAVIEM)</span>
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                   <div className="rounded-lg bg-surface-2 p-2">
@@ -2141,7 +2153,7 @@ export default function ShopProductPage() {
               <div className="space-y-1.5 rounded-xl border border-border bg-background p-4 text-xs">
                 <h4 className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-primary">
                   <Truck className="size-3.5" />
-                  <span>3. Vận chuyển & Cam kết SkinSense Mall</span>
+                  <span>3. Vận chuyển & Cam kết LAVIEM Mall</span>
                 </h4>
                 <div className="space-y-0.5 rounded-lg bg-surface-2 p-2.5 text-xs">
                   <div>Vận chuyển: <strong className="text-success">Miễn phí vận chuyển toàn quốc</strong></div>
@@ -2434,7 +2446,7 @@ export default function ShopProductPage() {
                   type="submit"
                   className="min-h-11 rounded-xl bg-primary px-6 py-2 text-xs font-semibold text-primary-foreground shadow-xs transition hover:bg-primary/90 active:scale-[0.98] cursor-pointer"
                 >
-                  Xác Nhận Đăng Bán Lên SkinSense Mall
+                  Xác Nhận Đăng Bán Lên LAVIEM Mall
                 </button>
               </div>
             </form>

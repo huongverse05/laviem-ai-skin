@@ -5,7 +5,10 @@ import en from "../../messages/en.json";
 import { AppShell } from "./app-nav";
 
 const pathname = vi.fn<() => string>();
-vi.mock("next/navigation", () => ({ usePathname: () => pathname() }));
+vi.mock("next/navigation", () => ({
+  usePathname: () => pathname(),
+  useRouter: () => ({ refresh: vi.fn(), push: vi.fn() }),
+}));
 
 // The shadcn Sidebar reads a media query; jsdom has none.
 beforeEach(() => {
@@ -38,6 +41,7 @@ describe("AppShell", () => {
         Today: { href: "/app", active: false },
         Capture: { href: "/app/capture", active: false },
         Trends: { href: "/app/trends", active: true },
+        Shop: { href: "/app/products", active: false },
         Settings: { href: "/app/settings", active: false },
       });
     }
@@ -54,6 +58,7 @@ describe("AppShell", () => {
         Today: { href: "/demo", active: true },
         Capture: { href: "/#cta", active: false },
         Trends: { href: "/demo/trends", active: false },
+        Shop: { href: "/demo/products", active: false },
         Settings: { href: "/#cta", active: false },
       });
     }

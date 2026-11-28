@@ -29,10 +29,10 @@ describe("SiteHeader & LogoMark Components", () => {
       </SiteHeader>,
     );
 
-    const homeLink = screen.getByRole("link", { name: "SkinSense Home" });
+    const homeLink = screen.getByRole("link", { name: "LAVIEM Home" });
     expect(homeLink).toBeInTheDocument();
     expect(homeLink).toHaveAttribute("href", "/");
-    expect(screen.getByText("SKINSENSE")).toBeInTheDocument();
+    expect(screen.getByText("LAVIEM")).toBeInTheDocument();
     expect(screen.getByTestId("test-nav")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Account Action" })).toBeInTheDocument();
   });

@@ -8,7 +8,7 @@ import type { ShopStatus } from "@skinsense/domain";
 
 export function SellerStatusCard({
   status,
-  shopName = "Gian Hàng SkinSense",
+  shopName = "Gian Hàng LAVIEM",
   ownerName = "Chủ gian hàng",
   createdAt = "Hôm nay",
   onManageShop,
@@ -46,7 +46,7 @@ export function SellerStatusCard({
           </div>
         </CardHeader>
         <CardContent className="pt-0 text-xs text-muted-foreground">
-          Tài khoản của bạn đã được xác minh tư cách Gian hàng Dược mỹ phẩm chính hãng trên SkinSense Vietnam.
+          Tài khoản của bạn đã được xác minh tư cách Gian hàng Dược mỹ phẩm chính hãng trên LAVIEM Vietnam.
         </CardContent>
       </Card>
     );

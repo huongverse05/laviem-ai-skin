@@ -113,3 +113,31 @@
     radial-gradient(60% 60% at 75% 10%, color-mix(in oklab, var(--photo-c) 32%, transparent), transparent 70%),
     linear-gradient(180deg, var(--photo-b), var(--background));
 }
+
+/* LAVIEM 3D Hero AI Face Scanner animations */
+@keyframes ai-scan-beam {
+  0%, 100% { transform: translateY(8%); opacity: 0.25; }
+  12% { opacity: 0.95; }
+  50% { transform: translateY(84%); opacity: 0.95; }
+  88% { opacity: 0.95; }
+}
+@keyframes ai-float-3d {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-9px); }
+}
+@keyframes ai-orbit-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.ai-scan-beam {
+  animation: ai-scan-beam 4.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+.ai-float-3d {
+  animation: ai-float-3d 6s ease-in-out infinite;
+}
+.ai-orbit-slow {
+  animation: ai-orbit-slow 28s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ai-scan-beam, .ai-float-3d, .ai-orbit-slow { animation: none; }
+}

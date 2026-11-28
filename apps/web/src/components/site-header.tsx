@@ -1,15 +1,31 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-// Canvas MARK snippet (design-2/build.mjs): two rings and a dot, static.
-// `draw` = MARKDRAW: the rings draw once per load (CSS in globals.css, DESIGN.md timing).
+// LAVIEM green "L" emblem: geometric botanical green L inside a subtle ring with accent dot.
 export function LogoMark({ className, draw }: { className?: string; draw?: boolean }) {
-  const ring = draw ? "mark-draw" : undefined;
+  const strokeAnim = draw ? "mark-draw" : undefined;
   return (
     <svg viewBox="0 0 64 64" fill="none" aria-hidden className={className}>
-      <circle cx="28" cy="32" r="18" stroke="currentColor" strokeWidth="1.6" className={ring} />
-      <circle cx="36" cy="32" r="18" stroke="currentColor" strokeOpacity="0.45" strokeWidth="1.6" className={ring} />
-      <circle cx="32" cy="14.45" r="2.2" fill="currentColor" className={draw ? "mark-draw-dot" : undefined} />
+      <rect
+        x="4"
+        y="4"
+        width="56"
+        height="56"
+        rx="15"
+        stroke="#10B981"
+        strokeOpacity="0.38"
+        strokeWidth="2"
+        className={strokeAnim}
+      />
+      <path
+        d="M23 17V46H44"
+        stroke="#059669"
+        strokeWidth="6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={strokeAnim}
+      />
+      <circle cx="42" cy="20" r="3.4" fill="#10B981" className={draw ? "mark-draw-dot" : undefined} />
     </svg>
   );
 }
@@ -39,9 +55,9 @@ export function SiteHeader({ nav, drawMark, children }: { nav?: ReactNode; drawM
     <header
       className={`relative flex h-[72px] items-center justify-between pr-3 pl-5 md:h-24 md:px-14 ${nav ? "lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-6" : ""}`}
     >
-      <Link href="/" className="flex items-center gap-2.5 md:gap-3" aria-label="SkinSense Home">
+      <Link href="/" className="flex items-center gap-2.5 md:gap-3" aria-label="LAVIEM Home">
         <LogoMark className="size-[26px] md:size-[30px]" draw={drawMark} />
-        <span className="font-display text-[15px] tracking-[0.2em] md:text-xl">SKINSENSE</span>
+        <span className="font-display text-[15px] tracking-[0.2em] md:text-xl">LAVIEM</span>
       </Link>
       {nav}
       {children}

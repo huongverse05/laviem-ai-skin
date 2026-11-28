@@ -13,7 +13,7 @@ const DEMO_ORDERS: Order[] = [
   {
     id: "ORD-982104-SS1",
     shopId: "shop-skinsense-official",
-    shopName: "SkinSense Official Store",
+    shopName: "LAVIEM Official Store",
     productId: "lrp-effaclar-duo-m",
     productName: "Effaclar Duo+M Giảm Mụn & Ngừa Thâm 40ml",
     productImage: "",
@@ -36,7 +36,7 @@ const DEMO_ORDERS: Order[] = [
   {
     id: "ORD-639201-SS2",
     shopId: "shop-skinsense-official",
-    shopName: "SkinSense Official Store",
+    shopName: "LAVIEM Official Store",
     productId: "skin1004-centella-ampoule",
     productName: "Tinh Chất Rau Má Madagascar Centella Ampoule 100ml",
     productImage: "",
@@ -58,7 +58,7 @@ const DEMO_ORDERS: Order[] = [
   {
     id: "ORD-119832-SS3",
     shopId: "shop-skinsense-official",
-    shopName: "SkinSense Official Store",
+    shopName: "LAVIEM Official Store",
     productId: "lrp-cicaplast-b5-plus",
     productName: "Cicaplast Baume B5+ Phục Hồi & Làm Dịu Da 40ml",
     productImage: "",

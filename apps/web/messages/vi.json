@@ -20,6 +20,7 @@
     "today": "Hôm nay",
     "capture": "Chụp",
     "trends": "Xu hướng",
+    "products": "Mua hàng",
     "settings": "Cài đặt",
     "sellerChannel": "Kênh Người Bán"
   },
@@ -46,7 +47,7 @@
     "idea": "Ý tưởng",
     "other": "Khác",
     "message": "Nội dung",
-    "placeholder": "Điều gì chưa ổn, hoặc bạn muốn SkinSense làm thêm gì?",
+    "placeholder": "Điều gì chưa ổn, hoặc bạn muốn LAVIEM làm thêm gì?",
     "attach": "Đính kèm trình duyệt và phiên bản ứng dụng",
     "noData": "Không gửi kèm ảnh hay số liệu da của bạn.",
     "tooLong": "Nội dung tối đa {max} ký tự.",
@@ -137,10 +138,11 @@
     "howToUse": "Cách dùng: "
   },
   "Landing": {
-    "title": "SkinSense",
+    "title": "LAVIEM",
     "tagline": "Nhật ký da riêng tư, mỗi đêm một ảnh.",
     "navHow": "Cách hoạt động",
     "navAi": "AI trên thiết bị",
+    "navProducts": "Mua hàng",
     "navFaq": "Câu hỏi",
     "navPrivacy": "Riêng tư",
     "navSignIn": "Đăng nhập",
@@ -238,7 +240,7 @@
         "a": "Mỗi lần chụp, ứng dụng tìm điểm mốc khuôn mặt, tách vùng da và chia thành năm vùng. Màu từng điểm ảnh da được đổi sang không gian CIELAB, nơi trục a* đo mức đỏ. Chỉ số mẩn đỏ của một vùng là trung vị a* của vùng đó trừ trung vị a* của toàn bộ da trong cùng bức ảnh: số dương nghĩa là vùng đó đỏ hơn phần da còn lại của chính bạn. Đây là số đo tương đối để theo dõi theo thời gian, không có ngưỡng bệnh."
       },
       {
-        "q": "SkinSense có chẩn đoán bệnh da không?",
+        "q": "LAVIEM có chẩn đoán bệnh da không?",
         "a": "Không. Đây là nhật ký cá nhân: không có ngưỡng nghiêm trọng, không có điểm số \"sức khỏe da\", không thay thế bác sĩ da liễu."
       },
       {
@@ -246,8 +248,8 @@
         "a": "Ảnh và số liệu nằm trên Supabase (máy chủ tại Sydney, Úc), trong kho riêng tư. Quy tắc bảo mật theo hàng chỉ cho chính tài khoản của bạn đọc hoặc ghi, và ảnh chỉ mở qua liên kết ký tạm thời. Dữ liệu không được chia sẻ, bán hay dùng để huấn luyện mô hình; nút Xóa tài khoản xóa toàn bộ ngay lập tức."
       },
       {
-        "q": "SkinSense có mất phí không?",
-        "a": "Không. SkinSense là dự án tốt nghiệp: miễn phí, không quảng cáo, không có gói trả phí."
+        "q": "LAVIEM có mất phí không?",
+        "a": "Không. LAVIEM là dự án tốt nghiệp: miễn phí, không quảng cáo, không có gói trả phí."
       },
       {
         "q": "Dùng được trên thiết bị nào?",
@@ -256,13 +258,13 @@
     ],
     "trustBadge": "Không phải chẩn đoán y khoa",
     "trustTitle": "Đây là nhật ký cá nhân, không phải chẩn đoán.",
-    "trustBody": "SkinSense không thay thế bác sĩ da liễu. Đây là công cụ giúp bạn tự quan sát làn da của mình một cách nhất quán — không có ngưỡng nghiêm trọng, không có điểm số \"sức khỏe da\".",
+    "trustBody": "LAVIEM không thay thế bác sĩ da liễu. Đây là công cụ giúp bạn tự quan sát làn da của mình một cách nhất quán — không có ngưỡng nghiêm trọng, không có điểm số \"sức khỏe da\".",
     "downloadAndroid": "Tải bản Android (APK)",
     "privacyPolicy": "Chính sách riêng tư",
     "tryDemo": "Xem thử, không cần đăng nhập",
     "tryDemoShort": "Xem thử",
     "authErrorTitle": "Đăng nhập chưa thành công.",
-    "authErrorBody": "Vui lòng thử lại. Nếu vẫn lỗi, hãy đóng các tab SkinSense khác rồi đăng nhập lại."
+    "authErrorBody": "Vui lòng thử lại. Nếu vẫn lỗi, hãy đóng các tab LAVIEM khác rồi đăng nhập lại."
   },
   "Capture": {
     "title": "Chụp ảnh tối nay",
@@ -307,7 +309,7 @@
     "again": "Chụp ảnh khác",
     "markSpots": "Đánh dấu nốt mụn",
     "done": "Xong",
-    "desktopHint": "Trên máy tính, mở SkinSense bằng Chrome hoặc Edge có webcam để chụp."
+    "desktopHint": "Trên máy tính, mở LAVIEM bằng Chrome hoặc Edge có webcam để chụp."
   },
   "MarkSpots": {
     "title": "Đánh dấu nốt mụn",
@@ -417,7 +419,7 @@
     "title": "Chính sách riêng tư",
     "back": "Trang chủ",
     "updated": "Cập nhật 13/09/2026 · Dự án tốt nghiệp, không thu phí",
-    "intro": "SkinSense là nhật ký da cá nhân. Dữ liệu bạn tạo ra chỉ hiển thị cho chính bạn, trên chính tài khoản của bạn. Trang này liệt kê đúng những gì ứng dụng lưu và vì sao.",
+    "intro": "LAVIEM là nhật ký da cá nhân. Dữ liệu bạn tạo ra chỉ hiển thị cho chính bạn, trên chính tài khoản của bạn. Trang này liệt kê đúng những gì ứng dụng lưu và vì sao.",
     "sections": [
       {
         "title": "Dữ liệu được lưu",
@@ -449,7 +451,7 @@
         "title": "Xóa dữ liệu",
         "body": [
           "Nút “Xóa tài khoản” trong ứng dụng xóa ngay toàn bộ ảnh, nốt mụn, chỉ số, routine và tài khoản của bạn. Không có bản sao được giữ lại và không thể khôi phục.",
-          "Bạn cũng có thể thu hồi quyền của SkinSense trong phần bảo mật của tài khoản Google."
+          "Bạn cũng có thể thu hồi quyền của LAVIEM trong phần bảo mật của tài khoản Google."
         ]
       },
       {
@@ -459,5 +461,118 @@
         ]
       }
     ]
+  },
+  "Products": {
+    "title": "Cửa hàng Dược Mỹ phẩm LAVIEM",
+    "tagline": "Sản phẩm chính hãng, kiểm định da liễu & tích hợp phác đồ điều trị",
+    "searchPlaceholder": "Tìm theo tên sản phẩm, thương hiệu, hoạt chất (vd: BHA, Retinol, Niacinamide)...",
+    "routineBuilder": "Xây dựng Routine",
+    "cart": "Giỏ hàng",
+    "orders": "Đơn mua",
+    "allSkinTypes": "Tất Cả Loại Da",
+    "oilyAcne": "Da Dầu & Mụn",
+    "sensitive": "Da Nhạy Cảm",
+    "dry": "Da Khô & Thiếu Ẩm",
+    "recovery": "Phục Hồi B5",
+    "allBrands": "Tất cả thương hiệu",
+    "brandLabel": "Thương hiệu: ",
+    "allActives": "Tất cả hoạt chất",
+    "filterByActives": "Lọc theo hoạt chất da liễu:",
+    "officialBadge": "Chính hãng 100%",
+    "freeShipping": "Miễn phí vận chuyển",
+    "keyActives": "Hoạt chất chính:",
+    "sold": "Đã bán",
+    "inStock": "Còn hàng",
+    "outOfStock": "Tạm hết hàng",
+    "addToCart": "Thêm vào giỏ",
+    "addedToCart": "Đã thêm vào giỏ hàng!",
+    "addToRoutine": "+ Routine",
+    "inRoutine": "Đã có trong Routine",
+    "quickView": "Xem chi tiết",
+    "noProductsFound": "Không tìm thấy sản phẩm phù hợp với bộ lọc",
+    "resetFilter": "Đặt lại bộ lọc",
+    "productDetails": "Chi tiết sản phẩm",
+    "brand": "Thương hiệu",
+    "volume": "Dung tích / Khối lượng",
+    "expiry": "Hạn sử dụng",
+    "origin": "Nguồn gốc xuất xứ",
+    "recommendedStep": "Bước sử dụng khuyến nghị",
+    "usageSlot": "Thời điểm sử dụng",
+    "morningSlot": "Buổi sáng (AM)",
+    "eveningSlot": "Buổi tối (PM)",
+    "anytimeSlot": "Cả sáng & tối (AM/PM)",
+    "ingredientsAndActives": "Thành phần & Hoạt chất nổi bật",
+    "howToUse": "Hướng dẫn sử dụng",
+    "quantity": "Số lượng",
+    "buyNow": "Mua ngay",
+    "cartTitle": "Giỏ hàng của bạn",
+    "cartEmpty": "Giỏ hàng đang trống",
+    "cartEmptyDesc": "Khám phá các sản phẩm dược mỹ phẩm phù hợp với làn da của bạn",
+    "subtotal": "Tạm tính",
+    "shipping": "Vận chuyển",
+    "free": "Miễn phí",
+    "total": "Tổng thanh toán",
+    "proceedToCheckout": "Tiến hành thanh toán",
+    "remove": "Xóa",
+    "clearCart": "Xóa toàn bộ",
+    "routineTitle": "Bộ xây dựng Routine cá nhân hóa",
+    "routineSubtitle": "Kiểm tra tương thích hoạt chất và sắp xếp thứ tự các bước chuẩn y khoa",
+    "morningRoutine": "Chu trình Buổi Sáng (AM)",
+    "eveningRoutine": "Chu trình Buổi Tối (PM)",
+    "noProductInStep": "Chưa có sản phẩm cho bước này",
+    "addFromStore": "Chọn thêm từ cửa hàng",
+    "conflictAlertTitle": "Cảnh báo tương tác hoạt chất",
+    "noConflictTitle": "Routine an toàn, các hoạt chất phối hợp tối ưu",
+    "ordersTitle": "Đơn mua của tôi",
+    "noOrders": "Chưa có đơn hàng nào",
+    "orderCode": "Mã đơn hàng",
+    "orderDate": "Ngày đặt",
+    "orderStatus": "Trạng thái",
+    "paymentMethod": "Phương thức thanh toán",
+    "orderTotal": "Tổng tiền",
+    "orderPending": "Chờ xác nhận",
+    "orderProcessing": "Đang chuẩn bị hàng",
+    "orderShipping": "Đang giao hàng",
+    "orderDelivered": "Giao thành công",
+    "orderCancelled": "Đã hủy"
+  },
+  "Checkout": {
+    "title": "Xác nhận đặt hàng",
+    "backToProducts": "Quay lại cửa hàng",
+    "deliveryAddress": "Thông tin nhận hàng",
+    "fullName": "Họ và tên người nhận",
+    "fullNamePlaceholder": "Ví dụ: Nguyễn Văn A",
+    "phone": "Số điện thoại liên hệ",
+    "phonePlaceholder": "Ví dụ: 0912 345 678",
+    "address": "Địa chỉ giao hàng chi tiết",
+    "addressPlaceholder": "Số nhà, tên đường, phường/xã, quận/huyện, tỉnh/thành...",
+    "note": "Ghi chú giao hàng (tùy chọn)",
+    "notePlaceholder": "Ví dụ: Giao giờ hành chính, gọi trước khi giao...",
+    "paymentMethod": "Phương thức thanh toán",
+    "cod": "Thanh toán khi nhận hàng (COD)",
+    "codDesc": "Kiểm tra hàng rồi thanh toán tiền mặt cho nhân viên giao hàng",
+    "momo": "Chuyển khoản MoMo / Ví điện tử",
+    "momoDesc": "Quét mã MoMo hoặc chuyển khoản tức thì",
+    "bankQr": "Quét mã QR Ngân hàng (VietQR)",
+    "bankQrDesc": "Hỗ trợ tất cả ứng dụng ngân hàng tại Việt Nam",
+    "orderSummary": "Đơn hàng của bạn",
+    "product": "Sản phẩm",
+    "quantity": "Số lượng",
+    "unitPrice": "Đơn giá",
+    "subtotal": "Tạm tính",
+    "shippingFee": "Phí vận chuyển",
+    "freeShipping": "Miễn phí toàn quốc",
+    "totalPayment": "Tổng thanh toán",
+    "placeOrder": "Xác nhận Đặt hàng",
+    "placingOrder": "Đang xử lý đơn hàng...",
+    "orderSuccessTitle": "Đặt hàng thành công!",
+    "orderSuccessDesc": "Cảm ơn bạn đã tin tưởng LAVIEM. Đơn hàng của bạn đã được ghi nhận và đang chuẩn bị giao.",
+    "orderId": "Mã đơn hàng:",
+    "continueShopping": "Tiếp tục mua sắm",
+    "viewOrders": "Xem danh sách đơn mua",
+    "validationName": "Vui lòng nhập họ tên người nhận",
+    "validationPhone": "Vui lòng nhập số điện thoại hợp lệ",
+    "validationAddress": "Vui lòng nhập địa chỉ nhận hàng",
+    "orderCreatedToast": "Đặt hàng thành công! Mã đơn: "
   }
 }
