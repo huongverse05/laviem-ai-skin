@@ -1,6 +1,5 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { supabaseEnv } from "@/lib/env";
 import { resolveActorRole } from "@/lib/actor-role";
 import { strayOAuthCodeRedirect } from "@/lib/auth-redirect";
 
@@ -18,7 +17,24 @@ export async function proxy(request: NextRequest) {
   }
 
   let response = NextResponse.next({ request });
-  const { url, anonKey } = supabaseEnv();
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
+  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim();
+
+  // If Supabase env vars are not configured yet (e.g., fresh Vercel preview/deploy),
+  // never crash public pages with 500: treat the visitor as signed out and gate /app, /seller, /admin.
+  if (!url || !anonKey) {
+    if (
+      pathname.startsWith("/app") ||
+      pathname === "/seller" ||
+      pathname.startsWith("/seller/") ||
+      pathname === "/admin" ||
+      pathname.startsWith("/admin/")
+    ) {
+      return NextResponse.redirect(new URL("/", request.url));
+    }
+    return response;
+  }
+
   const supabase = createServerClient(
     url,
     anonKey,
@@ -36,8 +52,13 @@ export async function proxy(request: NextRequest) {
     },
   );
 
-  const { data } = await supabase.auth.getClaims();
-  const signedIn = !!data?.claims;
+  let signedIn = false;
+  try {
+    const { data } = await supabase.auth.getClaims();
+    signedIn = !!data?.claims;
+  } catch {
+    signedIn = false;
+  }
 
   // Gate /app and /seller for unauthenticated visitors:
   // If not signed in and accessing either -> redirect to "/"
