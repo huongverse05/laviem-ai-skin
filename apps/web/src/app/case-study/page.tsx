@@ -3,7 +3,7 @@ import { CanvasIcon, SiteHeader } from "@/components/site-header";
 import { APK_URL } from "@/lib/utils";
 import Image from "next/image";
 
-const LIVE_URL = "https://skinsense-v2-topaz.vercel.app";
+const LIVE_URL = "https://laviem-ai.vercel.app";
 const REPO_URL = "https://github.com/Tranthingocha-teo/skinsense-v2";
 
 const INTRO =
