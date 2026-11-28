@@ -15,13 +15,12 @@ describe("requireEnv", () => {
 });
 
 describe("supabaseEnv", () => {
-  it("throws naming the first missing variable", () => {
+  it("falls back to public defaults when env vars are missing", () => {
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "");
-    vi.stubEnv("NEXT_PUBLIC_SUPABASE_ANON_KEY", "k");
-    expect(() => supabaseEnv()).toThrow(/NEXT_PUBLIC_SUPABASE_URL/);
-    vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "https://x.supabase.co");
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_ANON_KEY", "");
-    expect(() => supabaseEnv()).toThrow(/NEXT_PUBLIC_SUPABASE_ANON_KEY/);
+    const env = supabaseEnv();
+    expect(env.url).toMatch(/^https:\/\/.+\.supabase\.co$/);
+    expect(env.anonKey.length).toBeGreaterThan(20);
   });
 
   it("returns both values when set", () => {
@@ -32,8 +31,10 @@ describe("supabaseEnv", () => {
 });
 
 describe("googleWebClientId", () => {
-  it("names the variable when missing", () => {
+  it("falls back to public client id when missing and returns override when set", () => {
     vi.stubEnv("NEXT_PUBLIC_GOOGLE_WEB_CLIENT_ID", "");
-    expect(() => googleWebClientId()).toThrow(/NEXT_PUBLIC_GOOGLE_WEB_CLIENT_ID/);
+    expect(googleWebClientId()).toMatch(/\.apps\.googleusercontent\.com$/);
+    vi.stubEnv("NEXT_PUBLIC_GOOGLE_WEB_CLIENT_ID", "custom-id");
+    expect(googleWebClientId()).toBe("custom-id");
   });
 });
