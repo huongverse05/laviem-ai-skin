@@ -103,10 +103,11 @@ export function Landing() {
             <span className="hidden md:block">
               <LocaleSwitch />
             </span>
-            {/* Doctor and store applications live in the hero CTA just below, not in the header. */}
-            <GoogleOAuthButton
-              label={t("navSignIn")}
-              className="flex h-10 items-center justify-center gap-2 rounded-lg border border-border bg-card px-3 text-xs font-semibold text-foreground shadow-xs transition hover:border-foreground/40 hover:bg-muted/50 cursor-pointer whitespace-nowrap"
+            {/* Header sign-in opens the full AuthModal (Email/Password + Google OAuth). */}
+            <AuthModal
+              defaultTab="sign-in"
+              triggerLabel={t("navSignIn")}
+              triggerClassName="flex h-10 items-center justify-center gap-2 rounded-lg border border-border bg-card px-4 text-xs font-semibold text-foreground shadow-xs transition hover:border-foreground/40 hover:bg-muted/50 cursor-pointer whitespace-nowrap"
             />
           </div>
         </SiteHeader>
