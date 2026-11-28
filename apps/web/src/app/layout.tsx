@@ -17,7 +17,7 @@ const fontVars = {
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Landing");
   return {
-    metadataBase: new URL("https://skinsense-v2-topaz.vercel.app"),
+    metadataBase: new URL("https://laviem-ai.vercel.app"),
     title: t("title"),
     description: t("tagline"),
     manifest: "/manifest.json",

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { toast } from "sonner";
 import { createClient } from "@/lib/supabase/client";
 
 export function GoogleOAuthButton({
@@ -38,6 +39,12 @@ export function GoogleOAuthButton({
       }
     } catch (err) {
       console.error("Google OAuth error:", err);
+      const msg = err instanceof Error ? err.message : "Đăng nhập thất bại. Vui lòng thử lại.";
+      toast.error(
+        msg.includes("Missing environment variable")
+          ? "Hệ thống chưa được cấu hình biến môi trường Supabase trên Vercel."
+          : msg,
+      );
       setLoading(false);
     }
   }
