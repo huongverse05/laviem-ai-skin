@@ -158,7 +158,7 @@ bun run test
 | **3** | **Nguyễn Thị Tú Quyên** | **23IT229** | • Thu thập & Tiền xử lý Dữ liệu Hình ảnh Da<br>• Huấn luyện Mô hình AI (Training Model CNN)<br>• Phát triển Giao diện Quản trị (Admin Web Portal) |
 
 ---
-
+0
 ## 📜 Giấy phép & Bản quyền
 
 Dự án được bảo hộ bản quyền thuộc về **Đội ngũ Thực hiện LAVIEM** – Lớp 23JIT, Trường Đại học Công nghệ Thông tin và Truyền thông Việt - Hàn (VKU).

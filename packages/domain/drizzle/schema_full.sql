@@ -1,5 +1,5 @@
 -- =============================================================================
--- SkinSense v2 Master Database Schema & Row-Level Security Policies
+-- Laviem Master Database Schema & Row-Level Security Policies
 -- Paste and execute this entire script in Supabase Dashboard -> SQL Editor
 -- =============================================================================
 
