@@ -1005,19 +1005,36 @@ export default function ShopProductPage() {
               </button>
             </div>
 
-            <AuthModal
-              defaultTab="shop-approval"
-              triggerLabel="Đăng ký mở gian hàng"
-              triggerClassName="flex min-h-11 flex-1 sm:flex-none items-center justify-center gap-1.5 rounded-xl border border-amber-600/40 bg-amber-500/10 px-3.5 py-2 text-xs font-semibold text-amber-800 dark:text-amber-300 transition hover:border-amber-600 hover:bg-amber-500/20 cursor-pointer shadow-2xs whitespace-nowrap"
-            />
+            {/* Chỉ hiện nút đăng ký mở gian hàng khi chưa phải tài khoản Shop/Admin */}
+            {!isSellerAccount(currentUser) && (
+              <AuthModal
+                defaultTab="shop-approval"
+                triggerLabel="Đăng ký mở gian hàng"
+                triggerClassName="flex min-h-11 flex-1 sm:flex-none items-center justify-center gap-1.5 rounded-xl border border-emerald-900/20 bg-emerald-900/8 px-3.5 py-2 text-xs font-semibold text-emerald-950 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300 transition hover:bg-emerald-900/15 dark:hover:bg-emerald-500/20 cursor-pointer shadow-2xs whitespace-nowrap"
+              />
+            )}
 
-            <Link
-              href="/shop/checkout"
-              className="flex min-h-11 items-center gap-1.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-400 hover:bg-emerald-600 hover:text-white transition shadow-2xs"
-            >
-              <ShoppingBag className="size-3.5" />
-              <span>Thanh Toán</span>
-            </Link>
+            {/* Chủ shop đã duyệt: lối tắt sang Bảng điều khiển doanh thu & đơn hàng */}
+            {isSellerAccount(currentUser) && viewMode === "seller" && (
+              <Link
+                href="/seller/dashboard"
+                className="flex min-h-11 items-center gap-1.5 rounded-xl border border-emerald-900/20 bg-emerald-900/8 px-3.5 py-1.5 text-xs font-semibold text-emerald-950 hover:bg-emerald-900 hover:text-white dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300 dark:hover:bg-emerald-600 dark:hover:text-white transition shadow-2xs whitespace-nowrap"
+              >
+                <Grid3X3 className="size-3.5" />
+                <span>Bảng điều khiển</span>
+              </Link>
+            )}
+
+            {/* Chỉ hiện nút Thanh Toán khi đang xem ở chế độ Người mua */}
+            {viewMode === "buyer" && (
+              <Link
+                href="/shop/checkout"
+                className="flex min-h-11 items-center gap-1.5 rounded-xl border border-emerald-900/20 bg-emerald-900/8 px-3 py-1.5 text-xs font-bold text-emerald-950 hover:bg-emerald-900 hover:text-white dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300 dark:hover:bg-emerald-600 dark:hover:text-white transition shadow-2xs"
+              >
+                <ShoppingBag className="size-3.5" />
+                <span>Thanh Toán</span>
+              </Link>
+            )}
 
             <Link
               href={viewMode === "seller" ? "/shop/profile" : "/user/profile"}
@@ -1025,7 +1042,7 @@ export default function ShopProductPage() {
               title={viewMode === "seller" ? "Xem hồ sơ Cửa hàng (Shop)" : "Xem hồ sơ Người mua (Khách hàng)"}
               aria-label={viewMode === "seller" ? "Hồ sơ shop" : "Hồ sơ"}
             >
-              <User className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+              <User className="size-3.5 text-emerald-800 dark:text-emerald-400" />
               <span className="hidden sm:inline">
                 {viewMode === "seller" ? "Hồ Sơ Shop" : "Hồ Sơ"}
               </span>
@@ -1034,11 +1051,11 @@ export default function ShopProductPage() {
             <Link
               href="/app"
               className="flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-xl border border-border bg-card px-3 py-2 text-xs font-semibold text-muted-foreground transition hover:bg-surface-2 hover:text-foreground"
-              title="Về trang soi da (Hôm nay)"
-              aria-label="Về trang soi da"
+              title="Về ứng dụng LAVIEM"
+              aria-label="Về ứng dụng"
             >
               <Home className="size-3.5" />
-              <span className="hidden sm:inline">Trang soi da (Trang chủ)</span>
+              <span className="hidden sm:inline">Về ứng dụng</span>
             </Link>
           </div>
         </div>
