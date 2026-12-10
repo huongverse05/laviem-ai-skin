@@ -121,7 +121,7 @@ export function UserPrescribedRoutine({ routine }: { routine: PrescribedRoutineD
             )}
             <div>
               <div className="flex items-center gap-2">
-                <span className="rounded bg-emerald-600 px-2 py-0.5 text-[10px] font-bold text-white flex items-center gap-1">
+                <span className="rounded bg-emerald-700 px-2 py-0.5 text-[10px] font-bold text-white flex items-center gap-1">
                   <BadgeCheck className="size-3" />
                   <span>Bác Sĩ Phụ Trách</span>
                 </span>
@@ -140,37 +140,37 @@ export function UserPrescribedRoutine({ routine }: { routine: PrescribedRoutineD
           <div className="flex flex-wrap items-center gap-3 text-xs">
             <div className="rounded-2xl bg-muted/40 border border-border px-3.5 py-2">
               <span className="text-[10px] text-muted-foreground block uppercase font-semibold">Tên Phác Đồ:</span>
-              <strong className="text-emerald-600 dark:text-emerald-400 text-sm font-serif">{routine.planTitle}</strong>
+              <strong className="text-emerald-800 dark:text-emerald-300 text-sm font-serif">{routine.planTitle}</strong>
             </div>
 
             <div className="rounded-2xl bg-muted/40 border border-border px-3.5 py-2">
               <span className="text-[10px] text-muted-foreground block uppercase font-semibold">Tái Khám:</span>
               <strong className="text-foreground flex items-center gap-1">
-                <Calendar className="size-3 text-emerald-600 dark:text-emerald-400" />
+                <Calendar className="size-3 text-emerald-700 dark:text-emerald-400" />
                 {routine.revisitDate}
               </strong>
             </div>
 
-            <div className="rounded-2xl bg-rose-50 border border-rose-200 px-3.5 py-2">
-              <span className="text-[10px] text-rose-700 block uppercase font-semibold">Độ Đỏ PIE:</span>
-              <strong className="text-rose-800 text-sm">{routine.rednessScore}% • Mức độ: {routine.severity}</strong>
+            <div className="rounded-2xl bg-rose-700/10 border border-rose-700/25 px-3.5 py-2">
+              <span className="text-[10px] text-rose-800 dark:text-rose-300 block uppercase font-semibold">Độ Đỏ PIE:</span>
+              <strong className="text-rose-900 dark:text-rose-200 text-sm">{routine.rednessScore}% • Mức độ: {routine.severity}</strong>
             </div>
           </div>
         </div>
 
         {/* Lời dặn chuyên môn của Bác sĩ (Trình bày dạng 4 thẻ chỉ dẫn rõ ràng, không bị dồn cục) */}
         <div>
-          <span className="text-xs font-bold uppercase tracking-wider text-[#191B19] block mb-2 flex items-center gap-1.5">
-            <Stethoscope className="size-4 text-[#2D5A43]" />
+          <span className="text-xs font-bold uppercase tracking-wider text-foreground block mb-2 flex items-center gap-1.5">
+            <Stethoscope className="size-4 text-emerald-700 dark:text-emerald-400" />
             <span>Chỉ Định & Lời Dặn Chuyên Môn Của Bác Sĩ (14 ngày):</span>
           </span>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
             {routine.doctorInstructions.map((instruction, idx) => (
               <div
                 key={idx}
-                className="rounded-2xl bg-white border border-[#D8D4CA] p-3 text-xs text-[#3A3D3A] flex items-start gap-2 shadow-2xs"
+                className="rounded-2xl bg-surface-2/50 border border-border p-3 text-xs text-foreground flex items-start gap-2 shadow-2xs"
               >
-                <span className="size-5 rounded-full bg-[#2D5A43]/10 text-[#2D5A43] flex items-center justify-center shrink-0 font-bold text-[11px] mt-0.5">
+                <span className="size-5 rounded-full bg-emerald-700/15 text-emerald-900 dark:text-emerald-200 flex items-center justify-center shrink-0 font-bold text-[11px] mt-0.5">
                   {idx + 1}
                 </span>
                 <span className="leading-relaxed">{instruction}</span>
@@ -183,22 +183,22 @@ export function UserPrescribedRoutine({ routine }: { routine: PrescribedRoutineD
       {/* 2. THANH LỌC THỜI ĐIỂM (Tất cả / ☀️ Buổi Sáng / 🌙 Buổi Tối) */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
         <div>
-          <h2 className="font-serif text-lg sm:text-xl font-bold text-[#191B19]">
+          <h2 className="font-serif text-lg sm:text-xl font-bold text-foreground">
             Chi Tiết {routine.products.length} Bước Routine Được Kê Đơn
           </h2>
-          <p className="text-xs text-[#5C605C] mt-0.5">
+          <p className="text-xs text-muted-foreground mt-0.5">
             Các sản phẩm dược mỹ phẩm chính hãng theo đúng liều lượng và phác đồ điều trị của Bác sĩ.
           </p>
         </div>
 
-        <div className="flex items-center gap-1.5 rounded-2xl border border-[#D8D4CA] bg-[#FAF8F5] p-1 text-xs">
+        <div className="flex items-center gap-1.5 rounded-2xl border border-border bg-card p-1 text-xs">
           <button
             type="button"
             onClick={() => setActiveTab("all")}
             className={`px-3.5 py-1.5 font-bold rounded-xl transition cursor-pointer ${
               activeTab === "all"
                 ? "bg-[#2D5A43] text-white shadow-xs"
-                : "text-[#5C605C] hover:text-[#191B19]"
+                : "text-muted-foreground hover:text-foreground"
             }`}
           >
             Tất cả {routine.products.length} bước
@@ -208,8 +208,8 @@ export function UserPrescribedRoutine({ routine }: { routine: PrescribedRoutineD
             onClick={() => setActiveTab("morning")}
             className={`flex items-center gap-1 px-3.5 py-1.5 font-bold rounded-xl transition cursor-pointer ${
               activeTab === "morning"
-                ? "bg-amber-600 text-white shadow-xs"
-                : "text-[#5C605C] hover:text-[#191B19]"
+                ? "bg-amber-700 text-white shadow-xs"
+                : "text-muted-foreground hover:text-foreground"
             }`}
           >
             <Sun className="size-3.5" />
@@ -221,7 +221,7 @@ export function UserPrescribedRoutine({ routine }: { routine: PrescribedRoutineD
             className={`flex items-center gap-1 px-3.5 py-1.5 font-bold rounded-xl transition cursor-pointer ${
               activeTab === "evening"
                 ? "bg-indigo-700 text-white shadow-xs"
-                : "text-[#5C605C] hover:text-[#191B19]"
+                : "text-muted-foreground hover:text-foreground"
             }`}
           >
             <Moon className="size-3.5" />
@@ -235,15 +235,15 @@ export function UserPrescribedRoutine({ routine }: { routine: PrescribedRoutineD
         {filteredProducts.map((prod) => (
           <div
             key={prod.id}
-            className="group rounded-3xl border border-border bg-card p-5 shadow-xs hover:border-emerald-600/60 hover:shadow-md transition-all flex flex-col justify-between space-y-4"
+            className="group rounded-3xl border border-border bg-card p-5 shadow-xs hover:border-emerald-700/60 hover:shadow-md transition-all flex flex-col justify-between space-y-4"
           >
             {/* Header Thẻ: Bước & Thời điểm dùng */}
             <div className="flex items-center justify-between border-b border-border/60 pb-3">
               <div className="flex items-center gap-2">
-                <span className="rounded-xl bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white shadow-2xs">
+                <span className="rounded-xl bg-emerald-700 px-2.5 py-1 text-xs font-bold text-white shadow-2xs">
                   {prod.stepName.split("•")[0].trim()}
                 </span>
-                <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                <span className="text-xs font-semibold text-emerald-800 dark:text-emerald-300">
                   {prod.stepName.split("•")[1]?.trim()}
                 </span>
               </div>
@@ -293,7 +293,7 @@ export function UserPrescribedRoutine({ routine }: { routine: PrescribedRoutineD
                   {prod.name}
                 </h4>
 
-                <p className="text-xs text-emerald-700 dark:text-emerald-400 font-medium leading-relaxed">
+                <p className="text-xs text-emerald-800 dark:text-emerald-300 font-medium leading-relaxed">
                   <strong>Mục tiêu:</strong> {prod.targetGoal}
                 </p>
               </div>
@@ -302,13 +302,13 @@ export function UserPrescribedRoutine({ routine }: { routine: PrescribedRoutineD
             {/* Chi tiết hoạt chất y tế & Hướng dẫn sử dụng */}
             <div className="rounded-2xl bg-muted/40 border border-border/80 p-3.5 text-xs space-y-2">
               <div className="flex items-start gap-1.5 text-muted-foreground">
-                <FlaskConical className="size-3.5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                <FlaskConical className="size-3.5 text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5" />
                 <span>
                   <strong className="text-foreground">Hoạt chất:</strong> {prod.actives}
                 </span>
               </div>
               <div className="flex items-start gap-1.5 text-muted-foreground">
-                <Droplets className="size-3.5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                <Droplets className="size-3.5 text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5" />
                 <span>
                   <strong className="text-foreground">Cách dùng:</strong> {prod.usageGuide}
                 </span>
@@ -318,12 +318,12 @@ export function UserPrescribedRoutine({ routine }: { routine: PrescribedRoutineD
             {/* Giá tham khảo tại Shop + Liên kết chi tiết nếu sản phẩm đang bán trên sàn */}
             <div className="pt-2 border-t border-border/60 flex flex-wrap items-center justify-between gap-2 text-xs">
               <div className="flex items-center gap-2 text-muted-foreground">
-                <ShieldCheck className="size-4 text-emerald-600 dark:text-emerald-400" />
+                <ShieldCheck className="size-4 text-emerald-700 dark:text-emerald-400" />
                 <span>Chính hãng tại LAVIEM Mall</span>
                 {prod.productId && (
                   <Link
                     href={`/products?productId=${encodeURIComponent(prod.productId)}`}
-                    className="font-bold text-emerald-600 dark:text-emerald-400 hover:underline"
+                    className="font-bold text-emerald-800 dark:text-emerald-300 hover:underline"
                   >
                     Xem sản phẩm →
                   </Link>
@@ -332,7 +332,7 @@ export function UserPrescribedRoutine({ routine }: { routine: PrescribedRoutineD
 
               {prod.priceVnd > 0 && <div className="flex items-baseline gap-2">
                 <span className="text-[11px] text-muted-foreground">Giá tham khảo:</span>
-                <span className="text-base font-bold font-serif text-emerald-600 dark:text-emerald-400">
+                <span className="text-base font-bold font-serif text-emerald-800 dark:text-emerald-300">
                   {formatMoney(prod.priceVnd)}
                 </span>
                 <span className="text-xs text-muted-foreground line-through">
@@ -348,11 +348,11 @@ export function UserPrescribedRoutine({ routine }: { routine: PrescribedRoutineD
       <div className="rounded-3xl border border-border bg-card p-6 sm:p-7 shadow-md flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="space-y-1.5 text-center md:text-left">
           <div className="flex flex-wrap items-center justify-center md:justify-start gap-2">
-            <span className="rounded-md bg-emerald-600 dark:bg-emerald-500 px-2.5 py-0.5 text-xs font-bold text-white">
+            <span className="rounded-md bg-emerald-700 px-2.5 py-0.5 text-xs font-bold text-white">
               Trọn Bộ {routine.products.length} Sản Phẩm Theo Phác Đồ Bác Sĩ
             </span>
             {totalSaved > 0 && (
-              <span className="rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 px-2.5 py-0.5 text-xs font-bold">
+              <span className="rounded-md bg-emerald-700/10 text-emerald-900 dark:text-emerald-300 px-2.5 py-0.5 text-xs font-bold">
                 Tiết kiệm {formatMoney(totalSaved)} khi mua cả bộ
               </span>
             )}
@@ -370,7 +370,7 @@ export function UserPrescribedRoutine({ routine }: { routine: PrescribedRoutineD
           {totalPrice > 0 && (
             <div className="text-center sm:text-right">
               <span className="text-xs text-muted-foreground block">Tổng chi phí dự kiến:</span>
-              <div className="text-2xl sm:text-3xl font-bold font-serif text-emerald-600 dark:text-emerald-400">
+              <div className="text-2xl sm:text-3xl font-bold font-serif text-emerald-800 dark:text-emerald-300">
                 {formatMoney(totalPrice)}
               </div>
             </div>
@@ -380,7 +380,7 @@ export function UserPrescribedRoutine({ routine }: { routine: PrescribedRoutineD
           <button
             type="button"
             onClick={handleGoToShop}
-            className="w-full sm:w-auto h-12 px-7 flex items-center justify-center gap-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-600 text-sm font-bold text-white shadow-md active:scale-[0.98] transition cursor-pointer"
+            className="w-full sm:w-auto h-12 px-7 flex items-center justify-center gap-2.5 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-sm font-bold text-white shadow-md active:scale-[0.98] transition cursor-pointer"
           >
             <ShoppingBag className="size-5" />
             <span>Đi Đến Trang Sản Phẩm Để Mua Hàng</span>

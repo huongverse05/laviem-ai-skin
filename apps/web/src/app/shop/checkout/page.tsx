@@ -825,15 +825,15 @@ function CheckoutInner() {
           {/* Header Shop LAVIEM Mall & Mã Cố Định */}
           <div className="border-b border-border bg-muted/40 px-5 py-3.5 sm:px-6 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <span className="rounded-md bg-emerald-600 dark:bg-emerald-500 px-2.5 py-0.5 text-[11px] font-bold text-white tracking-wide">
+              <span className="rounded-md bg-emerald-700 px-2.5 py-0.5 text-[11px] font-bold text-white tracking-wide">
                 LAVIEM Mall
               </span>
               <Store className="size-4 text-muted-foreground" />
               <span className="font-serif font-bold text-sm text-foreground">
                 {activeShop.shopName}
               </span>
-              <span className="rounded-full bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 flex items-center gap-1">
-                <ShieldCheck className="size-3 text-emerald-600" />
+              <span className="rounded-full bg-emerald-700/10 border border-emerald-700/25 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-800 dark:text-emerald-300 flex items-center gap-1">
+                <ShieldCheck className="size-3 text-emerald-700 dark:text-emerald-400" />
                 <span>100% Chính Hãng</span>
               </span>
             </div>
@@ -842,7 +842,7 @@ function CheckoutInner() {
             <div className="flex items-center gap-2 text-xs">
               <span className="rounded-lg bg-card border border-border px-2.5 py-1 text-[11px] font-bold text-foreground flex items-center gap-1.5">
                 <Smartphone className="size-3.5" />
-                <span>Mã thanh toán demo: <strong className="font-mono text-emerald-600 dark:text-emerald-400">{activeShop.momoCode}</strong></span>
+                <span>Mã thanh toán demo: <strong className="font-mono text-emerald-800 dark:text-emerald-300">{activeShop.momoCode}</strong></span>
               </span>
             </div>
           </div>
@@ -917,7 +917,7 @@ function CheckoutInner() {
                 {/* Cột giá & số lượng */}
                 <div className="flex items-center justify-between sm:justify-end gap-6 w-full sm:w-auto pt-2 sm:pt-0 border-t sm:border-0 border-border/40">
                   <div className="text-right">
-                    <div className="font-serif font-bold text-sm text-emerald-600 dark:text-emerald-400">
+                    <div className="font-serif font-bold text-sm text-emerald-800 dark:text-emerald-300">
                       {formatMoney(item.priceVnd)}
                     </div>
                     {item.originalPriceVnd > item.priceVnd && (
@@ -992,7 +992,7 @@ function CheckoutInner() {
             <div className="space-y-1">
               <div className="flex items-center gap-2 font-bold text-xs text-foreground">
                 <span>Giao nhanh (tiết kiệm)</span>
-                <span className="rounded bg-emerald-600 px-1.5 py-0.2 text-[9px] font-bold text-white uppercase">
+                <span className="rounded bg-emerald-700 px-1.5 py-0.2 text-[9px] font-bold text-white uppercase">
                   Miễn phí
                 </span>
               </div>
@@ -1003,7 +1003,7 @@ function CheckoutInner() {
 
             <div className="text-right">
               <span className="text-xs text-muted-foreground line-through mr-2">{formatMoney(shippingFeeVnd)}</span>
-              <span className="font-serif font-bold text-sm text-emerald-600 dark:text-emerald-400">0&nbsp;₫</span>
+              <span className="font-serif font-bold text-sm text-emerald-800 dark:text-emerald-300">0&nbsp;₫</span>
             </div>
           </div>
         </div>
@@ -1012,11 +1012,11 @@ function CheckoutInner() {
         <div className="rounded-3xl border border-border bg-card p-5 sm:p-6 shadow-xs space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 font-bold text-sm text-foreground">
-              <Tag className="size-4.5 text-emerald-600 dark:text-emerald-400" />
+              <Tag className="size-4.5 text-emerald-700 dark:text-emerald-400" />
               <span>Voucher của shop</span>
             </div>
 
-            <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+            <span className="text-xs font-semibold text-emerald-800 dark:text-emerald-300">
               Tiết kiệm đến 90.000&nbsp;₫
             </span>
           </div>
@@ -1058,7 +1058,7 @@ function CheckoutInner() {
               }`}
             >
               <div className="flex items-center gap-3">
-                <div className="size-8 rounded-xl bg-amber-500 text-white flex items-center justify-center font-bold text-xs">
+                <div className="size-8 rounded-xl bg-amber-700 text-white flex items-center justify-center font-bold text-xs">
                   <Coins className="size-4" />
                 </div>
                 <div>
@@ -1226,20 +1226,20 @@ function CheckoutInner() {
                 <span>{formatMoney(shippingFeeVnd)}</span>
               </div>
 
-              <div className="flex justify-between text-emerald-600 dark:text-emerald-400">
+              <div className="flex justify-between text-emerald-800 dark:text-emerald-300">
                 <span>Giảm giá phí vận chuyển (Freeship):</span>
                 <span>-{formatMoney(shippingDiscountVnd)}</span>
               </div>
 
               {useShopVoucher && voucherDiscount > 0 && (
-                <div className="flex justify-between text-emerald-600 dark:text-emerald-400">
+                <div className="flex justify-between text-emerald-800 dark:text-emerald-300">
                   <span>Voucher giảm giá của Shop:</span>
                   <span>-{formatMoney(shopVoucherDiscountVnd)}</span>
                 </div>
               )}
 
               {useCoins && (
-                <div className="flex justify-between text-amber-700 dark:text-amber-400">
+                <div className="flex justify-between text-amber-800 dark:text-amber-300">
                   <span>Dùng điểm thưởng:</span>
                   <span>-{formatMoney(coinsDeduction)}</span>
                 </div>
@@ -1247,7 +1247,7 @@ function CheckoutInner() {
 
               <div className="pt-2 border-t border-border flex justify-between items-baseline">
                 <span className="text-sm font-bold text-foreground">Tổng thanh toán:</span>
-                <span className="text-2xl sm:text-3xl font-bold font-serif text-emerald-600 dark:text-emerald-400">
+                <span className="text-2xl sm:text-3xl font-bold font-serif text-emerald-800 dark:text-emerald-300">
                   {formatMoney(finalTotal)}
                 </span>
               </div>
@@ -1267,10 +1267,10 @@ function CheckoutInner() {
             <button
               type="button"
               onClick={handlePlaceOrder}
-              className={`w-full sm:w-auto h-12 px-10 flex items-center justify-center gap-2 rounded-2xl text-sm font-bold text-white shadow-md active:scale-[0.98] transition cursor-pointer ${
+              className={`w-full sm:w-auto h-12 px-10 flex items-center justify-center gap-2 rounded-2xl text-sm font-bold shadow-md active:scale-[0.98] transition cursor-pointer ${
                 paymentMethod === "momo"
                   ? "bg-foreground text-background hover:bg-foreground/90 shadow-stone-900/20"
-                  : "bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-600"
+                  : "bg-emerald-700 hover:bg-emerald-800 text-white"
               }`}
             >
               {paymentMethod === "momo" ? (

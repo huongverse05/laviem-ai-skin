@@ -161,6 +161,16 @@ export function Landing() {
                     triggerLabel={locale === "vi" ? "Gian hàng: Gửi hồ sơ mở shop" : "Store registration"}
                     triggerClassName="flex h-11 items-center justify-center gap-2 rounded-xl border border-emerald-900/20 bg-card/85 px-4 text-[13px] font-medium text-foreground shadow-2xs backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-900/45 hover:bg-emerald-900/6 dark:border-emerald-500/25 dark:bg-card/75 dark:hover:border-emerald-500/60 dark:hover:bg-emerald-500/10 cursor-pointer"
                   />
+                  <Link
+                    href="/demo-flow"
+                    className="flex h-11 items-center justify-center gap-2 rounded-xl border border-purple-700/35 bg-purple-700/10 px-4 text-[13px] font-semibold text-purple-900 shadow-2xs transition hover:border-purple-700 hover:bg-purple-700/15 dark:border-purple-400/35 dark:bg-purple-500/15 dark:text-purple-200 dark:hover:bg-purple-500/25"
+                  >
+                    <span>
+                      {locale === "vi"
+                        ? "Luồng Demo Báo Cáo (4 Bước) →"
+                        : "4-Step Demo Flow →"}
+                    </span>
+                  </Link>
                 </div>
               </div>
             </div>

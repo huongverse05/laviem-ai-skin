@@ -303,25 +303,25 @@ export function RoutineChecklist({ api, embedded = false }: { api: RoutineApi; e
                   {item.label}
                 </span>
                 {stepTime === "evening" && (
-                  <span className="inline-flex items-center gap-0.5 text-[10px] font-bold px-1.5 py-0.2 rounded-md bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                  <span className="inline-flex items-center gap-0.5 text-[10px] font-bold px-1.5 py-0.2 rounded-md bg-indigo-700/10 text-indigo-900 dark:text-indigo-300 border border-indigo-700/25">
                     <Moon className="size-2.5" />
                     <span>{t("stepEvening")}</span>
                   </span>
                 )}
                 {stepTime === "morning" && (
-                  <span className="inline-flex items-center gap-0.5 text-[10px] font-bold px-1.5 py-0.2 rounded-md bg-amber-500/10 text-amber-500 border border-amber-500/20">
+                  <span className="inline-flex items-center gap-0.5 text-[10px] font-bold px-1.5 py-0.2 rounded-md bg-amber-700/10 text-amber-900 dark:text-amber-300 border border-amber-700/25">
                     <Sun className="size-2.5" />
                     <span>{t("stepMorning")}</span>
                   </span>
                 )}
                 {stepTime === "both" && (
-                  <span className="inline-flex items-center gap-0.5 text-[10px] font-bold px-1.5 py-0.2 rounded-md bg-sky-500/10 text-sky-400 border border-sky-500/20">
+                  <span className="inline-flex items-center gap-0.5 text-[10px] font-bold px-1.5 py-0.2 rounded-md bg-sky-700/10 text-sky-900 dark:text-sky-300 border border-sky-700/25">
                     <Sun className="size-2.5" />
                     <span>{t("stepBoth")}</span>
                   </span>
                 )}
                 {isTicked && (
-                  <span className="text-[10px] font-bold text-emerald-500 bg-emerald-500/10 px-1.5 py-0.2 rounded-md">
+                  <span className="text-[10px] font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-700/10 px-1.5 py-0.2 rounded-md">
                     {t("doneBadge")}
                   </span>
                 )}
@@ -468,11 +468,11 @@ export function RoutineChecklist({ api, embedded = false }: { api: RoutineApi; e
             onClick={() => setTimeOfDay("morning")}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
               timeOfDay === "morning"
-                ? "bg-card text-foreground shadow-xs border border-border font-bold text-amber-500"
+                ? "bg-card shadow-xs border border-border font-bold text-amber-800 dark:text-amber-300"
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
-            <Sun className="size-3.5 text-amber-500" />
+            <Sun className="size-3.5 text-amber-700 dark:text-amber-400" />
             <span>{t("morning")}</span>
           </button>
           <button
@@ -480,11 +480,11 @@ export function RoutineChecklist({ api, embedded = false }: { api: RoutineApi; e
             onClick={() => setTimeOfDay("evening")}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
               timeOfDay === "evening"
-                ? "bg-card text-foreground shadow-xs border border-border font-bold text-indigo-400"
+                ? "bg-card shadow-xs border border-border font-bold text-indigo-800 dark:text-indigo-300"
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
-            <Moon className="size-3.5 text-indigo-400" />
+            <Moon className="size-3.5 text-indigo-700 dark:text-indigo-400" />
             <span>{t("evening")}</span>
           </button>
         </div>

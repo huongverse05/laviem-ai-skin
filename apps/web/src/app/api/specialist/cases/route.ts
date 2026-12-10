@@ -44,10 +44,12 @@ async function downloadJsonFromStorage<T = unknown>(supabase: SupabaseClient, pa
   try {
     const { data: signData } = await supabase.storage.from("photos").createSignedUrl(path, 60);
     if (signData?.signedUrl) {
-      const res = await fetch(signData.signedUrl + `&_t=${Date.now()}`, { cache: "no-store" });
-      if (res.ok) {
-        return (await res.json()) as T;
-      }
+      try {
+        const res = await fetch(signData.signedUrl + `&_t=${Date.now()}`, { cache: "no-store" });
+        if (res.ok) {
+          return (await res.json()) as T;
+        }
+      } catch {}
     }
     const { data: fileBlob } = await supabase.storage.from("photos").download(path);
     if (fileBlob) {

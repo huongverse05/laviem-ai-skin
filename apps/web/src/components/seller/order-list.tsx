@@ -126,7 +126,7 @@ export function OrderList({
               variant={activeTab === tab.id ? "default" : "ghost"}
               size="sm"
               onClick={() => setActiveTab(tab.id)}
-              className={activeTab === tab.id ? "bg-emerald-600 text-white font-medium text-xs shrink-0" : "text-xs shrink-0 text-muted-foreground"}
+              className={activeTab === tab.id ? "bg-emerald-700 hover:bg-emerald-800 text-white font-medium text-xs shrink-0" : "text-xs shrink-0 text-muted-foreground"}
             >
               {tab.label}
             </Button>
@@ -187,7 +187,7 @@ export function OrderList({
                       </div>
                     </div>
                   </TableCell>
-                  <TableCell className="text-right font-semibold text-emerald-600 text-xs">
+                  <TableCell className="text-right font-semibold text-emerald-800 dark:text-emerald-300 text-xs">
                     {formatVnd(order.totalVnd)}
                   </TableCell>
                   <TableCell className="text-center">
@@ -200,12 +200,12 @@ export function OrderList({
                       variant="outline"
                       className={
                         order.status === "completed"
-                          ? "bg-emerald-500/10 text-emerald-600 border-emerald-500/20 text-[11px]"
+                          ? "bg-emerald-700/10 text-emerald-800 dark:text-emerald-300 border-emerald-700/25 text-[11px]"
                           : order.status === "shipping"
-                          ? "bg-blue-500/10 text-blue-600 border-blue-500/20 text-[11px]"
+                          ? "bg-blue-700/10 text-blue-800 dark:text-blue-300 border-blue-700/25 text-[11px]"
                           : order.status === "processing"
-                          ? "bg-purple-500/10 text-purple-600 border-purple-500/20 text-[11px]"
-                          : "bg-amber-500/10 text-amber-600 border-amber-500/20 text-[11px]"
+                          ? "bg-purple-700/10 text-purple-800 dark:text-purple-300 border-purple-700/25 text-[11px]"
+                          : "bg-amber-700/10 text-amber-900 dark:text-amber-300 border-amber-700/25 text-[11px]"
                       }
                     >
                       {order.status === "pending"
@@ -225,7 +225,7 @@ export function OrderList({
                         <Button
                           size="sm"
                           onClick={() => moveOrder(order, "processing")}
-                          className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs h-8 px-2.5"
+                          className="bg-emerald-700 hover:bg-emerald-800 text-white text-xs h-8 px-2.5"
                         >
                           Xác nhận
                         </Button>
@@ -234,7 +234,7 @@ export function OrderList({
                         <Button
                           size="sm"
                           onClick={() => moveOrder(order, "shipping")}
-                          className="bg-blue-600 hover:bg-blue-700 text-white text-xs h-8 px-2.5 gap-1"
+                          className="bg-blue-700 hover:bg-blue-800 text-white text-xs h-8 px-2.5 gap-1"
                         >
                           <Send className="size-3" />
                           <span>Giao hàng</span>

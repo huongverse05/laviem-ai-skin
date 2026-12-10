@@ -57,7 +57,7 @@ export function LocaleSwitch({ className }: { className?: string }) {
           aria-label={locale === "vi" ? "Giao diện Sáng" : "Light theme"}
           aria-pressed={mounted && resolvedTheme === "light"}
           onClick={() => setTheme("light")}
-          className="flex size-7 items-center justify-center rounded-full text-muted-foreground transition-all duration-200 cursor-pointer hover:text-foreground aria-pressed:bg-amber-500/15 aria-pressed:text-amber-500"
+          className="flex size-7 items-center justify-center rounded-full text-muted-foreground transition-all duration-200 cursor-pointer hover:text-foreground aria-pressed:bg-amber-700/15 aria-pressed:text-amber-800 dark:aria-pressed:text-amber-300"
         >
           <Sun className="size-3.5" strokeWidth={1.8} />
         </button>
@@ -67,7 +67,7 @@ export function LocaleSwitch({ className }: { className?: string }) {
           aria-label={locale === "vi" ? "Giao diện Tối" : "Dark theme"}
           aria-pressed={mounted && resolvedTheme === "dark"}
           onClick={() => setTheme("dark")}
-          className="flex size-7 items-center justify-center rounded-full text-muted-foreground transition-all duration-200 cursor-pointer hover:text-foreground aria-pressed:bg-emerald-500/15 aria-pressed:text-emerald-400"
+          className="flex size-7 items-center justify-center rounded-full text-muted-foreground transition-all duration-200 cursor-pointer hover:text-foreground aria-pressed:bg-emerald-700/15 aria-pressed:text-emerald-800 dark:aria-pressed:text-emerald-300"
         >
           <Moon className="size-3.5" strokeWidth={1.8} />
         </button>

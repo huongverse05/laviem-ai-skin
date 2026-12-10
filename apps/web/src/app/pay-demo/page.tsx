@@ -215,29 +215,29 @@ function PayDemoInner() {
               {/* Thông tin đơn hàng & Người nhận */}
               <div className="rounded-xl border border-neutral-200 bg-neutral-50/50 p-3.5 text-xs space-y-2">
                 <div className="flex justify-between items-center">
-                  <span className="text-neutral-500 flex items-center gap-1">
-                    <Store className="size-3.5 text-neutral-400" />
+                  <span className="text-neutral-600 flex items-center gap-1">
+                    <Store className="size-3.5 text-neutral-600" />
                     <span>Cửa hàng:</span>
                   </span>
-                  <span className="font-bold text-neutral-800 text-right max-w-[180px] truncate">
+                  <span className="font-bold text-neutral-900 text-right max-w-[180px] truncate">
                     {shopName}
                   </span>
                 </div>
 
                 <div className="flex justify-between items-center">
-                  <span className="text-neutral-500 flex items-center gap-1">
-                    <Wallet className="size-3.5 text-neutral-400" />
+                  <span className="text-neutral-600 flex items-center gap-1">
+                    <Wallet className="size-3.5 text-neutral-600" />
                     <span>Nguồn tiền:</span>
                   </span>
-                  <span className="font-semibold text-neutral-800">Ví demo (số dư mô phỏng: 5.250.000₫)</span>
+                  <span className="font-semibold text-neutral-900">Ví demo (số dư mô phỏng: 5.250.000₫)</span>
                 </div>
 
                 <div className="flex justify-between items-center">
-                  <span className="text-neutral-500 flex items-center gap-1">
-                    <Clock className="size-3.5 text-neutral-400" />
+                  <span className="text-neutral-600 flex items-center gap-1">
+                    <Clock className="size-3.5 text-neutral-600" />
                     <span>Thời gian:</span>
                   </span>
-                  <span className="text-neutral-600 font-mono">Vừa tạo</span>
+                  <span className="text-neutral-700 font-mono">Vừa tạo</span>
                 </div>
               </div>
 
@@ -280,14 +280,14 @@ function PayDemoInner() {
                 </button>
               </form>
 
-              <p className="text-[10px] text-neutral-400 text-center leading-tight">
+              <p className="text-[10px] text-neutral-600 text-center leading-tight">
                 Đây là thanh toán mô phỏng, không trừ tiền thật. Sau khi xác nhận, mã QR trên màn hình máy tính sẽ tự đóng.
               </p>
             </>
           ) : (
             /* Màn hình thành công trên điện thoại */
             <div className="text-center py-4 space-y-4 animate-in zoom-in-95 duration-200">
-              <div className="size-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto shadow-inner animate-bounce">
+              <div className="size-16 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto shadow-inner animate-bounce">
                 <CheckCircle2 className="size-10" />
               </div>
 
@@ -298,22 +298,22 @@ function PayDemoInner() {
                 <p className="font-serif font-bold text-2xl text-[#191B19]">
                   {amount > 0 ? formatMoney(amount) : ""}
                 </p>
-                <p className="text-xs text-neutral-500 font-mono mt-1">
+                <p className="text-xs text-neutral-600 font-mono mt-1">
                   Mã giao dịch: {orderCode}
                 </p>
               </div>
 
               <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 text-xs text-emerald-900 text-left space-y-1.5">
                 <div className="flex items-center gap-1.5 font-bold">
-                  <Sparkles className="size-4 text-emerald-600" />
+                  <Sparkles className="size-4 text-emerald-700" />
                   <span>Máy tính của bạn đã được cập nhật!</span>
                 </div>
-                <p className="text-[11px] text-emerald-700 leading-relaxed">
+                <p className="text-[11px] text-emerald-800 leading-relaxed">
                   Cửa sổ mã QR trên màn hình máy tính đã <strong>tự động tắt</strong> và đơn hàng đã chuyển sang trạng thái chuẩn bị giao.
                 </p>
               </div>
 
-              <p className="text-xs text-neutral-400">
+              <p className="text-xs text-neutral-600">
                 Bạn có thể an tâm đóng tab này trên điện thoại.
               </p>
             </div>

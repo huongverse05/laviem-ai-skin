@@ -104,7 +104,7 @@ export function ProductList({
         </div>
 
         {onAddProduct && (
-          <Button onClick={onAddProduct} className="bg-emerald-600 hover:bg-emerald-700 text-white font-medium gap-2">
+          <Button onClick={onAddProduct} className="bg-emerald-700 hover:bg-emerald-800 text-white font-medium gap-2">
             <Plus className="size-4" />
             <span>Thêm sản phẩm mới</span>
           </Button>
@@ -156,14 +156,14 @@ export function ProductList({
                       </div>
                     </TableCell>
                     <TableCell className="text-xs text-muted-foreground">{product.category}</TableCell>
-                    <TableCell className="text-right font-semibold text-emerald-600">{formatVnd(product.priceVnd)}</TableCell>
+                    <TableCell className="text-right font-semibold text-emerald-800 dark:text-emerald-300">{formatVnd(product.priceVnd)}</TableCell>
                     <TableCell className="text-center">
                       <Badge variant="outline" className={stock > 0 ? "bg-muted text-foreground" : "bg-destructive/10 text-destructive border-destructive/20"}>
                         {stock > 0 ? `${stock} chai/lọ` : "Hết hàng"}
                       </Badge>
                     </TableCell>
                     <TableCell className="text-center">
-                      <Badge variant="outline" className={status === "active" ? "bg-emerald-500/10 text-emerald-600 border-emerald-500/20" : "bg-amber-500/10 text-amber-600 border-amber-500/20"}>
+                      <Badge variant="outline" className={status === "active" ? "bg-emerald-700/10 text-emerald-800 dark:text-emerald-300 border-emerald-700/25" : "bg-amber-700/10 text-amber-900 dark:text-amber-300 border-amber-700/25"}>
                         {status === "active" ? "Đang bán" : "Tạm ẩn"}
                       </Badge>
                     </TableCell>
@@ -175,7 +175,7 @@ export function ProductList({
                           onClick={() => toggleStatus(product)}
                           title={status === "active" ? "Tạm ẩn sản phẩm" : "Hiện sản phẩm"}
                         >
-                          {status === "active" ? <ToggleRight className="size-5 text-emerald-600" /> : <ToggleLeft className="size-5 text-muted-foreground" />}
+                          {status === "active" ? <ToggleRight className="size-5 text-emerald-700 dark:text-emerald-400" /> : <ToggleLeft className="size-5 text-muted-foreground" />}
                         </Button>
                         {onEditProduct && (
                           <Button variant="ghost" size="icon" onClick={() => onEditProduct(product)} title="Sửa sản phẩm">

@@ -118,7 +118,7 @@ function ProductEditorDialog({ open, onOpenChange, initialProduct, onSave }: Pro
       <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-xl font-bold">
-            <Package className="size-5 text-emerald-600" />
+            <Package className="size-5 text-emerald-700 dark:text-emerald-400" />
             <span>{initialProduct ? "Chỉnh Sửa Thông Tin Sản Phẩm" : "Thêm Sản Phẩm Mới Vào Gian Hàng"}</span>
           </DialogTitle>
           <DialogDescription className="text-xs text-muted-foreground">
@@ -247,7 +247,7 @@ function ProductEditorDialog({ open, onOpenChange, initialProduct, onSave }: Pro
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
               Hủy
             </Button>
-            <Button type="submit" disabled={submitting || uploading} className="bg-emerald-600 hover:bg-emerald-700 text-white min-w-32">
+            <Button type="submit" disabled={submitting || uploading} className="bg-emerald-700 hover:bg-emerald-800 text-white min-w-32">
               {submitting ? <Loader2 className="size-4 animate-spin" /> : "Lưu sản phẩm"}
             </Button>
           </div>

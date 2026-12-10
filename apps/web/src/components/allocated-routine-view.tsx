@@ -76,7 +76,7 @@ export function AllocatedRoutineView() {
       <div className="rounded-2xl border border-border bg-card p-5 space-y-3 shadow-xs">
         <div className="flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-700/10 text-emerald-950 dark:text-emerald-200 border border-emerald-800/30">
-            <ShieldCheck className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+            <ShieldCheck className="size-3.5 text-emerald-700 dark:text-emerald-400" />
             <span>Phác Đồ Y Khoa Phân Bổ Bởi Admin & Bác Sĩ</span>
           </span>
           <span className="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-surface-2 text-foreground border border-border">
@@ -103,12 +103,12 @@ export function AllocatedRoutineView() {
       <div className="rounded-2xl border border-border bg-card p-4 sm:p-5 space-y-3 shadow-xs">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <CheckCircle2 className="size-4 text-emerald-600 dark:text-emerald-400" />
+            <CheckCircle2 className="size-4 text-emerald-700 dark:text-emerald-400" />
             <h3 className="font-display text-sm font-bold text-foreground">
               Tiến Độ Skincare Hôm Nay
             </h3>
           </div>
-          <span className="text-xs font-bold px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+          <span className="text-xs font-bold px-2.5 py-1 rounded-md bg-emerald-700/10 text-emerald-800 dark:text-emerald-300 border border-emerald-700/25">
             {completed}/{total} bước ({percent}%)
           </span>
         </div>
@@ -126,7 +126,7 @@ export function AllocatedRoutineView() {
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <h3 className="font-display text-sm sm:text-base font-bold text-foreground flex items-center gap-2">
-            <Sparkles className="size-4 text-emerald-600 dark:text-emerald-400" />
+            <Sparkles className="size-4 text-emerald-700 dark:text-emerald-400" />
             <span>Sản Phẩm & Hướng Dẫn Sử Dụng Chi Tiết ({total} Bước)</span>
           </h3>
           <span className="text-xs text-muted-foreground">Tích sau khi hoàn thành</span>
@@ -156,19 +156,19 @@ export function AllocatedRoutineView() {
                       {step.label}
                     </span>
                     {step.stepTime === "morning" && (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-500/10 text-amber-600 border border-amber-500/20">
+                      <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-700/10 text-amber-900 dark:text-amber-300 border border-amber-700/25">
                         <Sun className="size-3" />
                         <span>Sáng</span>
                       </span>
                     )}
                     {step.stepTime === "evening" && (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-md bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                      <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-md bg-indigo-700/10 text-indigo-900 dark:text-indigo-300 border border-indigo-700/25">
                         <Moon className="size-3" />
                         <span>Tối</span>
                       </span>
                     )}
                     {step.stepTime === "both" && (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-md bg-sky-500/10 text-sky-400 border border-sky-500/20">
+                      <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-md bg-sky-700/10 text-sky-900 dark:text-sky-300 border border-sky-700/25">
                         <Sun className="size-3" />
                         <Moon className="size-3" />
                         <span>Sáng & Tối</span>
@@ -183,8 +183,8 @@ export function AllocatedRoutineView() {
                     disabled={isStepBusy}
                     className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer shrink-0 ${
                       isDone
-                        ? "bg-emerald-600 text-white hover:bg-emerald-700 shadow-emerald-600/20"
-                        : "bg-surface-2 text-foreground border border-border hover:border-emerald-600/50"
+                        ? "bg-emerald-700 text-white hover:bg-emerald-800 shadow-emerald-700/20"
+                        : "bg-surface-2 text-foreground border border-border hover:border-emerald-700/50"
                     } ${isStepBusy ? "opacity-50 cursor-wait" : ""}`}
                   >
                     <CheckCircle2 className={`size-4 ${isDone ? "text-white" : "text-muted-foreground"}`} />
@@ -216,7 +216,7 @@ export function AllocatedRoutineView() {
                     </div>
 
                     <div className="text-xs bg-surface-2/60 p-2 rounded-lg border border-border flex items-start gap-2">
-                      <Sparkles className="size-3.5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                      <Sparkles className="size-3.5 text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5" />
                       <div>
                         <strong className="text-foreground">Hoạt chất: </strong>
                         <span className="text-muted-foreground">{step.activeIngredients}</span>

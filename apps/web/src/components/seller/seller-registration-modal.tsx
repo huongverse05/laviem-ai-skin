@@ -114,7 +114,7 @@ export function SellerRegistrationModal({
       {(!controlled || trigger) && (
         <DialogTrigger asChild>
           {trigger ?? (
-            <Button className="gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-medium">
+            <Button className="gap-2 bg-emerald-700 hover:bg-emerald-800 text-white font-medium">
               <Store className="size-4" />
               <span>Đăng ký bán hàng / Supplier</span>
             </Button>
@@ -124,7 +124,7 @@ export function SellerRegistrationModal({
       <DialogContent className="max-w-xl max-h-[90vh] overflow-y-auto sm:max-w-2xl">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2.5 text-xl font-bold">
-            <Store className="size-6 text-emerald-600" />
+            <Store className="size-6 text-emerald-700 dark:text-emerald-400" />
             <span>Đăng Ký Gian Hàng / Người Bán LAVIEM</span>
           </DialogTitle>
           <DialogDescription className="text-muted-foreground text-sm">
@@ -134,17 +134,17 @@ export function SellerRegistrationModal({
 
         {submittedSuccess ? (
           <div className="py-8 px-4 text-center space-y-4">
-            <div className="mx-auto size-14 rounded-full bg-emerald-100 dark:bg-emerald-950/60 flex items-center justify-center text-emerald-600">
+            <div className="mx-auto size-14 rounded-full bg-emerald-700/15 flex items-center justify-center text-emerald-800 dark:text-emerald-300">
               <CheckCircle2 className="size-8" />
             </div>
             <h3 className="text-lg font-bold text-foreground">Gửi đơn đăng ký thành công!</h3>
             <p className="text-sm text-muted-foreground max-w-md mx-auto">
               Đơn đăng ký Gian hàng <strong>{shopName}</strong> của bạn đã được tiếp nhận và đang ở trạng thái{" "}
-              <span className="text-amber-600 font-semibold">PENDING (Chờ xét duyệt)</span>. Ban Quản Trị LAVIEM sẽ
+              <span className="text-amber-800 dark:text-amber-300 font-semibold">PENDING (Chờ xét duyệt)</span>. Ban Quản Trị LAVIEM sẽ
               kiểm duyệt và phản hồi trong vòng 24 giờ.
             </p>
             <div className="pt-4">
-              <Button onClick={() => setOpen(false)} className="bg-emerald-600 hover:bg-emerald-700 text-white px-8">
+              <Button onClick={() => setOpen(false)} className="bg-emerald-700 hover:bg-emerald-800 text-white px-8">
                 Đã hiểu & Đóng
               </Button>
             </div>
@@ -307,7 +307,7 @@ export function SellerRegistrationModal({
               <Button type="button" variant="outline" onClick={() => setOpen(false)}>
                 Hủy
               </Button>
-              <Button type="submit" disabled={submitting || uploading} className="bg-emerald-600 hover:bg-emerald-700 text-white min-w-32">
+              <Button type="submit" disabled={submitting || uploading} className="bg-emerald-700 hover:bg-emerald-800 text-white min-w-32">
                 {submitting ? (
                   <>
                     <Loader2 className="size-4 animate-spin mr-2" />

@@ -47,7 +47,7 @@ function DesktopSellerNav() {
             <LogoMark className="size-6 shrink-0" />
             LAVIEM
           </span>
-          <Badge variant="outline" className="bg-emerald-500/10 text-emerald-600 border-emerald-500/20 text-[10px] uppercase font-bold">
+          <Badge variant="outline" className="bg-emerald-700/10 text-emerald-800 dark:text-emerald-300 border-emerald-700/25 text-[10px] uppercase font-bold">
             SELLER
           </Badge>
         </div>
@@ -111,7 +111,7 @@ function PhoneSellerTabs() {
                 href={href}
                 aria-current={active ? "page" : undefined}
                 className={`flex h-full flex-col items-center justify-center gap-1 text-[10px] tracking-tight ${
-                  active ? "font-bold text-emerald-600" : "text-muted-foreground"
+                  active ? "font-bold text-emerald-800 dark:text-emerald-400" : "text-muted-foreground"
                 }`}
               >
                 <Icon className="size-5" />

@@ -64,7 +64,7 @@ export function SellerWallet({ shop }: { shop: Shop }) {
         <CardContent className="p-6">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="flex items-center gap-4">
-              <div className="size-14 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-lg shadow-emerald-600/20 shrink-0">
+              <div className="size-14 rounded-2xl bg-emerald-700 text-white flex items-center justify-center shadow-lg shadow-emerald-700/20 shrink-0">
                 <Wallet className="size-7" />
               </div>
               <div>
@@ -78,7 +78,7 @@ export function SellerWallet({ shop }: { shop: Shop }) {
 
             <Dialog open={openWithdrawModal} onOpenChange={setOpenWithdrawModal}>
               <DialogTrigger asChild>
-                <Button className="bg-emerald-600 hover:bg-emerald-700 text-white font-medium shadow-md">
+                <Button className="bg-emerald-700 hover:bg-emerald-800 text-white font-medium shadow-md">
                   <ArrowUpRight className="size-4 mr-1.5" />
                   Yêu Cầu Rút Tiền
                 </Button>
@@ -86,11 +86,11 @@ export function SellerWallet({ shop }: { shop: Shop }) {
               <DialogContent className="sm:max-w-[425px]">
                 <DialogHeader>
                   <DialogTitle className="flex items-center gap-2 text-foreground">
-                    <Building2 className="size-5 text-emerald-600" />
+                    <Building2 className="size-5 text-emerald-700 dark:text-emerald-400" />
                     Rút tiền về tài khoản ngân hàng
                   </DialogTitle>
                   <DialogDescription>
-                    Số dư hiện tại: <strong className="text-emerald-600">{formatVnd(balance)}</strong>
+                    Số dư hiện tại: <strong className="text-emerald-800 dark:text-emerald-300">{formatVnd(balance)}</strong>
                   </DialogDescription>
                 </DialogHeader>
                 <form onSubmit={handleWithdraw} className="space-y-4 py-2">
@@ -123,7 +123,7 @@ export function SellerWallet({ shop }: { shop: Shop }) {
                     <Input id="holder" value={accountHolder} onChange={(e) => setAccountHolder(e.target.value)} required />
                   </div>
 
-                  <Button type="submit" className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-medium pt-2">
+                  <Button type="submit" className="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-medium pt-2">
                     Xác nhận rút tiền
                   </Button>
                 </form>
@@ -145,7 +145,7 @@ export function SellerWallet({ shop }: { shop: Shop }) {
               <div key={req.id} className="flex items-center justify-between p-4 rounded-xl border border-border/60 bg-muted/20">
                 <div className="flex items-center gap-3">
                   <div className={`size-10 rounded-xl flex items-center justify-center ${
-                    req.status === "approved" ? "bg-emerald-500/10 text-emerald-600" : "bg-amber-500/10 text-amber-600"
+                    req.status === "approved" ? "bg-emerald-700/10 text-emerald-800 dark:text-emerald-300" : "bg-amber-700/10 text-amber-900 dark:text-amber-300"
                   }`}>
                     <ArrowUpRight className="size-5" />
                   </div>
@@ -163,8 +163,8 @@ export function SellerWallet({ shop }: { shop: Shop }) {
                   <div className="font-bold text-sm text-foreground">-{req.amountFormatted}</div>
                   <Badge variant="outline" className={`mt-1 text-[11px] ${
                     req.status === "approved"
-                      ? "bg-emerald-500/10 text-emerald-600 border-emerald-500/20"
-                      : "bg-amber-500/10 text-amber-600 border-amber-500/20"
+                      ? "bg-emerald-700/10 text-emerald-800 dark:text-emerald-300 border-emerald-700/25"
+                      : "bg-amber-700/10 text-amber-900 dark:text-amber-300 border-amber-700/25"
                   }`}>
                     {req.status === "approved" ? "Đã chuyển khoản" : "Đang xử lý"}
                   </Badge>

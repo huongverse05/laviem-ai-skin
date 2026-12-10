@@ -96,7 +96,7 @@ export function ShopManagementForm({
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       {successMsg && (
-        <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-sm flex items-center gap-2.5">
+        <div className="p-4 rounded-xl bg-emerald-700/10 border border-emerald-700/25 text-emerald-900 dark:text-emerald-300 text-sm flex items-center gap-2.5">
           <CheckCircle2 className="size-5 shrink-0" />
           <span>{successMsg}</span>
         </div>
@@ -114,7 +114,7 @@ export function ShopManagementForm({
         <CardHeader className="pb-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <Power className="size-5 text-emerald-600" />
+              <Power className="size-5 text-emerald-700 dark:text-emerald-400" />
               <div>
                 <CardTitle className="text-base font-bold">Trạng Thái Hoạt Động Của Gian Hàng</CardTitle>
                 <CardDescription className="text-xs">
@@ -123,7 +123,7 @@ export function ShopManagementForm({
               </div>
             </div>
             <div className="flex items-center gap-3">
-              <Badge variant="outline" className={operatingStatus === "open" ? "bg-emerald-500/10 text-emerald-600 border-emerald-500/20" : "bg-amber-500/10 text-amber-600 border-amber-500/20"}>
+              <Badge variant="outline" className={operatingStatus === "open" ? "bg-emerald-700/10 text-emerald-800 dark:text-emerald-300 border-emerald-700/25" : "bg-amber-700/10 text-amber-900 dark:text-amber-300 border-amber-700/25"}>
                 {operatingStatus === "open" ? "MỞ CỬA HÀNG" : "TẠM ĐÓNG CỬA"}
               </Badge>
               <Switch
@@ -139,7 +139,7 @@ export function ShopManagementForm({
       <Card className="border-border/80">
         <CardHeader>
           <CardTitle className="text-base font-bold flex items-center gap-2">
-            <Store className="size-5 text-emerald-600" />
+            <Store className="size-5 text-emerald-700 dark:text-emerald-400" />
             <span>Thông Tin Gian Hàng & Nhận Diện</span>
           </CardTitle>
         </CardHeader>
@@ -202,7 +202,7 @@ export function ShopManagementForm({
       <Card className="border-border/80">
         <CardHeader>
           <CardTitle className="text-base font-bold flex items-center gap-2">
-            <MapPin className="size-5 text-emerald-600" />
+            <MapPin className="size-5 text-emerald-700 dark:text-emerald-400" />
             <span>Liên Hệ & Địa Chỉ Xuất Hàng</span>
           </CardTitle>
         </CardHeader>
@@ -230,7 +230,7 @@ export function ShopManagementForm({
       </Card>
 
       <div className="flex justify-end gap-3 pt-2">
-        <Button type="submit" disabled={saving || uploading} className="bg-emerald-600 hover:bg-emerald-700 text-white font-medium min-w-36 gap-2">
+        <Button type="submit" disabled={saving || uploading} className="bg-emerald-700 hover:bg-emerald-800 text-white font-medium min-w-36 gap-2">
           <Save className="size-4" />
           <span>{saving ? "Đang lưu..." : "Lưu thay đổi"}</span>
         </Button>

@@ -33,10 +33,6 @@ import { ImageUploader } from "@/components/cloudinary-product-uploader";
 import { AuthModal } from "@/components/auth-modal";
 import { detectActiveConflicts, inferUsageSlot } from "@/lib/routine-builder";
 
-function computeFutureDateIso(daysAhead: number): string {
-  return new Date(Date.now() + daysAhead * 24 * 60 * 60 * 1000).toISOString().split("T")[0];
-}
-
 export type CaseStatus = "pending_routine" | "in_treatment" | "completed";
 export type SeverityLevel = "mild" | "moderate" | "severe";
 
@@ -379,7 +375,7 @@ function SpecialistContent() {
           setApprovedShopPresets(mapped);
         },
       )
-      .catch(() => {});
+      .catch(() => { });
     return () => {
       cancelled = true;
     };
@@ -422,7 +418,7 @@ function SpecialistContent() {
           }));
         }
       })
-      .catch(() => {});
+      .catch(() => { });
   };
 
   useEffect(() => {
@@ -462,10 +458,8 @@ function SpecialistContent() {
   const [isPrescribeModalOpen, setIsPrescribeModalOpen] = useState(false);
   const [prescribeTargetCase, setPrescribeTargetCase] = useState<PatientCase | null>(null);
   const [routineTitleInput, setRoutineTitleInput] = useState("");
-  const [startDateInput, setStartDateInput] = useState(() => new Date().toISOString().split("T")[0]);
-  const [revisitDateInput, setRevisitDateInput] = useState(() =>
-    new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString().split("T")[0],
-  );
+  const [startDateInput, setStartDateInput] = useState("");
+  const [revisitDateInput, setRevisitDateInput] = useState("");
   const [doctorNotesInput, setDoctorNotesInput] = useState("");
   const [modalProducts, setModalProducts] = useState<RoutineProduct[]>([]);
 
@@ -503,11 +497,11 @@ function SpecialistContent() {
       setDoctorNotesInput(patientCase.currentRoutine.doctorNotes);
       setModalProducts([...patientCase.currentRoutine.products]);
     } else {
-      setRoutineTitleInput(`Phác đồ điều trị da liễu cho ${patientCase.patientName} (14 ngày)`);
-      setStartDateInput(new Date().toISOString().split("T")[0]);
-      setRevisitDateInput(computeFutureDateIso(14));
-      setDoctorNotesInput("Tuân thủ đúng thứ tự bước thoa sáng và tối. Liên hệ bác sĩ nếu có dấu hiệu rát đỏ bất thường.");
-      // Để trống khi bệnh nhân chưa có phác đồ (Không dùng dữ liệu mẫu)
+      setRoutineTitleInput("");
+      setStartDateInput("");
+      setRevisitDateInput("");
+      setDoctorNotesInput("");
+      // Để trống khi bệnh nhân chưa có phác đồ để bác sĩ tự điền thông tin
       setModalProducts([]);
     }
     setIsPrescribeModalOpen(true);
@@ -567,6 +561,14 @@ function SpecialistContent() {
     e.preventDefault();
     if (!prescribeTargetCase || isSavingRoutine) return;
 
+    if (!routineTitleInput.trim()) {
+      toast.error("Vui lòng nhập tên phác đồ điều trị!");
+      return;
+    }
+    if (!startDateInput || !revisitDateInput) {
+      toast.error("Vui lòng chọn ngày bắt đầu và ngày hẹn tái khám!");
+      return;
+    }
     if (modalProducts.length === 0) {
       toast.error("Vui lòng thêm ít nhất 1 sản phẩm kèm ảnh vào phác đồ!");
       return;
@@ -574,7 +576,7 @@ function SpecialistContent() {
 
     const target = prescribeTargetCase;
     const updatedRoutine = {
-      routineTitle: routineTitleInput.trim() || `Phác đồ điều trị ${target.patientName}`,
+      routineTitle: routineTitleInput.trim(),
       startDate: startDateInput,
       revisitDate: revisitDateInput,
       doctorNotes: doctorNotesInput.trim(),
@@ -634,10 +636,10 @@ function SpecialistContent() {
         prev.map((c) =>
           c.id === patientCase.id
             ? {
-                ...c,
-                status: nextStatus,
-                treatmentDay: nextStatus === "completed" ? "Đã hoàn tất liệu trình" : c.treatmentDay,
-              }
+              ...c,
+              status: nextStatus,
+              treatmentDay: nextStatus === "completed" ? "Đã hoàn tất liệu trình" : c.treatmentDay,
+            }
             : c,
         ),
       );
@@ -668,15 +670,13 @@ function SpecialistContent() {
     return (
       <div className="min-h-screen bg-[#E8E5DE] text-[#191B19] antialiased flex items-center justify-center p-4 sm:p-6">
         <div
-          className={`w-full rounded-3xl border border-[#D8D4CA] bg-white p-6 sm:p-8 shadow-xs space-y-5 ${
-            access === "denied" && isPending ? "max-w-2xl" : "max-w-md text-center"
-          }`}
+          className={`w-full rounded-3xl border border-[#D8D4CA] bg-white p-6 sm:p-8 shadow-xs space-y-5 ${access === "denied" && isPending ? "max-w-2xl" : "max-w-md text-center"
+            }`}
         >
           <div className={access === "denied" && isPending ? "flex flex-col sm:flex-row sm:items-center gap-4 border-b border-[#D8D4CA]/70 pb-5" : "space-y-4"}>
             <div
-              className={`size-14 rounded-2xl bg-[#2D5A43]/10 text-[#2D5A43] flex items-center justify-center shrink-0 ${
-                access === "denied" && isPending ? "" : "mx-auto"
-              }`}
+              className={`size-14 rounded-2xl bg-[#2D5A43]/10 text-[#2D5A43] flex items-center justify-center shrink-0 ${access === "denied" && isPending ? "" : "mx-auto"
+                }`}
             >
               <Stethoscope className="size-7" />
             </div>
@@ -786,9 +786,8 @@ function SpecialistContent() {
               <AuthModal
                 defaultTab="doctor-approval"
                 triggerLabel={isPending ? "Cập nhật hồ sơ Bác sĩ" : "Gửi hồ sơ đăng ký Bác sĩ ngay"}
-                triggerClassName={`inline-flex items-center justify-center gap-2 rounded-xl border border-[#2D5A43]/40 bg-[#2D5A43]/10 px-5 py-2.5 text-sm font-semibold text-[#2D5A43] hover:bg-[#2D5A43]/20 transition cursor-pointer ${
-                  isPending ? "flex-1" : "w-full"
-                }`}
+                triggerClassName={`inline-flex items-center justify-center gap-2 rounded-xl border border-[#2D5A43]/40 bg-[#2D5A43]/10 px-5 py-2.5 text-sm font-semibold text-[#2D5A43] hover:bg-[#2D5A43]/20 transition cursor-pointer ${isPending ? "flex-1" : "w-full"
+                  }`}
                 onSubmitted={() => {
                   refreshAuthMe();
                   refreshCases();
@@ -797,9 +796,8 @@ function SpecialistContent() {
             )}
             <Link
               href={access === "signed-out" ? "/" : "/app"}
-              className={`inline-flex items-center justify-center gap-2 rounded-xl bg-[#2D5A43] px-5 py-2.5 text-sm font-semibold text-white hover:opacity-90 transition ${
-                access === "denied" && isPending ? "flex-1" : "w-full"
-              }`}
+              className={`inline-flex items-center justify-center gap-2 rounded-xl bg-[#2D5A43] px-5 py-2.5 text-sm font-semibold text-white hover:opacity-90 transition ${access === "denied" && isPending ? "flex-1" : "w-full"
+                }`}
             >
               <Home className="size-4" />
               <span>{access === "signed-out" ? "Về trang chủ để đăng nhập" : "Về trang soi da"}</span>
@@ -897,19 +895,17 @@ function SpecialistContent() {
             aria-controls="cases-list"
             aria-label="Lọc tất cả bệnh án tiếp nhận"
             onClick={() => setStatusFilter("all")}
-            className={`flex items-center justify-between p-5 sm:p-6 rounded-3xl border transition-all text-left cursor-pointer shadow-xs focus:outline-none focus:ring-2 focus:ring-[#2D5A43] ${
-              statusFilter === "all"
-                ? "border-[#2D5A43] bg-white ring-2 ring-[#2D5A43]/40 shadow-sm scale-[1.01]"
-                : "border-[#D8D4CA] bg-[#FAF8F5] hover:bg-white hover:border-[#2D5A43]/50"
-            }`}
+            className={`flex items-center justify-between p-5 sm:p-6 rounded-3xl border transition-all text-left cursor-pointer shadow-xs focus:outline-none focus:ring-2 focus:ring-[#2D5A43] ${statusFilter === "all"
+              ? "border-[#2D5A43] bg-white ring-2 ring-[#2D5A43]/40 shadow-sm scale-[1.01]"
+              : "border-[#D8D4CA] bg-[#FAF8F5] hover:bg-white hover:border-[#2D5A43]/50"
+              }`}
           >
             <div className="flex items-center gap-4">
               <div
-                className={`rounded-2xl p-3 shrink-0 transition ${
-                  statusFilter === "all"
-                    ? "bg-[#2D5A43] text-white"
-                    : "bg-[#2D5A43]/10 text-[#2D5A43]"
-                }`}
+                className={`rounded-2xl p-3 shrink-0 transition ${statusFilter === "all"
+                  ? "bg-[#2D5A43] text-white"
+                  : "bg-[#2D5A43]/10 text-[#2D5A43]"
+                  }`}
               >
                 <FileText className="size-6" />
               </div>
@@ -941,19 +937,17 @@ function SpecialistContent() {
             aria-controls="cases-list"
             aria-label="Lọc bệnh án chờ xuất phác đồ"
             onClick={() => setStatusFilter("pending_routine")}
-            className={`flex items-center justify-between p-5 sm:p-6 rounded-3xl border transition-all text-left cursor-pointer shadow-xs focus:outline-none focus:ring-2 focus:ring-[#78350F] ${
-              statusFilter === "pending_routine"
-                ? "border-[#78350F] bg-white ring-2 ring-[#78350F]/40 shadow-sm scale-[1.01]"
-                : "border-[#D8D4CA] bg-[#FAF8F5] hover:bg-white hover:border-[#78350F]/50"
-            }`}
+            className={`flex items-center justify-between p-5 sm:p-6 rounded-3xl border transition-all text-left cursor-pointer shadow-xs focus:outline-none focus:ring-2 focus:ring-[#78350F] ${statusFilter === "pending_routine"
+              ? "border-[#78350F] bg-white ring-2 ring-[#78350F]/40 shadow-sm scale-[1.01]"
+              : "border-[#D8D4CA] bg-[#FAF8F5] hover:bg-white hover:border-[#78350F]/50"
+              }`}
           >
             <div className="flex items-center gap-4">
               <div
-                className={`rounded-2xl p-3 shrink-0 transition ${
-                  statusFilter === "pending_routine"
-                    ? "bg-[#78350F] text-white"
-                    : "bg-[#78350F]/10 text-[#78350F]"
-                }`}
+                className={`rounded-2xl p-3 shrink-0 transition ${statusFilter === "pending_routine"
+                  ? "bg-[#78350F] text-white"
+                  : "bg-[#78350F]/10 text-[#78350F]"
+                  }`}
               >
                 <Clock className="size-6" />
               </div>
@@ -985,19 +979,17 @@ function SpecialistContent() {
             aria-controls="cases-list"
             aria-label="Lọc bệnh nhân đang áp dụng liệu trình"
             onClick={() => setStatusFilter("in_treatment")}
-            className={`flex items-center justify-between p-5 sm:p-6 rounded-3xl border transition-all text-left cursor-pointer shadow-xs focus:outline-none focus:ring-2 focus:ring-[#2D5A43] ${
-              statusFilter === "in_treatment"
-                ? "border-[#2D5A43] bg-white ring-2 ring-[#2D5A43]/40 shadow-sm scale-[1.01]"
-                : "border-[#D8D4CA] bg-[#FAF8F5] hover:bg-white hover:border-[#2D5A43]/50"
-            }`}
+            className={`flex items-center justify-between p-5 sm:p-6 rounded-3xl border transition-all text-left cursor-pointer shadow-xs focus:outline-none focus:ring-2 focus:ring-[#2D5A43] ${statusFilter === "in_treatment"
+              ? "border-[#2D5A43] bg-white ring-2 ring-[#2D5A43]/40 shadow-sm scale-[1.01]"
+              : "border-[#D8D4CA] bg-[#FAF8F5] hover:bg-white hover:border-[#2D5A43]/50"
+              }`}
           >
             <div className="flex items-center gap-4">
               <div
-                className={`rounded-2xl p-3 shrink-0 transition ${
-                  statusFilter === "in_treatment"
-                    ? "bg-[#2D5A43] text-white"
-                    : "bg-[#2D5A43]/10 text-[#2D5A43]"
-                }`}
+                className={`rounded-2xl p-3 shrink-0 transition ${statusFilter === "in_treatment"
+                  ? "bg-[#2D5A43] text-white"
+                  : "bg-[#2D5A43]/10 text-[#2D5A43]"
+                  }`}
               >
                 <Activity className="size-6" />
               </div>
@@ -1102,8 +1094,8 @@ function SpecialistContent() {
                       patientCase.status === "pending_routine"
                         ? "border-l-amber-600"
                         : patientCase.status === "in_treatment"
-                        ? "border-l-[#2D5A43]"
-                        : "border-l-stone-400";
+                          ? "border-l-[#2D5A43]"
+                          : "border-l-stone-400";
 
                     return (
                       <div
@@ -1112,11 +1104,10 @@ function SpecialistContent() {
                           setActiveSplitCaseId(patientCase.id);
                           setPhotoZoom(1);
                         }}
-                        className={`rounded-3xl border border-l-4 ${priorityAccent} p-5 transition-all cursor-pointer space-y-4 ${
-                          isFocused
-                            ? "border-[#2D5A43] bg-white shadow-sm ring-1 ring-[#2D5A43]/25"
-                            : "border-[#D8D4CA] bg-[#FAF8F5] shadow-xs hover:border-[#2D5A43]/60 hover:bg-white/90"
-                        }`}
+                        className={`rounded-3xl border border-l-4 ${priorityAccent} p-5 transition-all cursor-pointer space-y-4 ${isFocused
+                          ? "border-[#2D5A43] bg-white shadow-sm ring-1 ring-[#2D5A43]/25"
+                          : "border-[#D8D4CA] bg-[#FAF8F5] shadow-xs hover:border-[#2D5A43]/60 hover:bg-white/90"
+                          }`}
                       >
                         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                           {/* Thông tin bệnh nhân */}
@@ -1160,19 +1151,18 @@ function SpecialistContent() {
                                 )}
 
                                 <span
-                                  className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full ${
-                                    patientCase.severity === "severe"
-                                      ? "bg-rose-100 text-rose-800"
-                                      : patientCase.severity === "moderate"
+                                  className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full ${patientCase.severity === "severe"
+                                    ? "bg-rose-100 text-rose-800"
+                                    : patientCase.severity === "moderate"
                                       ? "bg-amber-100 text-amber-800"
                                       : "bg-emerald-100 text-emerald-800"
-                                  }`}
+                                    }`}
                                 >
                                   {patientCase.severity === "severe"
                                     ? "Mức độ: Nặng"
                                     : patientCase.severity === "moderate"
-                                    ? "Mức độ: Vừa"
-                                    : "Mức độ: Nhẹ"}
+                                      ? "Mức độ: Vừa"
+                                      : "Mức độ: Nhẹ"}
                                 </span>
                               </div>
                             </div>
@@ -1307,9 +1297,8 @@ function SpecialistContent() {
                     {/* Ảnh da bệnh nhân kèm nút Zoom 1x / 2x */}
                     <div className="relative overflow-hidden rounded-2xl border border-[#D8D4CA] bg-[#FAF8F5]">
                       <div
-                        className={`h-60 w-full transition-transform duration-300 origin-center ${
-                          photoZoom === 2 ? "scale-[1.75]" : "scale-100"
-                        }`}
+                        className={`h-60 w-full transition-transform duration-300 origin-center ${photoZoom === 2 ? "scale-[1.75]" : "scale-100"
+                          }`}
                       >
                         <PatientPhoto
                           src={activeSplitCase.skinPhotoUrl}
@@ -1458,9 +1447,8 @@ function SpecialistContent() {
               <div className="space-y-2.5">
                 <div className="relative overflow-hidden rounded-2xl border border-[#D8D4CA] bg-[#F6F4EF]">
                   <div
-                    className={`h-56 w-full transition-transform duration-300 origin-center ${
-                      photoZoom === 2 ? "scale-[1.75]" : "scale-100"
-                    }`}
+                    className={`h-56 w-full transition-transform duration-300 origin-center ${photoZoom === 2 ? "scale-[1.75]" : "scale-100"
+                      }`}
                   >
                     <PatientPhoto
                       src={selectedCase.skinPhotoUrl}
@@ -1639,6 +1627,7 @@ function SpecialistContent() {
                   required
                   value={routineTitleInput}
                   onChange={(e) => setRoutineTitleInput(e.target.value)}
+                  placeholder="Ví dụ: Phác đồ giảm viêm & phục hồi da 14 ngày"
                   className="w-full rounded-xl border border-[#D8D4CA] bg-white px-3.5 py-2.5 text-sm text-[#191B19] focus:outline-none focus:border-[#2D5A43]"
                 />
               </div>
@@ -1807,18 +1796,16 @@ function SpecialistContent() {
               <button
                 type="button"
                 onClick={() => setProductSource("preset")}
-                className={`flex-1 py-2 rounded-lg font-bold cursor-pointer ${
-                  productSource === "preset" ? "bg-[#2D5A43] text-white" : "text-[#5C605C]"
-                }`}
+                className={`flex-1 py-2 rounded-lg font-bold cursor-pointer ${productSource === "preset" ? "bg-[#2D5A43] text-white" : "text-[#5C605C]"
+                  }`}
               >
                 Mỹ phẩm có sẵn ảnh đẹp
               </button>
               <button
                 type="button"
                 onClick={() => setProductSource("custom")}
-                className={`flex-1 py-2 rounded-lg font-bold cursor-pointer ${
-                  productSource === "custom" ? "bg-[#2D5A43] text-white" : "text-[#5C605C]"
-                }`}
+                className={`flex-1 py-2 rounded-lg font-bold cursor-pointer ${productSource === "custom" ? "bg-[#2D5A43] text-white" : "text-[#5C605C]"
+                  }`}
               >
                 Tự nhập & dán link ảnh
               </button>
@@ -1830,11 +1817,10 @@ function SpecialistContent() {
                   <div
                     key={idx}
                     onClick={() => setSelectedPresetIndex(idx)}
-                    className={`flex items-center gap-3 rounded-2xl border p-2.5 transition cursor-pointer ${
-                      selectedPresetIndex === idx
-                        ? "border-[#2D5A43] bg-[#2D5A43]/10 ring-1 ring-[#2D5A43]"
-                        : "border-[#D8D4CA] bg-white hover:border-[#2D5A43]/50"
-                    }`}
+                    className={`flex items-center gap-3 rounded-2xl border p-2.5 transition cursor-pointer ${selectedPresetIndex === idx
+                      ? "border-[#2D5A43] bg-[#2D5A43]/10 ring-1 ring-[#2D5A43]"
+                      : "border-[#D8D4CA] bg-white hover:border-[#2D5A43]/50"
+                      }`}
                   >
                     <SafeProductImage
                       src={prod.imageUrl}

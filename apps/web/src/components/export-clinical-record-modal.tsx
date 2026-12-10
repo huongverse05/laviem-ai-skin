@@ -141,11 +141,11 @@ export function ExportClinicalRecordModal({
 
         {submittedCase ? (
           <div className="py-8 text-center space-y-5">
-            <div className="size-16 rounded-full bg-emerald-500/15 text-emerald-500 flex items-center justify-center mx-auto border border-emerald-500/30">
+            <div className="size-16 rounded-full bg-emerald-700/15 text-emerald-800 dark:text-emerald-400 flex items-center justify-center mx-auto border border-emerald-700/30">
               <CheckCircle2 className="size-9" />
             </div>
             <div className="space-y-2">
-              <span className="text-xs font-bold uppercase tracking-widest text-emerald-500">
+              <span className="text-xs font-bold uppercase tracking-widest text-emerald-800 dark:text-emerald-400">
                 Đã Lưu Trữ Lên Supabase Cloud Thành Công
               </span>
               <h2 className="font-display text-2xl font-bold">
@@ -172,7 +172,7 @@ export function ExportClinicalRecordModal({
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Trạng thái:</span>
-                <span className="font-bold text-amber-500 bg-amber-500/10 px-2 py-0.5 rounded-md">
+                <span className="font-bold text-amber-900 dark:text-amber-300 bg-amber-700/10 px-2 py-0.5 rounded-md">
                   Chờ Bác Sĩ Kê Đơn Phác Đồ
                 </span>
               </div>
@@ -219,7 +219,7 @@ export function ExportClinicalRecordModal({
                     <Activity className="size-3.5 text-primary" />
                     <span>Chỉ Số AI Redness Index:</span>
                   </span>
-                  <span className="font-mono font-bold text-amber-500 bg-amber-500/10 px-2 py-0.5 rounded-md">
+                  <span className="font-mono font-bold text-amber-900 dark:text-amber-300 bg-amber-700/10 px-2 py-0.5 rounded-md">
                     {defaultRednessIndex}% (Độ viêm {defaultRednessIndex > 50 ? "Trung bình - Nặng" : "Nhẹ"})
                   </span>
                 </div>
@@ -303,6 +303,9 @@ export function ExportClinicalRecordModal({
                 onChange={(e) => setSelectedDoctor(e.target.value)}
                 className="w-full px-3 py-2.5 rounded-xl border border-border bg-surface-2 text-foreground outline-none focus:border-primary font-medium"
               >
+                <option value="BS. CKII Trần Minh Khang">
+                  BS. CKII Trần Minh Khang — BV Da Liễu TP. HCM (CCHN: CCHN-009988/BYT)
+                </option>
                 <option value="BS. CKI Nguyễn Mai Hoa">
                   BS. CKI Nguyễn Mai Hoa — BV Da Liễu Trung Ương (CCHN: 014289/BYT-CCHN)
                 </option>

@@ -52,12 +52,12 @@ export function SellerDashboard({
               <div>
                 <div className="flex items-center gap-2">
                   <h1 className="text-xl font-bold text-foreground">{shop.shopName}</h1>
-                  <Badge variant="outline" className="bg-emerald-500/10 text-emerald-600 border-emerald-500/20 text-xs">
+                  <Badge variant="outline" className="bg-emerald-700/10 text-emerald-800 dark:text-emerald-300 border-emerald-700/25 text-xs">
                     ACTIVE
                   </Badge>
                 </div>
                 <p className="text-xs text-muted-foreground pt-0.5">
-                  Đại diện: {shop.ownerName} • Số dư ví: <strong className="text-emerald-600 font-semibold">{formatVnd(shop.walletBalanceVnd || 1500000)}</strong>
+                  Đại diện: {shop.ownerName} • Số dư ví: <strong className="text-emerald-800 dark:text-emerald-300 font-semibold">{formatVnd(shop.walletBalanceVnd || 1500000)}</strong>
                 </p>
               </div>
             </div>
@@ -69,7 +69,7 @@ export function SellerDashboard({
                   variant={dateRange === r ? "default" : "outline"}
                   size="sm"
                   onClick={() => setDateRange(r)}
-                  className={dateRange === r ? "bg-emerald-600 text-white text-xs font-medium" : "text-xs"}
+                  className={dateRange === r ? "bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-medium" : "text-xs"}
                 >
                   {r === "today" ? "Hôm nay" : r === "last7days" ? "7 ngày qua" : "Tháng này"}
                 </Button>
@@ -86,12 +86,12 @@ export function SellerDashboard({
           <CardContent className="p-5">
             <div className="flex items-center justify-between pb-2">
               <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Tổng Doanh Thu</span>
-              <div className="size-8 rounded-lg bg-emerald-500/10 text-emerald-600 flex items-center justify-center">
+              <div className="size-8 rounded-lg bg-emerald-700/10 text-emerald-800 dark:text-emerald-300 flex items-center justify-center">
                 <DollarSign className="size-4" />
               </div>
             </div>
             <div className="text-2xl font-bold text-foreground">{stats.totalRevenueFormatted}</div>
-            <p className="text-[11px] text-emerald-600 font-medium flex items-center gap-1 pt-1">
+            <p className="text-[11px] text-emerald-800 dark:text-emerald-300 font-medium flex items-center gap-1 pt-1">
               <ArrowUpRight className="size-3.5" />
               <span>+18.4% so với kỳ trước</span>
             </p>
@@ -103,14 +103,14 @@ export function SellerDashboard({
           <CardContent className="p-5">
             <div className="flex items-center justify-between pb-2">
               <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Đơn Hàng Mới</span>
-              <div className="size-8 rounded-lg bg-blue-500/10 text-blue-600 flex items-center justify-center">
+              <div className="size-8 rounded-lg bg-blue-700/10 text-blue-800 dark:text-blue-300 flex items-center justify-center">
                 <ShoppingBag className="size-4" />
               </div>
             </div>
             <div className="text-2xl font-bold text-foreground">{stats.totalOrders} đơn</div>
             <p className="text-[11px] text-muted-foreground pt-1">
-              Chờ xử lý: <strong className="text-amber-600">{stats.pendingOrders}</strong> • Đang giao:{" "}
-              <strong className="text-blue-600">{stats.shippingOrders}</strong>
+              Chờ xử lý: <strong className="text-amber-800 dark:text-amber-300">{stats.pendingOrders}</strong> • Đang giao:{" "}
+              <strong className="text-blue-800 dark:text-blue-300">{stats.shippingOrders}</strong>
             </p>
           </CardContent>
         </Card>
@@ -120,13 +120,13 @@ export function SellerDashboard({
           <CardContent className="p-5">
             <div className="flex items-center justify-between pb-2">
               <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Sản Phẩm</span>
-              <div className="size-8 rounded-lg bg-purple-500/10 text-purple-600 flex items-center justify-center">
+              <div className="size-8 rounded-lg bg-purple-700/10 text-purple-800 dark:text-purple-300 flex items-center justify-center">
                 <Package className="size-4" />
               </div>
             </div>
             <div className="text-2xl font-bold text-foreground">{stats.totalProducts} mặt hàng</div>
             <p className="text-[11px] text-muted-foreground pt-1">
-              Đang bán: <strong className="text-emerald-600">{stats.activeProducts}</strong> • Hết hàng:{" "}
+              Đang bán: <strong className="text-emerald-800 dark:text-emerald-300">{stats.activeProducts}</strong> • Hết hàng:{" "}
               <strong className="text-destructive">{stats.outOfStockProducts}</strong>
             </p>
           </CardContent>
@@ -137,7 +137,7 @@ export function SellerDashboard({
           <CardContent className="p-5">
             <div className="flex items-center justify-between pb-2">
               <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Tỷ Lệ Hoàn Thành</span>
-              <div className="size-8 rounded-lg bg-amber-500/10 text-amber-600 flex items-center justify-center">
+              <div className="size-8 rounded-lg bg-amber-700/10 text-amber-800 dark:text-amber-300 flex items-center justify-center">
                 <TrendingUp className="size-4" />
               </div>
             </div>
@@ -157,7 +157,7 @@ export function SellerDashboard({
             <CardDescription className="text-xs">Top 3 dòng dược mỹ phẩm có doanh số cao nhất</CardDescription>
           </div>
           {onNavigateTab && (
-            <Button variant="ghost" size="sm" onClick={() => onNavigateTab("products")} className="text-emerald-600 text-xs font-medium">
+            <Button variant="ghost" size="sm" onClick={() => onNavigateTab("products")} className="text-emerald-800 dark:text-emerald-300 text-xs font-medium">
               Quản lý sản phẩm →
             </Button>
           )}
@@ -174,7 +174,7 @@ export function SellerDashboard({
                 </div>
               </div>
               <div className="text-right">
-                <p className="font-bold text-emerald-600 text-xs">{formatVnd(product.priceVnd * (20 - idx * 5))}</p>
+                <p className="font-bold text-emerald-800 dark:text-emerald-300 text-xs">{formatVnd(product.priceVnd * (20 - idx * 5))}</p>
                 <p className="text-[11px] text-muted-foreground">Đã bán: {20 - idx * 5} chai</p>
               </div>
             </div>

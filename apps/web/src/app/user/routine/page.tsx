@@ -107,18 +107,18 @@ export default function UserRoutinePage() {
   const state = usePrescribedRoutine();
 
   return (
-    <div className="min-h-screen bg-[#E8E5DE] text-[#191B19] antialiased">
+    <div className="min-h-screen bg-background text-foreground antialiased">
       {/* Header */}
-      <header className="sticky top-0 z-40 border-b border-[#D8D4CA] bg-[#E8E5DE]/95 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-border bg-card/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-[1440px] items-center justify-between px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3">
             <Link href="/" className="flex items-center gap-2 group">
               <LogoMark className="size-8 transition group-hover:scale-105" />
               <div className="flex flex-col">
-                <span className="font-serif text-lg font-bold tracking-tight text-[#191B19]">
+                <span className="font-serif text-lg font-bold tracking-tight text-foreground">
                   LAVIEM
                 </span>
-                <span className="text-[11px] font-medium text-[#5C605C]">
+                <span className="text-[11px] font-medium text-muted-foreground">
                   Hồ Sơ Điều Trị & Phác Đồ Bác Sĩ Kê
                 </span>
               </div>
@@ -128,7 +128,7 @@ export default function UserRoutinePage() {
           <div className="flex items-center gap-2">
             <Link
               href="/products"
-              className="flex items-center gap-1.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-400 hover:bg-emerald-600 hover:text-white transition"
+              className="flex items-center gap-1.5 rounded-xl border border-emerald-700/30 bg-emerald-700/10 px-3.5 py-1.5 text-xs font-bold text-emerald-900 dark:text-emerald-300 hover:bg-emerald-700 hover:text-white transition"
             >
               <ShoppingBag className="size-3.5" />
               <span>Mua Dược Mỹ Phẩm</span>
@@ -151,15 +151,15 @@ export default function UserRoutinePage() {
           <div className="flex items-center gap-2">
             <Link
               href="/app"
-              className="size-8 flex items-center justify-center rounded-xl bg-white border border-[#D8D4CA] text-[#5C605C] hover:text-[#191B19] transition"
+              className="size-8 flex items-center justify-center rounded-xl bg-card border border-border text-muted-foreground hover:text-foreground transition"
             >
               <ArrowLeft className="size-4" />
             </Link>
             <div>
-              <h1 className="text-xl font-bold font-serif text-[#191B19]">
+              <h1 className="text-xl font-bold font-serif text-foreground">
                 Phác Đồ Routine Dưỡng Da Của Bạn
               </h1>
-              <p className="text-xs text-[#5C605C]">
+              <p className="text-xs text-muted-foreground">
                 Đơn kê trực tiếp từ Bác sĩ Da liễu phụ trách ca khám của bạn
               </p>
             </div>
@@ -168,26 +168,26 @@ export default function UserRoutinePage() {
 
         {state.kind === "loading" && (
           <div className="flex justify-center py-16">
-            <RefreshCw className="size-7 animate-spin text-[#2D5A43]" />
+            <RefreshCw className="size-7 animate-spin text-emerald-700 dark:text-emerald-400" />
           </div>
         )}
         {state.kind === "prescribed" && <UserPrescribedRoutine routine={state.routine} />}
         {(state.kind === "none" || state.kind === "signed-out") && (
-          <div className="max-w-xl mx-auto rounded-3xl border border-[#D8D4CA] bg-[#FAF8F5] p-8 text-center space-y-3">
-            <div className="mx-auto size-12 rounded-2xl bg-[#2D5A43]/10 text-[#2D5A43] flex items-center justify-center">
+          <div className="max-w-xl mx-auto rounded-3xl border border-border bg-card p-8 text-center space-y-3">
+            <div className="mx-auto size-12 rounded-2xl bg-emerald-700/10 text-emerald-800 dark:text-emerald-300 flex items-center justify-center">
               <Stethoscope className="size-6" />
             </div>
-            <h2 className="font-serif text-lg font-bold text-[#191B19]">
+            <h2 className="font-serif text-lg font-bold text-foreground">
               {state.kind === "signed-out" ? "Vui lòng đăng nhập để xem phác đồ" : "Chưa có phác đồ nào được kê"}
             </h2>
-            <p className="text-sm text-[#5C605C]">
+            <p className="text-sm text-muted-foreground">
               {state.kind === "signed-out"
                 ? "Phác đồ do bác sĩ kê chỉ hiển thị trong tài khoản của bạn."
                 : "Gửi bệnh án soi da cho bác sĩ từ trang Hôm nay; phác đồ bác sĩ kê sẽ hiện ở đây."}
             </p>
             <Link
               href={state.kind === "signed-out" ? "/" : "/app"}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#2D5A43] px-5 py-2.5 text-sm font-semibold text-white hover:opacity-90 transition"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#2D5A43] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#214332] transition"
             >
               <Home className="size-4" />
               <span>{state.kind === "signed-out" ? "Về trang chủ" : "Về trang Hôm nay"}</span>
@@ -196,45 +196,45 @@ export default function UserRoutinePage() {
         )}
 
         {(state.kind === "none" || state.kind === "prescribed") && state.submittedCases.length > 0 && (
-          <section className="max-w-5xl mx-auto mt-6 rounded-3xl border border-[#D8D4CA] bg-[#FAF8F5] p-5 sm:p-6 space-y-3">
-            <div className="flex items-center justify-between gap-2 border-b border-[#D8D4CA]/70 pb-3">
-              <h3 className="font-serif text-base font-bold text-[#191B19]">
+          <section className="max-w-5xl mx-auto mt-6 rounded-3xl border border-border bg-card p-5 sm:p-6 space-y-3">
+            <div className="flex items-center justify-between gap-2 border-b border-border pb-3">
+              <h3 className="font-serif text-base font-bold text-foreground">
                 Hồ sơ bệnh án đã gửi Bác sĩ ({state.submittedCases.length})
               </h3>
-              <span className="text-xs text-[#5C605C]">Cập nhật trực tiếp từ phòng khám</span>
+              <span className="text-xs text-muted-foreground">Cập nhật trực tiếp từ phòng khám</span>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {state.submittedCases.map((sc) => (
                 <div
                   key={sc.id}
-                  className="rounded-2xl border border-[#D8D4CA] bg-white p-4 space-y-2 text-xs"
+                  className="rounded-2xl border border-border bg-surface-2/40 p-4 space-y-2 text-xs"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono font-bold text-[#191B19]">
+                    <span className="font-mono font-bold text-foreground">
                       {sc.caseCode} {sc.submittedDate ? `• ${sc.submittedDate}` : ""}
                     </span>
                     {sc.status === "completed" ? (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-stone-200 px-2.5 py-0.5 text-[11px] font-bold text-[#191B19]">
-                        <CheckCircle2 className="size-3 text-[#2D5A43]" />
+                      <span className="inline-flex items-center gap-1 rounded-full bg-surface-2 px-2.5 py-0.5 text-[11px] font-bold text-foreground border border-border">
+                        <CheckCircle2 className="size-3 text-emerald-700 dark:text-emerald-400" />
                         Hoàn tất liệu trình
                       </span>
                     ) : sc.status === "in_treatment" ? (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-[#2D5A43]/12 px-2.5 py-0.5 text-[11px] font-bold text-[#2D5A43]">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-700/12 px-2.5 py-0.5 text-[11px] font-bold text-emerald-900 dark:text-emerald-200 border border-emerald-700/25">
                         <CheckCircle2 className="size-3" />
                         Đã có phác đồ
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-900">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-amber-700/15 px-2.5 py-0.5 text-[11px] font-bold text-amber-950 dark:text-amber-200 border border-amber-700/25">
                         <Clock className="size-3" />
                         Đang chờ Bác sĩ duyệt
                       </span>
                     )}
                   </div>
-                  <p className="text-[#5C605C] line-clamp-2">{sc.symptoms}</p>
-                  <div className="flex items-center justify-between text-[11px] text-[#5C605C] pt-1 border-t border-[#D8D4CA]/50">
-                    <span>Phụ trách: <strong className="text-[#191B19]">{sc.assignedDoctor}</strong></span>
+                  <p className="text-muted-foreground line-clamp-2">{sc.symptoms}</p>
+                  <div className="flex items-center justify-between text-[11px] text-muted-foreground pt-1 border-t border-border/60">
+                    <span>Phụ trách: <strong className="text-foreground">{sc.assignedDoctor}</strong></span>
                     {typeof sc.skinHealthScore === "number" && (
-                      <span>Điểm da: <strong className="text-[#2D5A43]">{sc.skinHealthScore}/100</strong></span>
+                      <span>Điểm da: <strong className="text-emerald-800 dark:text-emerald-300">{sc.skinHealthScore}/100</strong></span>
                     )}
                   </div>
                 </div>

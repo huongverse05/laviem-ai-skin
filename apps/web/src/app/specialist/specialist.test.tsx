@@ -71,13 +71,15 @@ describe("Specialist Portal Stats Interactive Filtering", () => {
     expect(screen.queryByText(/Bệnh án Da liễu:/i)).not.toBeInTheDocument();
   });
 
-  it("displays empty state in prescribe modal when prescribing for a pending case with no routine", async () => {
+  it("displays empty state and blank inputs in prescribe modal when prescribing for a pending case with no routine", async () => {
     render(<SpecialistPage />);
     const prescribeButtons = await screen.findAllByRole("button", { name: /Chọn hồ sơ để xuất/i });
     expect(prescribeButtons.length).toBeGreaterThan(0);
 
     fireEvent.click(prescribeButtons[0]);
     expect(screen.getByText(/Chưa có sản phẩm nào trong phác đồ/i)).toBeInTheDocument();
+    expect(screen.getByPlaceholderText(/Phác đồ giảm viêm/i)).toHaveValue("");
+    expect(screen.getByPlaceholderText(/Lời dặn kiêng cữ/i)).toHaveValue("");
 
     const cancelButton = screen.getByRole("button", { name: "Hủy" });
     fireEvent.click(cancelButton);

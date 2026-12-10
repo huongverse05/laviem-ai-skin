@@ -29,7 +29,7 @@ export function ShopPreviewCard({ shop }: { shop: Shop }) {
               <div className="flex items-center gap-2 flex-wrap">
                 <h2 className="text-xl font-bold text-foreground">{shop.shopName}</h2>
                 {shop.isOfficial && (
-                  <Badge className="bg-emerald-600 text-white font-semibold text-[11px] gap-1">
+                  <Badge className="bg-emerald-700 text-white font-semibold text-[11px] gap-1">
                     <ShieldCheck className="size-3" />
                     <span>CHÍNH HÃNG</span>
                   </Badge>
@@ -38,26 +38,26 @@ export function ShopPreviewCard({ shop }: { shop: Shop }) {
               <p className="text-xs text-muted-foreground flex items-center gap-1.5">
                 <span>Đại diện: {shop.ownerName}</span>
                 <span>•</span>
-                <span className="flex items-center gap-1 text-amber-500 font-semibold">
-                  <Star className="size-3.5 fill-amber-500" />
+                <span className="flex items-center gap-1 text-amber-800 dark:text-amber-300 font-semibold">
+                  <Star className="size-3.5 fill-amber-500 text-amber-500" />
                   {shop.rating.toFixed(1)} ({shop.reviewCount} đánh giá)
                 </span>
               </p>
             </div>
           </div>
 
-          <Badge variant="outline" className="bg-emerald-500/10 text-emerald-600 border-emerald-500/20 text-xs px-3 py-1">
+          <Badge variant="outline" className="bg-emerald-700/10 text-emerald-800 dark:text-emerald-300 border-emerald-700/25 text-xs px-3 py-1">
             MỞ CỬA BÁN HÀNG
           </Badge>
         </div>
 
         <div className="space-y-2 text-xs text-muted-foreground border-t pt-3">
           <p className="flex items-center gap-2">
-            <MapPin className="size-3.5 shrink-0 text-emerald-600" />
+            <MapPin className="size-3.5 shrink-0 text-emerald-700 dark:text-emerald-400" />
             <span>{shop.address}</span>
           </p>
           <p className="flex items-center gap-2">
-            <Phone className="size-3.5 shrink-0 text-emerald-600" />
+            <Phone className="size-3.5 shrink-0 text-emerald-700 dark:text-emerald-400" />
             <span>Hotline: {shop.phone}</span>
           </p>
         </div>

@@ -618,7 +618,7 @@ export default function AdminDashboardPage() {
 
             <div className="flex items-center gap-2">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-purple-700/10 text-purple-950 dark:text-purple-200 border border-purple-800/25">
-                <ShieldCheck className="size-3.5 text-purple-600 dark:text-purple-400" />
+                <ShieldCheck className="size-3.5 text-purple-800 dark:text-purple-300" />
                 <span>Trần Thị Ngọc Hà (Admin: hattn.23itb@vku.udn.vn)</span>
               </span>
             </div>
@@ -627,10 +627,10 @@ export default function AdminDashboardPage() {
           <div className="flex items-center gap-3">
             <Link
               href="/admin/profile"
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-md text-xs font-semibold border border-purple-800/30 bg-purple-500/10 hover:bg-purple-500/20 text-purple-950 dark:text-purple-200 transition shadow-2xs"
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-md text-xs font-semibold border border-purple-800/30 bg-purple-700/10 hover:bg-purple-700/20 text-purple-950 dark:text-purple-200 transition shadow-2xs"
               title="Hồ sơ Super Admin"
             >
-              <User className="size-3.5 text-purple-600 dark:text-purple-400" />
+              <User className="size-3.5 text-purple-800 dark:text-purple-300" />
               <span>Hồ Sơ Admin</span>
             </Link>
 
@@ -705,7 +705,7 @@ export default function AdminDashboardPage() {
                   : "text-muted-foreground hover:text-foreground hover:bg-surface-2"
               }`}
             >
-              <Sparkles className="size-4 text-emerald-600 dark:text-emerald-400" />
+              <Sparkles className="size-4 text-emerald-700 dark:text-emerald-400" />
               <span>Phân Bổ Routine 4 Role</span>
             </button>
 
@@ -866,7 +866,7 @@ export default function AdminDashboardPage() {
             </div>
 
             {summaryMetrics.pendingSpecialistsCount > 0 && (
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-emerald-700/30 bg-emerald-500/10 px-4 py-3 text-xs sm:text-sm">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-emerald-700/30 bg-emerald-700/10 px-4 py-3 text-xs sm:text-sm">
                 <div className="flex items-center gap-2.5 text-emerald-950 dark:text-emerald-200">
                   <Stethoscope className="size-4.5 text-emerald-700 dark:text-emerald-400 shrink-0" />
                   <span>
@@ -880,7 +880,7 @@ export default function AdminDashboardPage() {
                     setSpecialistFilter("pending");
                     refreshUsersQuietly();
                   }}
-                  className="self-start sm:self-auto px-3.5 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-semibold hover:bg-emerald-600 transition cursor-pointer shrink-0"
+                  className="self-start sm:self-auto px-3.5 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-semibold hover:bg-emerald-800 transition cursor-pointer shrink-0"
                 >
                   Duyệt Bác sĩ ngay →
                 </button>
@@ -1081,7 +1081,7 @@ export default function AdminDashboardPage() {
                                   <button
                                     onClick={() => handleApproveShop(user.id, user.name)}
                                     disabled={saving.has(`user:${user.id}`)}
-                                    className="px-3.5 py-1.5 rounded-md text-xs font-semibold bg-emerald-700 text-white hover:bg-emerald-600 transition cursor-pointer flex items-center gap-1 disabled:opacity-50 disabled:cursor-not-allowed"
+                                    className="px-3.5 py-1.5 rounded-md text-xs font-semibold bg-emerald-700 text-white hover:bg-emerald-800 transition cursor-pointer flex items-center gap-1 disabled:opacity-50 disabled:cursor-not-allowed"
                                   >
                                     <Check className="size-3.5" />
                                     {user.status === "pending" ? "Duyệt" : "Duyệt lại"}
@@ -1107,7 +1107,7 @@ export default function AdminDashboardPage() {
                                   <button
                                     onClick={() => handleApproveSpecialist(user.id, user.name)}
                                     disabled={saving.has(`user:${user.id}`)}
-                                    className="px-3.5 py-1.5 rounded-md text-xs font-semibold bg-emerald-700 text-white hover:bg-emerald-600 transition cursor-pointer flex items-center gap-1 disabled:opacity-50 disabled:cursor-not-allowed"
+                                    className="px-3.5 py-1.5 rounded-md text-xs font-semibold bg-emerald-700 text-white hover:bg-emerald-800 transition cursor-pointer flex items-center gap-1 disabled:opacity-50 disabled:cursor-not-allowed"
                                   >
                                     <Check className="size-3.5" />
                                     {user.status === "pending" ? "Duyệt Bác sĩ" : "Duyệt lại"}
@@ -1137,13 +1137,13 @@ export default function AdminDashboardPage() {
                                     {user.status === "suspended" ? (
                                       <Unlock className="size-4 text-emerald-700 dark:text-emerald-300" />
                                     ) : (
-                                      <Lock className="size-4 text-muted-foreground hover:text-rose-700" />
+                                      <Lock className="size-4 text-muted-foreground hover:text-rose-700 dark:hover:text-rose-400" />
                                     )}
                                   </button>
                                   <button
                                     onClick={() => handleDeleteUser(user.id, user.name)}
                                     disabled={saving.has(`user:${user.id}`)}
-                                    className="p-2 rounded-lg text-muted-foreground hover:text-rose-700 hover:bg-surface-2 transition cursor-pointer disabled:opacity-50"
+                                    className="p-2 rounded-lg text-muted-foreground hover:text-rose-700 dark:hover:text-rose-400 hover:bg-surface-2 transition cursor-pointer disabled:opacity-50"
                                     title="Xóa tài khoản"
                                     aria-label="Xóa tài khoản"
                                   >
@@ -1190,7 +1190,7 @@ export default function AdminDashboardPage() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <h2 className="font-display text-base sm:text-lg font-bold text-foreground flex items-center gap-2">
-                  <Stethoscope className="size-5 text-emerald-600 dark:text-emerald-400" />
+                  <Stethoscope className="size-5 text-emerald-700 dark:text-emerald-400" />
                   <span>Kiểm Duyệt Hồ Sơ Bác Sĩ Da Liễu (CCHN & Bệnh Viện)</span>
                 </h2>
                 <p className="text-xs sm:text-sm text-muted-foreground mt-1">
@@ -1243,9 +1243,9 @@ export default function AdminDashboardPage() {
             </div>
 
             {/* Alert info banner */}
-            <div className="rounded-xl border border-emerald-600/30 bg-emerald-500/10 p-4 text-xs sm:text-sm">
-              <div className="flex items-center gap-2 font-semibold text-emerald-900 dark:text-emerald-200">
-                <ShieldCheck className="size-4.5 text-emerald-600" />
+            <div className="rounded-xl border border-emerald-700/30 bg-emerald-700/10 p-4 text-xs sm:text-sm">
+              <div className="flex items-center gap-2 font-semibold text-emerald-950 dark:text-emerald-200">
+                <ShieldCheck className="size-4.5 text-emerald-700 dark:text-emerald-400" />
                 <span>Quy trình đảm bảo chuyên môn Y tế LAVIEM</span>
               </div>
               <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
@@ -1283,7 +1283,7 @@ export default function AdminDashboardPage() {
                         <tr key={doc.id} className="hover:bg-surface-2/40 transition">
                           <td className="py-4.5 px-6">
                             <div className="flex items-center gap-3">
-                              <div className="flex size-9 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-bold shrink-0">
+                              <div className="flex size-9 items-center justify-center rounded-full bg-emerald-700/15 text-emerald-900 dark:text-emerald-300 font-bold shrink-0">
                                 <Stethoscope className="size-4.5" />
                               </div>
                               <div className="flex flex-col">
@@ -1308,25 +1308,25 @@ export default function AdminDashboardPage() {
                           <td className="py-4.5 px-6 whitespace-nowrap">
                             {doc.status === "active" && (
                               <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-700/10 text-emerald-950 dark:text-emerald-200 border border-emerald-800/25">
-                                <CheckCircle2 className="size-3.5 text-emerald-600" />
+                                <CheckCircle2 className="size-3.5 text-emerald-700 dark:text-emerald-400" />
                                 Đã phê duyệt
                               </span>
                             )}
                             {doc.status === "pending" && (
                               <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-700/15 text-amber-950 dark:text-amber-200 border border-amber-800/30 animate-pulse">
-                                <AlertTriangle className="size-3.5 text-amber-600" />
+                                <AlertTriangle className="size-3.5 text-amber-800 dark:text-amber-300" />
                                 Chờ xét duyệt
                               </span>
                             )}
                             {doc.status === "rejected" && (
                               <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-700/10 text-rose-950 dark:text-rose-200 border border-rose-800/25">
-                                <XCircle className="size-3.5 text-rose-600" />
+                                <XCircle className="size-3.5 text-rose-700 dark:text-rose-400" />
                                 Bị từ chối
                               </span>
                             )}
                             {doc.status === "suspended" && (
                               <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-700/10 text-rose-950 dark:text-rose-200 border border-rose-800/25">
-                                <XCircle className="size-3.5 text-rose-600" />
+                                <XCircle className="size-3.5 text-rose-700 dark:text-rose-400" />
                                 Đã tạm khóa
                               </span>
                             )}
@@ -1335,7 +1335,7 @@ export default function AdminDashboardPage() {
                             <div className="flex items-center justify-end gap-2">
                               <button
                                 onClick={() => setInspectingSpecialist(doc)}
-                                className="px-3 py-1.5 rounded-md text-xs font-semibold bg-surface-2 hover:bg-surface-3 border border-border text-foreground transition cursor-pointer"
+                                className="px-3 py-1.5 rounded-md text-xs font-semibold bg-surface-2 hover:bg-muted border border-border text-foreground transition cursor-pointer"
                               >
                                 Chi tiết CCHN
                               </button>
@@ -1344,7 +1344,7 @@ export default function AdminDashboardPage() {
                                   <button
                                     onClick={() => handleApproveSpecialist(doc.id, doc.name)}
                                     disabled={saving.has(`user:${doc.id}`)}
-                                    className="px-3.5 py-1.5 rounded-md text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition cursor-pointer shadow-xs flex items-center gap-1"
+                                    className="px-3.5 py-1.5 rounded-md text-xs font-semibold bg-emerald-700 hover:bg-emerald-800 text-white transition cursor-pointer shadow-xs flex items-center gap-1"
                                   >
                                     <Check className="size-3.5" />
                                     Phê duyệt
@@ -1352,7 +1352,7 @@ export default function AdminDashboardPage() {
                                   <button
                                     onClick={() => handleRejectSpecialist(doc.id, doc.name)}
                                     disabled={saving.has(`user:${doc.id}`)}
-                                    className="px-3.5 py-1.5 rounded-md text-xs font-semibold bg-rose-600/10 text-rose-700 hover:bg-rose-600/20 border border-rose-600/30 transition cursor-pointer"
+                                    className="px-3.5 py-1.5 rounded-md text-xs font-semibold bg-rose-600/10 text-rose-800 dark:text-rose-300 hover:bg-rose-600/20 border border-rose-700/30 transition cursor-pointer"
                                   >
                                     Từ chối
                                   </button>
@@ -1361,7 +1361,7 @@ export default function AdminDashboardPage() {
                                 <button
                                   onClick={() => handleRejectSpecialist(doc.id, doc.name)}
                                     disabled={saving.has(`user:${doc.id}`)}
-                                  className="px-3 py-1.5 rounded-md text-xs font-medium text-rose-700 hover:bg-rose-600/10 transition cursor-pointer"
+                                  className="px-3 py-1.5 rounded-md text-xs font-medium text-rose-800 dark:text-rose-300 hover:bg-rose-600/10 transition cursor-pointer"
                                 >
                                   Thu hồi quyền
                                 </button>
@@ -1370,7 +1370,7 @@ export default function AdminDashboardPage() {
                                   // A locked doctor is unlocked (back to its pre-lock status), not approved.
                                   onClick={() => (doc.status === "suspended" ? handleToggleStatus(doc) : handleApproveSpecialist(doc.id, doc.name))}
                                   disabled={saving.has(`user:${doc.id}`)}
-                                  className="px-3.5 py-1.5 rounded-md text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition cursor-pointer disabled:opacity-50"
+                                  className="px-3.5 py-1.5 rounded-md text-xs font-semibold bg-emerald-700 text-white hover:bg-emerald-800 transition cursor-pointer disabled:opacity-50"
                                 >
                                   {doc.status === "rejected" ? "Duyệt lại" : "Mở khóa"}
                                 </button>
@@ -1426,7 +1426,7 @@ export default function AdminDashboardPage() {
 
                 <div className="flex items-center gap-2">
                   <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-border bg-card text-xs">
-                    <Server className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+                    <Server className="size-3.5 text-emerald-700 dark:text-emerald-400" />
                     <span>PostgreSQL: <strong>gzecjsqnehgrvkgnznec</strong></span>
                   </div>
                 </div>
@@ -1537,7 +1537,7 @@ export default function AdminDashboardPage() {
               <div className="rounded-xl border border-border bg-card p-4 sm:p-5 space-y-3">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5">
-                    <div className="size-7 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 grid place-items-center">
+                    <div className="size-7 rounded-lg bg-emerald-700/10 text-emerald-800 dark:text-emerald-400 grid place-items-center">
                       <CheckCircle2 className="size-4" />
                     </div>
                     <div>
@@ -1551,11 +1551,11 @@ export default function AdminDashboardPage() {
                   </div>
 
                   <div className="flex items-center gap-2 self-start sm:self-auto">
-                    <span className="text-xs font-bold px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                    <span className="text-xs font-bold px-2.5 py-1 rounded-md bg-emerald-700/10 text-emerald-800 dark:text-emerald-300 border border-emerald-700/25">
                       {completedSteps}/{totalSteps} bước ({progressPercent}%)
                     </span>
                     {progressPercent === 100 && (
-                      <span className="text-xs font-bold px-2.5 py-1 rounded-md bg-amber-500/10 text-amber-600 border border-amber-500/20 animate-pulse">
+                      <span className="text-xs font-bold px-2.5 py-1 rounded-md bg-amber-700/10 text-amber-900 dark:text-amber-300 border border-amber-700/25 animate-pulse">
                         Hoàn thành 100% 🎉
                       </span>
                     )}
@@ -1575,7 +1575,7 @@ export default function AdminDashboardPage() {
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
                   <h4 className="font-display text-sm sm:text-base font-bold text-foreground flex items-center gap-2">
-                    <Sparkles className="size-4 text-emerald-600 dark:text-emerald-400" />
+                    <Sparkles className="size-4 text-emerald-700 dark:text-emerald-400" />
                     <span>Danh Sách Sản Phẩm & Quy Chuẩn Hướng Dẫn Sử Dụng ({totalSteps} Bước)</span>
                   </h4>
                   <span className="text-xs text-muted-foreground">
@@ -1624,19 +1624,19 @@ export default function AdminDashboardPage() {
                             </span>
                             {/* Step Time Badge */}
                             {step.stepTime === "morning" && (
-                              <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-500/10 text-amber-600 border border-amber-500/20">
+                              <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-700/10 text-amber-900 dark:text-amber-300 border border-amber-700/25">
                                 <Sun className="size-3" />
                                 <span>Buổi sáng</span>
                               </span>
                             )}
                             {step.stepTime === "evening" && (
-                              <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-md bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                              <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-md bg-indigo-700/10 text-indigo-900 dark:text-indigo-300 border border-indigo-700/25">
                                 <Moon className="size-3" />
                                 <span>Buổi tối</span>
                               </span>
                             )}
                             {step.stepTime === "both" && (
-                              <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-md bg-sky-500/10 text-sky-400 border border-sky-500/20">
+                              <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-md bg-sky-700/10 text-sky-900 dark:text-sky-300 border border-sky-700/25">
                                 <Sun className="size-3" />
                                 <Moon className="size-3" />
                                 <span>Sáng & Tối</span>
@@ -1651,8 +1651,8 @@ export default function AdminDashboardPage() {
                             disabled={isStepUpdating}
                             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer shrink-0 ${
                               isTicked
-                                ? "bg-emerald-600 text-white hover:bg-emerald-700 shadow-emerald-600/20 ring-1 ring-emerald-500"
-                                : "bg-surface-2 text-foreground border border-border hover:border-emerald-600/50 hover:bg-surface-3"
+                                ? "bg-emerald-700 text-white hover:bg-emerald-800 shadow-emerald-700/20 ring-1 ring-emerald-600"
+                                : "bg-surface-2 text-foreground border border-border hover:border-emerald-700/50 hover:bg-muted"
                             } ${isStepUpdating ? "opacity-50 cursor-wait" : ""}`}
                           >
                             <CheckCircle2 className={`size-4 ${isTicked ? "text-white" : "text-muted-foreground"}`} />
@@ -1698,7 +1698,7 @@ export default function AdminDashboardPage() {
 
                             {/* Active Ingredients */}
                             <div className="flex items-start gap-2 bg-surface-2/60 p-2.5 rounded-lg border border-border text-xs">
-                              <Sparkles className="size-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                              <Sparkles className="size-4 text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5" />
                               <div>
                                 <strong className="text-foreground">Hoạt chất chính: </strong>
                                 <span className="text-muted-foreground">{step.activeIngredients}</span>
@@ -1728,7 +1728,7 @@ export default function AdminDashboardPage() {
                             </div>
 
                             {isTicked && (
-                              <div className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium flex items-center gap-1.5 pt-1">
+                              <div className="text-[11px] text-emerald-800 dark:text-emerald-400 font-medium flex items-center gap-1.5 pt-1">
                                 <CheckCircle2 className="size-3.5" />
                                 <span>Bước này đã hoàn thành hôm nay và được đồng bộ lên Supabase!</span>
                               </div>
@@ -1888,7 +1888,7 @@ export default function AdminDashboardPage() {
                               <button
                                 onClick={() => handleApproveProduct(p.id, p.name)}
                                 disabled={saving.has(`product:${p.id}`)}
-                                className="px-3.5 py-1.5 rounded-md text-xs font-semibold bg-emerald-700 text-white hover:bg-emerald-600 transition cursor-pointer flex items-center gap-1 disabled:opacity-50 disabled:cursor-not-allowed"
+                                className="px-3.5 py-1.5 rounded-md text-xs font-semibold bg-emerald-700 text-white hover:bg-emerald-800 transition cursor-pointer flex items-center gap-1 disabled:opacity-50 disabled:cursor-not-allowed"
                               >
                                 <Check className="size-3.5" />
                                 {p.status === "pending" ? "Phê duyệt" : "Mở bán lại"}
@@ -2180,11 +2180,11 @@ export default function AdminDashboardPage() {
                       type="button"
                       onClick={() => setAutoApproveProducts(!autoApproveProducts)}
                       className={`w-12 h-6.5 rounded-full transition relative cursor-pointer ${
-                        autoApproveProducts ? "bg-emerald-700" : "bg-surface-2 border border-border"
+                        autoApproveProducts ? "bg-emerald-700" : "bg-foreground/25 border border-border"
                       }`}
                     >
                       <span
-                        className={`size-5 rounded-full bg-white transition absolute top-0.5 ${
+                        className={`size-5 rounded-full bg-white shadow-sm ring-1 ring-black/10 transition absolute top-0.5 ${
                           autoApproveProducts ? "left-6" : "left-1"
                         }`}
                       />
@@ -2204,11 +2204,11 @@ export default function AdminDashboardPage() {
                       type="button"
                       onClick={() => setMaintenanceMode(!maintenanceMode)}
                       className={`w-12 h-6.5 rounded-full transition relative cursor-pointer ${
-                        maintenanceMode ? "bg-rose-700" : "bg-surface-2 border border-border"
+                        maintenanceMode ? "bg-rose-700" : "bg-foreground/25 border border-border"
                       }`}
                     >
                       <span
-                        className={`size-5 rounded-full bg-white transition absolute top-0.5 ${
+                        className={`size-5 rounded-full bg-white shadow-sm ring-1 ring-black/10 transition absolute top-0.5 ${
                           maintenanceMode ? "left-6" : "left-1"
                         }`}
                       />
@@ -2364,7 +2364,7 @@ export default function AdminDashboardPage() {
               <button
                 onClick={() => handleApproveShop(inspectingShop.id, inspectingShop.name)}
                 disabled={saving.has(`user:${inspectingShop.id}`)}
-                className="px-5 py-2 rounded-lg text-xs font-semibold bg-emerald-700 text-white hover:bg-emerald-600 transition shadow-xs cursor-pointer flex items-center gap-1.5"
+                className="px-5 py-2 rounded-lg text-xs font-semibold bg-emerald-700 text-white hover:bg-emerald-800 transition shadow-xs cursor-pointer flex items-center gap-1.5"
               >
                 <Check className="size-4" />
                 Phê duyệt lên sàn ngay
@@ -2451,7 +2451,7 @@ export default function AdminDashboardPage() {
           <div className="w-full max-w-lg rounded-2xl border border-border bg-card p-6 shadow-2xl space-y-5">
             <div className="flex items-center justify-between border-b border-border pb-3">
               <div className="flex items-center gap-2">
-                <Stethoscope className="size-5 text-emerald-600" />
+                <Stethoscope className="size-5 text-emerald-700 dark:text-emerald-400" />
                 <h3 className="font-display text-base font-bold text-foreground">
                   Hồ Sơ Y Khoa Bác Sĩ Da Liễu
                 </h3>
@@ -2497,7 +2497,7 @@ export default function AdminDashboardPage() {
               </div>
               <div className="flex justify-between py-1.5 border-b border-border">
                 <span className="text-muted-foreground">Trạng thái hồ sơ:</span>
-                <span className="font-bold text-amber-600">
+                <span className="font-bold text-amber-800 dark:text-amber-300">
                   {inspectingSpecialist.status === "pending"
                     ? "Đang chờ Super Admin Trần Thị Ngọc Hà xét duyệt"
                     : inspectingSpecialist.status === "active"
@@ -2521,7 +2521,7 @@ export default function AdminDashboardPage() {
                     type="button"
                     onClick={() => handleRejectSpecialist(inspectingSpecialist.id, inspectingSpecialist.name)}
                 disabled={saving.has(`user:${inspectingSpecialist.id}`)}
-                    className="px-4 py-2 rounded-lg text-xs font-semibold bg-rose-600/10 text-rose-700 hover:bg-rose-600/20 border border-rose-600/30 transition cursor-pointer"
+                    className="px-4 py-2 rounded-lg text-xs font-semibold bg-rose-600/10 text-rose-800 dark:text-rose-300 hover:bg-rose-600/20 border border-rose-700/30 transition cursor-pointer"
                   >
                     Từ chối
                   </button>
@@ -2529,7 +2529,7 @@ export default function AdminDashboardPage() {
                     type="button"
                     onClick={() => handleApproveSpecialist(inspectingSpecialist.id, inspectingSpecialist.name)}
                 disabled={saving.has(`user:${inspectingSpecialist.id}`)}
-                    className="px-5 py-2 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition shadow-xs cursor-pointer flex items-center gap-1.5"
+                    className="px-5 py-2 rounded-lg text-xs font-semibold bg-emerald-700 hover:bg-emerald-800 text-white transition shadow-xs cursor-pointer flex items-center gap-1.5"
                   >
                     <Check className="size-3.5" />
                     <span>Phê duyệt Bác sĩ</span>

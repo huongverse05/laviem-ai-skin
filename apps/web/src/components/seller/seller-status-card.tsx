@@ -25,13 +25,13 @@ export function SellerStatusCard({
         <CardHeader className="pb-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="size-10 rounded-full bg-emerald-100 dark:bg-emerald-900/60 flex items-center justify-center text-emerald-600">
+              <div className="size-10 rounded-full bg-emerald-700/15 flex items-center justify-center text-emerald-800 dark:text-emerald-300">
                 <CheckCircle2 className="size-6" />
               </div>
               <div>
                 <CardTitle className="text-base font-bold flex items-center gap-2">
                   <span>{shopName}</span>
-                  <Badge variant="outline" className="bg-emerald-500/10 text-emerald-600 border-emerald-500/20 text-xs">
+                  <Badge variant="outline" className="bg-emerald-700/10 text-emerald-800 dark:text-emerald-300 border-emerald-700/25 text-xs">
                     APPROVED
                   </Badge>
                 </CardTitle>
@@ -39,7 +39,7 @@ export function SellerStatusCard({
               </div>
             </div>
             {onManageShop && (
-              <Button onClick={onManageShop} className="bg-emerald-600 hover:bg-emerald-700 text-white size-sm text-xs font-medium">
+              <Button onClick={onManageShop} className="bg-emerald-700 hover:bg-emerald-800 text-white size-sm text-xs font-medium">
                 Vào Kênh Người Bán
               </Button>
             )}
@@ -82,13 +82,13 @@ export function SellerStatusCard({
     <Card className="border-amber-500/30 bg-amber-500/5 dark:bg-amber-950/20">
       <CardHeader className="pb-3">
         <div className="flex items-center gap-2.5">
-          <div className="size-10 rounded-full bg-amber-100 dark:bg-amber-900/60 flex items-center justify-center text-amber-600">
+          <div className="size-10 rounded-full bg-amber-700/15 flex items-center justify-center text-amber-800 dark:text-amber-300">
             <Clock className="size-6" />
           </div>
           <div>
             <CardTitle className="text-base font-bold flex items-center gap-2">
               <span>{shopName}</span>
-              <Badge variant="outline" className="bg-amber-500/10 text-amber-600 border-amber-500/20 text-xs">
+              <Badge variant="outline" className="bg-amber-700/10 text-amber-900 dark:text-amber-300 border-amber-700/25 text-xs">
                 PENDING (Chờ xét duyệt)
               </Badge>
             </CardTitle>

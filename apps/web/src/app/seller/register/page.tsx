@@ -31,7 +31,7 @@ export default function RegisterPage() {
     <div className="space-y-6 max-w-3xl mx-auto py-4">
       <div>
         <h1 className="text-2xl font-bold tracking-tight text-foreground flex items-center gap-2">
-          <Store className="size-6 text-emerald-600" />
+          <Store className="size-6 text-emerald-700 dark:text-emerald-400" />
           Đăng Ký Trở Thành Người Bán
         </h1>
         <p className="text-sm text-muted-foreground pt-0.5">
@@ -54,7 +54,7 @@ export default function RegisterPage() {
                 <div className="text-xs text-muted-foreground">
                   <strong>Dev Mode / Kiểm Thử:</strong> Nhấn nút bên để giả lập Quản trị viên duyệt hồ sơ ngay lập tức.
                 </div>
-                <Button size="sm" onClick={handleDevApprove} className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs">
+                <Button size="sm" onClick={handleDevApprove} className="bg-emerald-700 hover:bg-emerald-800 text-white text-xs">
                   Duyệt Nhanh (Dev Mode)
                 </Button>
               </CardContent>
@@ -65,7 +65,7 @@ export default function RegisterPage() {
         <Card className="border-border/80">
           <CardHeader>
             <CardTitle className="text-lg font-bold flex items-center gap-2">
-              <ShieldCheck className="size-5 text-emerald-600" />
+              <ShieldCheck className="size-5 text-emerald-700 dark:text-emerald-400" />
               Quyền Lợi Gian Hàng Dược Mỹ Phẩm Chính Hãng
             </CardTitle>
             <CardDescription>
@@ -88,7 +88,7 @@ export default function RegisterPage() {
               </div>
             </div>
 
-            <Button onClick={() => setModalOpen(true)} className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-medium py-2.5">
+            <Button onClick={() => setModalOpen(true)} className="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-medium py-2.5">
               <Sparkles className="size-4 mr-2" />
               Nộp Hồ Sơ Đăng Ký Cửa Hàng
             </Button>

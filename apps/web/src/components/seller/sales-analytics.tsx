@@ -33,7 +33,7 @@ export function SalesAnalytics() {
       {/* Date Range Selector */}
       <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-xl border border-border bg-card">
         <div className="flex items-center gap-2">
-          <Calendar className="size-4 text-emerald-600" />
+          <Calendar className="size-4 text-emerald-700 dark:text-emerald-400" />
           <span className="text-xs font-bold text-foreground uppercase tracking-wider">Khung Thời Gian Báo Cáo</span>
         </div>
         <div className="flex items-center gap-2 flex-wrap">
@@ -51,7 +51,7 @@ export function SalesAnalytics() {
               variant={range === key ? "default" : "outline"}
               size="sm"
               onClick={() => setRange(key as DateRangePreset)}
-              className={range === key ? "bg-emerald-600 text-white text-xs font-medium" : "text-xs"}
+              className={range === key ? "bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-medium" : "text-xs"}
             >
               {label}
             </Button>
@@ -77,10 +77,10 @@ export function SalesAnalytics() {
           </CardContent>
         </Card>
 
-        <Card className="border-border/80 bg-emerald-500/5 border-emerald-500/30">
+        <Card className="border-border/80 bg-emerald-700/5 border-emerald-700/30">
           <CardContent className="p-5">
-            <p className="text-xs font-medium uppercase tracking-wider text-emerald-600 font-bold">Thực Nhận Về Ví (Net Revenue)</p>
-            <p className="text-2xl font-bold text-emerald-600 pt-1">{formatVnd(analyticsData.netEarnings)}</p>
+            <p className="text-xs font-medium uppercase tracking-wider text-emerald-800 dark:text-emerald-300 font-bold">Thực Nhận Về Ví (Net Revenue)</p>
+            <p className="text-2xl font-bold text-emerald-800 dark:text-emerald-300 pt-1">{formatVnd(analyticsData.netEarnings)}</p>
             <p className="text-[11px] text-muted-foreground pt-1">Doanh thu giải ngân chính thức</p>
           </CardContent>
         </Card>
@@ -98,7 +98,7 @@ export function SalesAnalytics() {
               <div key={row.date} className="flex items-center justify-between p-3 rounded-lg border border-border bg-muted/20 text-xs">
                 <span className="font-semibold text-foreground">{row.date}</span>
                 <span className="text-muted-foreground">{row.orders} đơn hàng</span>
-                <span className="font-bold text-emerald-600">{formatVnd(row.revenue)}</span>
+                <span className="font-bold text-emerald-800 dark:text-emerald-300">{formatVnd(row.revenue)}</span>
               </div>
             ))}
           </div>

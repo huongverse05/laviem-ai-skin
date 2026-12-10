@@ -2,145 +2,67 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { User, Store, Stethoscope, ShieldCheck, Loader2 } from "lucide-react";
-import { createClient } from "@/lib/supabase/client";
+import { User, Stethoscope, Store, ShieldCheck, Loader2, ArrowRight } from "lucide-react";
+import { DEMO_FLOW_STEPS, type DemoFlowStep } from "@/lib/demo-flow";
+import { switchToDemoStep } from "@/lib/demo-flow-client";
 
-const QUICK_ROLES = [
-  {
-    role: "admin",
-    label: "Admin (Ngọc Hà)",
-    name: "Trần Thị Ngọc Hà (Super Admin)",
-    email: "hattn.23itb@vku.udn.vn",
-    password: "adminPassword123@",
-    icon: ShieldCheck,
-    badge: "Super Admin",
-  },
-  {
-    role: "specialist",
-    label: "Bác sĩ Da liễu",
-    name: "BS. CKI Nguyễn Mai Hoa",
-    email: "bacsi.hoa@skinsense.vn",
-    password: "password123",
-    icon: Stethoscope,
-    badge: "Bác sĩ",
-  },
-  {
-    role: "shop",
-    label: "Chủ Cửa hàng",
-    name: "La Roche-Posay Official",
-    email: "shop.laroche@skinsense.vn",
-    password: "password123",
-    icon: Store,
-    badge: "Cửa hàng",
-  },
-  {
-    role: "customer",
-    label: "Khách hàng",
-    name: "Khách hàng Soi da",
-    email: "khachhang@gmail.com",
-    password: "password123",
-    icon: User,
-    badge: "Người dùng",
-  },
-];
+const ROLE_ICONS = {
+  customer: User,
+  specialist: Stethoscope,
+  shop: Store,
+  admin: ShieldCheck,
+} as const;
 
 export function QuickAccessButtons() {
   const router = useRouter();
   const [loadingRole, setLoadingRole] = useState<string | null>(null);
 
-  async function handleQuickEnter(acc: (typeof QUICK_ROLES)[0]) {
-    setLoadingRole(acc.role);
-
-    // If Admin role clicked, route directly to the Admin Dashboard
-    if (acc.role === "admin") {
-      try {
-        const supabase = createClient();
-        await supabase.auth.signInWithPassword({
-          email: acc.email,
-          password: acc.password,
-        });
-      } catch {}
-      router.push("/admin");
-      return;
-    }
-
-    // If Specialist (Bác sĩ Da liễu) role clicked, route directly to Specialist Portal
-    if (acc.role === "specialist") {
-      try {
-        const supabase = createClient();
-        await supabase.auth.signInWithPassword({
-          email: acc.email,
-          password: acc.password,
-        });
-      } catch {}
-      router.push("/specialist");
-      return;
-    }
-
-    // If Shop (Chủ Cửa hàng) role clicked, route directly to Shopee Shop Portal
-    if (acc.role === "shop") {
-      try {
-        const supabase = createClient();
-        await supabase.auth.signInWithPassword({
-          email: acc.email,
-          password: acc.password,
-        });
-      } catch {}
-      router.push("/shop");
-      return;
-    }
-
+  async function handleQuickEnter(step: DemoFlowStep) {
+    setLoadingRole(step.role);
     try {
-      const supabase = createClient();
-      const { error } = await supabase.auth.signInWithPassword({
-        email: acc.email,
-        password: acc.password,
-      });
-
-      if (error) {
-        // Fallback to /demo so user is NEVER blocked
-        router.push("/demo");
-        return;
-      }
-
-      router.push("/app");
-      router.refresh();
-    } catch {
-      router.push("/demo");
+      await switchToDemoStep(step, router);
+    } finally {
+      setLoadingRole(null);
     }
   }
 
   return (
-    <div className="flex w-full flex-col items-center gap-2.5">
+    <div className="flex w-full flex-col items-center gap-3">
       <div className="flex items-center gap-2">
-        <span className="size-2 rounded-full bg-success animate-pulse" />
-        <span className="text-[12px] font-medium tracking-wider uppercase text-muted-foreground">
-          Nhấp vào là vào xem ngay (Không cần nhập tài khoản):
+        <span className="size-2 rounded-full bg-emerald-600 dark:bg-emerald-400 animate-pulse" />
+        <span className="text-[12px] font-semibold tracking-wider uppercase text-muted-foreground">
+          Luồng trình diễn nhanh (1 → 2 → 3 → 4):
         </span>
       </div>
 
-      <div className="grid w-full max-w-2xl grid-cols-2 gap-2 sm:grid-cols-4">
-        {QUICK_ROLES.map((acc) => {
-          const IconC = acc.icon;
-          const isLoading = loadingRole === acc.role;
-          const isAdmin = acc.role === "admin";
+      <div className="grid w-full max-w-3xl grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+        {DEMO_FLOW_STEPS.map((step) => {
+          const IconC = ROLE_ICONS[step.role];
+          const isLoading = loadingRole === step.role;
+          const isAdmin = step.role === "admin";
 
           return (
             <button
-              key={acc.role}
+              key={step.role}
               type="button"
               disabled={loadingRole !== null}
-              onClick={() => handleQuickEnter(acc)}
-              className={`group relative flex flex-col items-center justify-center gap-1.5 rounded-xl border p-3 text-center shadow-xs backdrop-blur-xs transition hover:scale-[1.03] active:scale-[0.98] disabled:opacity-50 cursor-pointer ${
+              onClick={() => handleQuickEnter(step)}
+              className={`group relative flex flex-col items-center justify-between gap-2 rounded-xl border p-3.5 text-center shadow-xs backdrop-blur-xs transition hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 cursor-pointer ${
                 isAdmin
-                  ? "border-purple-600/40 bg-purple-500/10 hover:border-purple-600 hover:bg-purple-500/15"
-                  : "border-foreground/15 bg-card/80 hover:border-primary hover:bg-card hover:shadow-md"
+                  ? "border-purple-700/40 bg-purple-700/10 hover:border-purple-700 hover:bg-purple-700/15 dark:border-purple-400/35 dark:bg-purple-500/15"
+                  : "border-border bg-card hover:border-primary hover:shadow-md"
               }`}
             >
+              <span
+                className={`rounded-full px-2 py-0.5 text-[10px] font-bold tracking-wide uppercase ${step.badgeClass}`}
+              >
+                Bước {step.stepNumber}/4
+              </span>
+
               <div
-                className={`flex size-9 items-center justify-center rounded-full transition ${
+                className={`flex size-10 items-center justify-center rounded-full transition ${
                   isAdmin
-                    ? "bg-purple-600/20 text-purple-700 dark:text-purple-300 group-hover:bg-purple-600 group-hover:text-white"
+                    ? "bg-purple-700/20 text-purple-800 dark:text-purple-200 group-hover:bg-purple-700 group-hover:text-white"
                     : "bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground"
                 }`}
               >
@@ -150,12 +72,17 @@ export function QuickAccessButtons() {
                   <IconC className="size-4.5" />
                 )}
               </div>
-              <div className="flex flex-col items-center">
-                <span className="text-[13px] font-semibold text-foreground group-hover:text-primary">
-                  {acc.label}
+
+              <div className="flex flex-col items-center gap-0.5">
+                <span className="text-[13px] font-bold text-foreground">
+                  {step.shortLabel}
                 </span>
-                <span className="text-[10px] text-muted-foreground">
-                  {isLoading ? "Đang vào..." : "Nhấp vào ngay →"}
+                <span className="text-[11px] text-muted-foreground font-mono">
+                  {step.account.email}
+                </span>
+                <span className="mt-1 inline-flex items-center gap-1 text-[11px] font-semibold text-primary">
+                  {isLoading ? "Đang đăng nhập..." : "Mở cổng ngay"}
+                  <ArrowRight className="size-3" />
                 </span>
               </div>
             </button>

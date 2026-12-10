@@ -26,10 +26,10 @@ export function OrderDetailModal({
         <DialogHeader>
           <DialogTitle className="flex items-center justify-between text-lg font-bold">
             <span className="flex items-center gap-2">
-              <Package className="size-5 text-emerald-600" />
+              <Package className="size-5 text-emerald-700 dark:text-emerald-400" />
               <span>Chi Tiết Đơn Hàng {order.id}</span>
             </span>
-            <Badge variant="outline" className="bg-emerald-500/10 text-emerald-600 border-emerald-500/20 text-xs">
+            <Badge variant="outline" className="bg-emerald-700/10 text-emerald-800 dark:text-emerald-300 border-emerald-700/25 text-xs">
               {order.status.toUpperCase()}
             </Badge>
           </DialogTitle>
@@ -42,12 +42,12 @@ export function OrderDetailModal({
           {/* Customer Shipping Address */}
           <div className="p-3 rounded-lg border border-border bg-muted/30 space-y-1.5">
             <p className="font-bold text-foreground text-xs flex items-center gap-1.5">
-              <MapPin className="size-3.5 text-emerald-600" />
+              <MapPin className="size-3.5 text-emerald-700 dark:text-emerald-400" />
               <span>Địa Chỉ Giao Hàng Cho Khách</span>
             </p>
             <p className="font-semibold text-foreground">{order.customerName} - {order.customerPhone}</p>
             <p className="text-muted-foreground">{order.customerAddress}</p>
-            {order.note && <p className="text-amber-600 italic">Ghi chú: &ldquo;{order.note}&rdquo;</p>}
+            {order.note && <p className="text-amber-800 dark:text-amber-300 italic">Ghi chú: &ldquo;{order.note}&rdquo;</p>}
           </div>
 
           {/* Purchased Item */}
@@ -61,14 +61,14 @@ export function OrderDetailModal({
                   <p className="text-muted-foreground">Đơn giá: {formatVnd(order.priceVnd)} x {order.quantity}</p>
                 </div>
               </div>
-              <p className="font-bold text-emerald-600">{formatVnd(order.totalVnd)}</p>
+              <p className="font-bold text-emerald-800 dark:text-emerald-300">{formatVnd(order.totalVnd)}</p>
             </div>
           </div>
 
           {/* Shipping & Tracking */}
           <div className="p-3 rounded-lg border border-border space-y-1.5">
             <p className="font-bold text-foreground flex items-center gap-1.5">
-              <Truck className="size-3.5 text-emerald-600" />
+              <Truck className="size-3.5 text-emerald-700 dark:text-emerald-400" />
               <span>Thông Tin Vận Chuyển & Mã Vận Đơn</span>
             </p>
             <div className="flex items-center justify-between text-muted-foreground">
@@ -77,14 +77,14 @@ export function OrderDetailModal({
             </div>
             <div className="flex items-center justify-between text-muted-foreground">
               <span>Mã vận đơn (Tracking Code):</span>
-              <span className="font-mono font-bold text-emerald-600">{order.trackingCode || "SS-VN982104"}</span>
+              <span className="font-mono font-bold text-emerald-800 dark:text-emerald-300">{order.trackingCode || "SS-VN982104"}</span>
             </div>
           </div>
 
           {/* Financial Summary */}
-          <div className="p-3 rounded-lg border border-border bg-emerald-500/5 space-y-1.5">
+          <div className="p-3 rounded-lg border border-border bg-emerald-700/5 space-y-1.5">
             <p className="font-bold text-foreground flex items-center gap-1.5">
-              <DollarSign className="size-3.5 text-emerald-600" />
+              <DollarSign className="size-3.5 text-emerald-700 dark:text-emerald-400" />
               <span>Phân Bố Doanh Thu & Phí Sàn</span>
             </p>
             <div className="flex items-center justify-between text-muted-foreground">
@@ -95,7 +95,7 @@ export function OrderDetailModal({
               <span>Phí hoa hồng sàn LAVIEM (5%):</span>
               <span className="text-destructive">-{formatVnd(platformFeeVnd)}</span>
             </div>
-            <div className="flex items-center justify-between font-bold text-emerald-600 pt-1 border-t text-sm">
+            <div className="flex items-center justify-between font-bold text-emerald-800 dark:text-emerald-300 pt-1 border-t text-sm">
               <span>Doanh thu thực nhận về ví:</span>
               <span>{formatVnd(shopEarningsVnd)}</span>
             </div>

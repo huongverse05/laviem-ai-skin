@@ -35,13 +35,15 @@ export async function downloadStorageJson<T = unknown>(
       .createSignedUrl(storagePath, 60);
 
     if (signData?.signedUrl) {
-      const separator = signData.signedUrl.includes("?") ? "&" : "?";
-      const res = await fetch(`${signData.signedUrl}${separator}_t=${Date.now()}`, {
-        cache: "no-store",
-      });
-      if (res.ok) {
-        return (await res.json()) as T;
-      }
+      try {
+        const separator = signData.signedUrl.includes("?") ? "&" : "?";
+        const res = await fetch(`${signData.signedUrl}${separator}_t=${Date.now()}`, {
+          cache: "no-store",
+        });
+        if (res.ok) {
+          return (await res.json()) as T;
+        }
+      } catch {}
     }
 
     const { data: fileBlob } = await admin.storage
