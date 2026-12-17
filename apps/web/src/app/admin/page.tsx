@@ -188,6 +188,9 @@ export default function AdminDashboardPage() {
   const [assignRoutineEmail, setAssignRoutineEmail] = useState("");
   const [isAllocatingRoutine, setIsAllocatingRoutine] = useState(false);
 
+  // State for signed-in Admin info
+  const [adminUser, setAdminUser] = useState<{ fullName: string; email: string } | null>(null);
+
   // State for Users
   const [users, setUsers] = useState<SystemUser[]>([]);
   // Per-dataset load state: the console used to show sample rows until (and whenever) a load failed.
@@ -333,6 +336,18 @@ export default function AdminDashboardPage() {
         if (json.routines) setRoutinesData(json.routines);
       })
       .catch((err: Error) => toast.error(`Không tải được routine: ${err.message}`));
+
+    fetch("/api/auth/me", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((res) => {
+        if (res?.authenticated && res?.user) {
+          setAdminUser({
+            fullName: res.user.fullName || "Quản trị viên",
+            email: res.user.email || "",
+          });
+        }
+      })
+      .catch(() => {});
   }, []);
 
   /**
@@ -624,7 +639,11 @@ export default function AdminDashboardPage() {
             <div className="flex items-center gap-2">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-purple-700/10 text-purple-950 dark:text-purple-200 border border-purple-800/25">
                 <ShieldCheck className="size-3.5 text-purple-800 dark:text-purple-300" />
-                <span>Trần Thị Ngọc Hà (Admin: hattn.23itb@vku.udn.vn)</span>
+                <span>
+                  {adminUser
+                    ? `${adminUser.fullName}${adminUser.email ? ` (${adminUser.email})` : ""}`
+                    : "Quản trị viên Hệ thống"}
+                </span>
               </span>
             </div>
           </div>
@@ -1182,7 +1201,7 @@ export default function AdminDashboardPage() {
                   Hiển thị <strong>{filteredUsers.length}</strong> / {users.length} tài khoản trong hệ thống
                 </span>
                 <span className="italic">
-                  Hệ thống phân quyền thời gian thực · Cập nhật bởi Super Admin Trần Thị Ngọc Hà (hattn.23itb@vku.udn.vn)
+                  Hệ thống phân quyền thời gian thực · Quản trị bởi {adminUser?.fullName || "Ban Quản Trị LAVIEM"}
                 </span>
               </div>
             </div>
@@ -1199,7 +1218,7 @@ export default function AdminDashboardPage() {
                   <span>Kiểm Duyệt Hồ Sơ Bác Sĩ Da Liễu (CCHN & Bệnh Viện)</span>
                 </h2>
                 <p className="text-xs sm:text-sm text-muted-foreground mt-1">
-                  Super Admin Trần Thị Ngọc Hà đối soát Chứng chỉ hành nghề và đơn vị công tác trước khi kích hoạt quyền kê phác đồ da.
+                  Ban Quản Trị đối soát Chứng chỉ hành nghề và đơn vị công tác trước khi kích hoạt quyền kê phác đồ da.
                 </p>
               </div>
 
@@ -1254,7 +1273,7 @@ export default function AdminDashboardPage() {
                 <span>Quy trình đảm bảo chuyên môn Y tế LAVIEM</span>
               </div>
               <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
-                Khi Bác sĩ đăng ký, tài khoản mặc định ở trạng thái <strong>Chờ duyệt (Pending)</strong>. Sau khi Super Admin Trần Thị Ngọc Hà kiểm tra số CCHN trên Cổng thông tin Bộ Y tế và bấm <strong>&quot;Phê duyệt&quot;</strong>, Bác sĩ mới có thể truy cập cổng <code>/specialist</code> để kê phác đồ da và tư vấn bệnh nhân.
+                Khi Bác sĩ đăng ký, tài khoản mặc định ở trạng thái <strong>Chờ duyệt (Pending)</strong>. Sau khi Quản trị viên kiểm tra số CCHN trên Cổng thông tin Bộ Y tế và bấm <strong>&quot;Phê duyệt&quot;</strong>, Bác sĩ mới có thể truy cập cổng <code>/specialist</code> để kê phác đồ da và tư vấn bệnh nhân.
 
               </p>
             </div>
@@ -1396,7 +1415,7 @@ export default function AdminDashboardPage() {
                   Hiển thị <strong>{filteredSpecialists.length}</strong> Bác sĩ chuyên khoa Da liễu
                 </span>
                 <span className="italic">
-                  Hệ thống xét duyệt trực tiếp bởi Super Admin Trần Thị Ngọc Hà
+                  Hệ thống xét duyệt trực tiếp bởi Ban Quản Trị LAVIEM
                 </span>
               </div>
             </div>
@@ -1428,7 +1447,7 @@ export default function AdminDashboardPage() {
                     Phân Bổ & Quản Trị Routine Skincare Theo 4 Vai Trò
                   </h2>
                   <p className="text-xs sm:text-sm text-muted-foreground mt-1">
-                    Super Admin Trần Thị Ngọc Hà trực tiếp điều phối phác đồ chuẩn y khoa. Mỗi bước tích hợp sản phẩm chính hãng, liều lượng, hướng dẫn thao tác chi tiết và cơ chế tích sau khi làm.
+                    Ban Quản Trị trực tiếp điều phối phác đồ chuẩn y khoa. Mỗi bước tích hợp sản phẩm chính hãng, liều lượng, hướng dẫn thao tác chi tiết và cơ chế tích sau khi làm.
                   </p>
                 </div>
 
@@ -2272,7 +2291,7 @@ export default function AdminDashboardPage() {
                   <div className="space-y-3 text-xs">
                     <div className="p-3 rounded-xl bg-surface-2/40 border border-border">
                       <span className="text-foreground font-semibold block">
-                        Super Admin Trần Thị Ngọc Hà vừa phê duyệt hồ sơ Bác sĩ Da liễu
+                        Quản trị viên vừa phê duyệt hồ sơ Bác sĩ Da liễu
                       </span>
                       <span className="text-muted-foreground text-[11px] mt-0.5 block">10 phút trước</span>
                     </div>
@@ -2507,7 +2526,7 @@ export default function AdminDashboardPage() {
                 <span className="text-muted-foreground">Trạng thái hồ sơ:</span>
                 <span className="font-bold text-amber-800 dark:text-amber-300">
                   {inspectingSpecialist.status === "pending"
-                    ? "Đang chờ Super Admin Trần Thị Ngọc Hà xét duyệt"
+                    ? "Đang chờ Quản trị viên xét duyệt"
                     : inspectingSpecialist.status === "active"
                     ? "Đã được phê duyệt"
                     : "Đã tạm dừng"}
