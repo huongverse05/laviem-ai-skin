@@ -103,10 +103,25 @@ describe('SpecialistPortal Component (Web Parity)', () => {
     await fireEvent.press(screen.getByText('Kê Phác Đồ & Dặn Dò'));
     expect(await screen.findByText('Tên phác đồ *')).toBeTruthy();
 
+    await fireEvent.changeText(
+      screen.getByLabelText('Tên phác đồ'),
+      'Phác đồ phục hồi da viêm nặng',
+    );
+    await fireEvent.changeText(screen.getByLabelText('Ngày bắt đầu'), '2026-09-20');
+    await fireEvent.changeText(screen.getByLabelText('Ngày tái khám'), '2026-10-04');
+
     await fireEvent.press(screen.getByText('Tự thêm sản phẩm'));
     await fireEvent.changeText(
       screen.getByPlaceholderText('Tên sản phẩm kê ngoài *'),
       'B5 Cicaplast Baume',
+    );
+    await fireEvent.changeText(
+      screen.getByPlaceholderText('Liều lượng'),
+      '1 lượng bằng hạt đậu',
+    );
+    await fireEvent.changeText(
+      screen.getByPlaceholderText('Cách thoa / hướng dẫn'),
+      'Thoa mỏng toàn mặt sau serum',
     );
     await fireEvent.press(screen.getByText('Thêm vào đơn'));
 

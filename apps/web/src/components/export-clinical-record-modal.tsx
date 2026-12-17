@@ -18,6 +18,8 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { PatientPhoto } from "@/components/patient-photo";
+import { CccdQrScanner } from "@/components/cccd-qr-scanner";
+import type { IdentityVerification } from "@skinsense/domain";
 
 export interface ExportClinicalRecordModalProps {
   isOpen: boolean;
@@ -60,7 +62,9 @@ function ExportForm({
     id?: string;
     fullName?: string;
     email?: string;
+    identityVerification?: IdentityVerification;
   } | null>(null);
+  const [identityVerification, setIdentityVerification] = useState<IdentityVerification | null>(null);
   const [submittedCase, setSubmittedCase] = useState<{
     caseCode: string;
     message: string;
@@ -75,6 +79,9 @@ function ExportForm({
       .then((res) => {
         if (res.authenticated && res.user) {
           setCurrentUser(res.user);
+          if (res.user.identityVerification) {
+            setIdentityVerification(res.user.identityVerification as IdentityVerification);
+          }
           if (res.user.fullName) setPatientName((prev) => prev || res.user.fullName);
           if (res.user.email) setPatientEmail((prev) => prev || res.user.email);
           if (res.user.phone) setPhone((prev) => prev || res.user.phone);
@@ -356,6 +363,24 @@ function ExportForm({
                 className="w-full px-3 py-2.5 rounded-xl border border-border bg-surface-2 text-foreground outline-none focus:border-primary resize-none leading-relaxed"
               />
             </div>
+
+            {/* Xác thực CCCD bằng QR ngay trước khi gửi hồ sơ */}
+            <CccdQrScanner
+              compact
+              currentVerification={identityVerification}
+              onVerified={(v) => {
+                setIdentityVerification(v);
+                if (v.verifiedFullName && !patientName) setPatientName(v.verifiedFullName);
+                if (v.gender && !patientGender) setPatientGender(v.gender);
+                if (v.dob && !patientAge) {
+                  const birthYear = Number(v.dob.slice(0, 4));
+                  const currentYear = new Date().getFullYear();
+                  if (birthYear > 1900 && birthYear <= currentYear) {
+                    setPatientAge(String(currentYear - birthYear));
+                  }
+                }
+              }}
+            />
 
             {/* Footer Buttons */}
             <div className="pt-2 flex items-center justify-end gap-3">

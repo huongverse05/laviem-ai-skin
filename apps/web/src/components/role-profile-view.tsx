@@ -40,6 +40,8 @@ import { SafeProductImage } from "@/components/safe-product-image";
 import { normalizeShopId } from "@/lib/shop-utils";
 import { pingChatSync, useChatSync, useStickToBottom } from "@/hooks/use-chat-sync";
 import { ImageUploader } from "@/components/cloudinary-product-uploader";
+import { CccdQrScanner } from "@/components/cccd-qr-scanner";
+import type { IdentityVerification } from "@skinsense/domain";
 
 export type RoleType = "customer" | "specialist" | "shop" | "admin";
 
@@ -235,6 +237,7 @@ export function RoleProfileView({ role }: { role: RoleType }) {
   const [custAddress, setCustAddress] = useState("");
   const [custSkinType, setCustSkinType] = useState("");
   const [custAllergies, setCustAllergies] = useState("");
+  const [custIdentityVerification, setCustIdentityVerification] = useState<IdentityVerification | null>(null);
 
   // Specialist
   const [specHospital, setSpecHospital] = useState("");
@@ -275,6 +278,14 @@ export function RoleProfileView({ role }: { role: RoleType }) {
           setCustAddress(u.customer.address || "");
           setCustSkinType(u.customer.skinType || "");
           setCustAllergies(u.customer.allergies || "");
+          fetch("/api/auth/me", { cache: "no-store" })
+            .then((r) => (r.ok ? r.json() : null))
+            .then((me) => {
+              if (me?.authenticated && me?.user?.identityVerification) {
+                setCustIdentityVerification(me.user.identityVerification as IdentityVerification);
+              }
+            })
+            .catch(() => {});
         } else if (role === "specialist" && u.specialist) {
           setSpecHospital(u.specialist.hospital || "");
           setSpecLicense(u.specialist.licenseNumber || "");
@@ -1767,6 +1778,16 @@ export function RoleProfileView({ role }: { role: RoleType }) {
                         {/* Khách hàng */}
                         {role === "customer" && (
                           <div className="space-y-3">
+                            <CccdQrScanner
+                              currentVerification={custIdentityVerification}
+                              onVerified={(v) => {
+                                setCustIdentityVerification(v);
+                                if (v.verifiedFullName && !fullName) setFullName(v.verifiedFullName);
+                                if (v.dob && !custDateOfBirth) setCustDateOfBirth(v.dob);
+                                if (v.gender && !custGender) setCustGender(v.gender);
+                                if (v.permanentAddress && !custAddress) setCustAddress(v.permanentAddress);
+                              }}
+                            />
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                               <div className="rounded-xl border border-border bg-surface-2/40 p-3.5">
                                 <span className="text-[11px] font-semibold text-muted-foreground block">Ngày tháng năm sinh</span>

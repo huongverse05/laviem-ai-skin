@@ -297,7 +297,15 @@ export interface ClinicalCaseRecordItem {
   symptoms: string;
   allergies: string;
   treatmentDay?: string;
+  assignedDoctorId?: string;
   assignedDoctor?: string;
+  clinicId?: string;
+  clinicName?: string;
+  regionId?: string;
+  regionName?: string;
+  specialty?: string;
+  identityVerification?: { verified?: boolean; maskedCccd?: string; last4?: string; cccdLast4?: string };
+  transferHistory?: Array<{ fromDoctor: string; toDoctor: string; reason: string; transferredAt: string }>;
   aiAnalysis: {
     skinHealthScore: number;
     rednessIndex: number;
@@ -392,13 +400,83 @@ export async function loadMyClinicalRecordsRemote(): Promise<{
   }
 }
 
-export async function loadSpecialistCasesRemote() {
-  return apiJson<{ ok: boolean; cases?: ClinicalCaseRecordItem[] }>('/api/specialist/cases');
+export interface PublicClinicRemote {
+  clinicId: string;
+  clinicName: string;
+  regionId: string;
+  regionName: string;
+}
+
+export interface PublicSpecialistRemote extends PublicClinicRemote {
+  id: string;
+  name: string;
+  specialty: string;
+  licenseId: string;
+}
+
+export async function fetchPublicSpecialistsRemote(query?: {
+  region?: string;
+  clinicId?: string;
+  specialty?: string;
+  q?: string;
+}) {
+  const params = new URLSearchParams();
+  if (query?.region) params.set('region', query.region);
+  if (query?.clinicId) params.set('clinicId', query.clinicId);
+  if (query?.specialty) params.set('specialty', query.specialty);
+  if (query?.q) params.set('q', query.q);
+  const qs = params.toString() ? `?${params.toString()}` : '';
+  return apiJson<{
+    ok: boolean;
+    clinics?: PublicClinicRemote[];
+    specialists?: PublicSpecialistRemote[];
+    error?: string;
+  }>(`/api/specialists/public${qs}`);
+}
+
+export async function verifyCccdQrRemote(rawQr: string) {
+  return apiJson<{
+    ok: boolean;
+    identityVerification?: {
+      verified: boolean;
+      method: 'cccd_qr' | 'unverified';
+      maskedCccd?: string;
+      last4?: string;
+      verifiedFullName?: string;
+      dob?: string;
+      gender?: string;
+      permanentAddress?: string;
+      verifiedAt?: string;
+    };
+    message?: string;
+    error?: string;
+  }>('/api/profile/verify-cccd', {
+    method: 'POST',
+    body: JSON.stringify({ rawQr }),
+  });
+}
+
+export async function loadSpecialistCasesRemote(scope?: 'mine' | 'clinic') {
+  const qs = scope ? `?scope=${encodeURIComponent(scope)}` : '';
+  return apiJson<{ ok: boolean; cases?: ClinicalCaseRecordItem[] }>(`/api/specialist/cases${qs}`);
+}
+
+export async function reassignSpecialistCaseRemote(payload: {
+  caseId: string;
+  previousDoctorId?: string;
+  assignedDoctorId: string;
+  reason: string;
+}) {
+  return apiJson<{ ok: boolean; error?: string }>('/api/specialist/cases/reassign', {
+    method: 'PATCH',
+    body: JSON.stringify(payload),
+  });
 }
 
 export async function prescribeSpecialistCaseRemote(payload: {
   caseId: string;
   routineTitle: string;
+  startDate?: string;
   doctorNotes: string;
   revisitDate?: string;
   products: RoutineProtocolProductPayload[];

@@ -104,10 +104,27 @@ describe('Today Screen - Distinct 4 Role Workstations (Web Parity)', () => {
     });
 
     const prescribeButtons = screen.getAllByText('Kê Phác Đồ & Dặn Dò');
-    fireEvent.press(prescribeButtons[0]);
+    await fireEvent.press(prescribeButtons[0]);
 
     expect(await screen.findByText('Gửi Cho Bệnh Nhân')).toBeTruthy();
-    fireEvent.press(screen.getByText('Gửi Cho Bệnh Nhân'));
+    await fireEvent.changeText(
+      screen.getByLabelText('Tên phác đồ'),
+      'Phác đồ kiểm soát mụn viêm',
+    );
+    await fireEvent.changeText(screen.getByLabelText('Ngày bắt đầu'), '2026-09-20');
+    await fireEvent.changeText(screen.getByLabelText('Ngày tái khám'), '2026-10-04');
+    await fireEvent.press(screen.getByText('Tự thêm sản phẩm'));
+    await fireEvent.changeText(
+      await screen.findByPlaceholderText('Tên sản phẩm kê ngoài *'),
+      'Adapalene 0.1% Gel',
+    );
+    await fireEvent.changeText(screen.getByPlaceholderText('Liều lượng'), '1 hạt đậu');
+    await fireEvent.changeText(
+      screen.getByPlaceholderText('Cách thoa / hướng dẫn'),
+      'Chấm mỏng buổi tối',
+    );
+    await fireEvent.press(screen.getByText('Thêm vào đơn'));
+    await fireEvent.press(screen.getByText('Gửi Cho Bệnh Nhân'));
 
     await waitFor(() => {
       expect(api.prescribeSpecialistCaseRemote).toHaveBeenCalledTimes(1);
