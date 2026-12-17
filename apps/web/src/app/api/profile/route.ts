@@ -31,6 +31,8 @@ interface ProfilePayload {
     license?: string;
   };
   customer?: {
+    dateOfBirth?: string;
+    gender?: string;
     address?: string;
     skinType?: string;
     allergies?: string;
@@ -253,7 +255,15 @@ export async function PUT(req: Request) {
             role: effectiveRole,
             ...(body.specialist ? { hospital: body.specialist.hospital, license_id: body.specialist.licenseNumber, specialty: body.specialist.specialty } : {}),
             ...(body.shop ? { shop_name: body.shop.shopName, address: body.shop.address, license: body.shop.license, category: body.shop.category } : {}),
-            ...(body.customer ? { address: body.customer.address, skin_type: body.customer.skinType, allergies: body.customer.allergies } : {}),
+            ...(body.customer
+              ? {
+                  date_of_birth: body.customer.dateOfBirth,
+                  gender: body.customer.gender,
+                  address: body.customer.address,
+                  skin_type: body.customer.skinType,
+                  allergies: body.customer.allergies,
+                }
+              : {}),
           },
         });
 
@@ -313,15 +323,39 @@ export async function PUT(req: Request) {
           );
         }
 
-        // Cập nhật metadata tài khoản Auth cho chính user hợp lệ
+        // Cập nhật metadata tài khoản Auth cho chính user hợp lệ (giữ nguyên các trường sẵn có)
+        const { data: existingAuth } = await admin.auth.admin.getUserById(effectiveId);
         await admin.auth.admin.updateUserById(effectiveId, {
           user_metadata: {
+            ...(existingAuth?.user?.user_metadata ?? {}),
             full_name: body.fullName,
             avatar_url: body.avatarUrl,
             phone_number: body.phone,
             role: effectiveRole,
-            ...(body.specialist ? { hospital: body.specialist.hospital, license_id: body.specialist.licenseNumber } : {}),
-            ...(body.shop ? { shop_name: body.shop.shopName, address: body.shop.address } : {}),
+            ...(body.specialist
+              ? {
+                  hospital: body.specialist.hospital,
+                  license_id: body.specialist.licenseNumber,
+                  specialty: body.specialist.specialty,
+                }
+              : {}),
+            ...(body.shop
+              ? {
+                  shop_name: body.shop.shopName,
+                  address: body.shop.address,
+                  license: body.shop.license,
+                  category: body.shop.category,
+                }
+              : {}),
+            ...(body.customer
+              ? {
+                  date_of_birth: body.customer.dateOfBirth,
+                  gender: body.customer.gender,
+                  address: body.customer.address,
+                  skin_type: body.customer.skinType,
+                  allergies: body.customer.allergies,
+                }
+              : {}),
           },
         });
       } catch (dbErr) {

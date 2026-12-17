@@ -7,7 +7,7 @@ describe("profileFromAuthUser", () => {
   it("a brand-new customer gets their own identity and empty details, no sample persona", () => {
     const p = profileFromAuthUser({ ...base, user_metadata: { full_name: "New User" } }, "customer");
     expect(p).toMatchObject({ id: "u1", email: "new.user@example.com", fullName: "New User", phone: "" });
-    expect(p.customer).toEqual({ address: "", skinType: "", allergies: "" });
+    expect(p.customer).toEqual({ dateOfBirth: "", gender: "", address: "", skinType: "", allergies: "" });
     expect(JSON.stringify(p)).not.toMatch(/Thùy Dung|khachhang@gmail.com|Nguyễn Huệ/);
   });
 

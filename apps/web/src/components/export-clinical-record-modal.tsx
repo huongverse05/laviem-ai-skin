@@ -23,6 +23,7 @@ export interface ExportClinicalRecordModalProps {
   isOpen: boolean;
   onClose: () => void;
   defaultSkinPhotoUrl?: string;
+  defaultSkinPhotoPath?: string;
   defaultRednessIndex?: number;
   defaultSpotsCount?: number;
   onSuccess?: (caseCode: string) => void;
@@ -35,6 +36,7 @@ function ExportForm({
   isOpen,
   onClose,
   defaultSkinPhotoUrl,
+  defaultSkinPhotoPath,
   defaultRednessIndex,
   defaultSpotsCount,
   onSuccess,
@@ -75,6 +77,17 @@ function ExportForm({
           setCurrentUser(res.user);
           if (res.user.fullName) setPatientName((prev) => prev || res.user.fullName);
           if (res.user.email) setPatientEmail((prev) => prev || res.user.email);
+          if (res.user.phone) setPhone((prev) => prev || res.user.phone);
+          if (res.user.gender) setPatientGender((prev) => prev || res.user.gender);
+          if (res.user.skinType) setSkinType((prev) => prev || res.user.skinType);
+          if (res.user.allergies) setAllergies((prev) => prev || res.user.allergies);
+          if (typeof res.user.dateOfBirth === "string" && res.user.dateOfBirth) {
+            const birthYear = Number(res.user.dateOfBirth.slice(0, 4));
+            const currentYear = new Date().getFullYear();
+            if (birthYear > 1900 && birthYear <= currentYear) {
+              setPatientAge((prev) => prev || String(currentYear - birthYear));
+            }
+          }
         }
       })
       .catch(() => {});
@@ -110,6 +123,7 @@ function ExportForm({
           symptoms: symptoms.trim(),
           allergies: allergies.trim(),
           skinPhotoUrl: defaultSkinPhotoUrl ?? "",
+          skinPhotoPath: defaultSkinPhotoPath ?? "",
           rednessIndex: defaultRednessIndex,
           spotsCount: defaultSpotsCount,
           assignedDoctorId: selectedDoctor.id,

@@ -352,8 +352,10 @@ it("transfers a verified case within its region and reloads the list", async () 
       }) as Response,
   );
   render(<SpecialistPage />);
-  fireEvent.click(await screen.findByText("Chuyển bác sĩ"));
+  fireEvent.click(await screen.findByText("Xem Bệnh án"));
   expect(screen.getByText(/\*{4}1234/)).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Đóng" }));
+  fireEvent.click(await screen.findByText("Chuyển bác sĩ"));
   const dialog = within(screen.getByRole("dialog", { name: "Chuyển bác sĩ" }));
   fireEvent.change(await dialog.findByLabelText("Phòng khám"), { target: { value: "c" } });
   fireEvent.change(dialog.getByLabelText("Chuyên ngành da liễu"), { target: { value: "Mụn" } });

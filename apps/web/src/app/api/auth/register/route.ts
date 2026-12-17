@@ -18,6 +18,8 @@ export async function POST(request: Request) {
       doctorName,
       role = "customer",
       phoneNumber,
+      dateOfBirth,
+      gender,
       shopName,
       specialty,
       licenseId,
@@ -55,6 +57,28 @@ export async function POST(request: Request) {
     }
     const effectiveRole = role as "customer" | "shop" | "specialist";
 
+    if (effectiveRole === "customer") {
+      const cleanedPhone = typeof phoneNumber === "string" ? phoneNumber.trim().replace(/[\s.-]/g, "") : "";
+      if (!/^\+?[0-9]{9,12}$/.test(cleanedPhone)) {
+        return NextResponse.json(
+          { error: "Vui lòng nhập số điện thoại liên hệ hợp lệ (9–12 chữ số)." },
+          { status: 400 },
+        );
+      }
+      if (typeof dateOfBirth !== "string" || !dateOfBirth.trim()) {
+        return NextResponse.json({ error: "Vui lòng chọn ngày tháng năm sinh." }, { status: 400 });
+      }
+      if (typeof gender !== "string" || !gender.trim()) {
+        return NextResponse.json({ error: "Vui lòng chọn giới tính." }, { status: 400 });
+      }
+      if (typeof address !== "string" || address.trim().length < 5) {
+        return NextResponse.json(
+          { error: "Vui lòng nhập địa chỉ thực tế đầy đủ (số nhà, đường, phường/xã, quận/huyện, tỉnh/TP)." },
+          { status: 400 },
+        );
+      }
+    }
+
     // Specialists & Shops start as "pending" until an admin approves them.
     const clinic=effectiveRole==="specialist" && body.clinicId
       ? (await readClinics(supabaseAdmin)).find(c=>c.clinicId===body.clinicId) : undefined;
@@ -69,6 +93,8 @@ export async function POST(request: Request) {
       role: effectiveRole,
       status,
       phone_number: phoneNumber?.trim() || "",
+      date_of_birth: typeof dateOfBirth === "string" ? dateOfBirth.trim() : "",
+      gender: typeof gender === "string" ? gender.trim() : "",
       shop_name: shopName?.trim() || fullName?.trim() || "",
       license: license?.trim() || licenseId?.trim() || "",
       category: category?.trim() || specialty?.trim() || "",

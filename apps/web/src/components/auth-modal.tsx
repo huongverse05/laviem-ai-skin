@@ -80,6 +80,9 @@ export function AuthModal({
   const [regFullName, setRegFullName] = useState("");
   const [regEmail, setRegEmail] = useState("");
   const [regPhone, setRegPhone] = useState("");
+  const [regDateOfBirth, setRegDateOfBirth] = useState("");
+  const [regGender, setRegGender] = useState("Nữ");
+  const [regAddress, setRegAddress] = useState("");
   const [regShopName, setRegShopName] = useState("");
   const [regPassword, setRegPassword] = useState("");
   const [regConfirmPassword, setRegConfirmPassword] = useState("");
@@ -286,6 +289,25 @@ export function AuthModal({
       setError("Mật khẩu xác nhận không khớp.");
       return;
     }
+    if (regRole === "customer") {
+      const cleanedPhone = regPhone.trim().replace(/[\s.-]/g, "");
+      if (!/^\+?[0-9]{9,12}$/.test(cleanedPhone)) {
+        setError("Vui lòng nhập Số điện thoại liên hệ hợp lệ (9–12 chữ số).");
+        return;
+      }
+      if (!regDateOfBirth.trim()) {
+        setError("Vui lòng chọn Ngày tháng năm sinh.");
+        return;
+      }
+      if (!regGender.trim()) {
+        setError("Vui lòng chọn Giới tính.");
+        return;
+      }
+      if (regAddress.trim().length < 5) {
+        setError("Vui lòng nhập Địa chỉ thực tế đầy đủ (số nhà, đường, phường/xã, quận/huyện, tỉnh/TP).");
+        return;
+      }
+    }
     if (regRole === "shop" && !regShopName.trim()) {
       setError("Vui lòng nhập Tên Cửa Hàng / Shop Name.");
       return;
@@ -302,6 +324,9 @@ export function AuthModal({
           fullName: regFullName.trim(),
           role: regRole,
           phoneNumber: regPhone.trim(),
+          dateOfBirth: regDateOfBirth.trim(),
+          gender: regGender.trim(),
+          address: regAddress.trim(),
           shopName: regShopName.trim(),
         }),
       });
@@ -779,12 +804,13 @@ export function AuthModal({
 
                     <div>
                       <label className="mb-1 block text-xs font-medium text-foreground">
-                        Số điện thoại
+                        Số điện thoại {regRole === "customer" ? "*" : ""}
                       </label>
                       <div className="relative">
                         <Phone className="absolute top-3 left-3 size-4 text-muted-foreground" />
                         <input
                           type="tel"
+                          required={regRole === "customer"}
                           value={regPhone}
                           onChange={(e) => setRegPhone(e.target.value)}
                           placeholder="0988 776 655"
@@ -793,6 +819,59 @@ export function AuthModal({
                       </div>
                     </div>
                   </div>
+
+                  {regRole === "customer" && (
+                    <>
+                      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                        <div>
+                          <label className="mb-1 block text-xs font-medium text-foreground">
+                            Ngày tháng năm sinh *
+                          </label>
+                          <input
+                            type="date"
+                            required
+                            value={regDateOfBirth}
+                            onChange={(e) => setRegDateOfBirth(e.target.value)}
+                            className="h-9.5 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                          />
+                        </div>
+
+                        <div>
+                          <label className="mb-1 block text-xs font-medium text-foreground">
+                            Giới tính *
+                          </label>
+                          <select
+                            required
+                            aria-label="Giới tính"
+                            value={regGender}
+                            onChange={(e) => setRegGender(e.target.value)}
+                            className="h-9.5 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                          >
+                            <option value="Nữ">Nữ</option>
+                            <option value="Nam">Nam</option>
+                            <option value="Khác">Khác</option>
+                          </select>
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="mb-1 block text-xs font-medium text-foreground">
+                          Địa chỉ thực tế *
+                        </label>
+                        <div className="relative">
+                          <Building2 className="absolute top-3 left-3 size-4 text-muted-foreground" />
+                          <input
+                            type="text"
+                            required
+                            value={regAddress}
+                            onChange={(e) => setRegAddress(e.target.value)}
+                            placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/TP"
+                            className="h-9.5 w-full rounded-lg border border-border bg-background pr-3 pl-9 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                          />
+                        </div>
+                      </div>
+                    </>
+                  )}
 
                   <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                     <div>

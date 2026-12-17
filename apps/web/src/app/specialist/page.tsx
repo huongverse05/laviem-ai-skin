@@ -33,6 +33,7 @@ import { PatientPhoto } from "@/components/patient-photo";
 import { ImageUploader } from "@/components/cloudinary-product-uploader";
 import { AuthModal } from "@/components/auth-modal";
 import { detectActiveConflicts } from "@/lib/routine-builder";
+import { generateAiClinicalDraft, type AiClinicalDraft } from "@/lib/ai-clinical-draft";
 
 export type CaseStatus = "pending_routine" | "in_treatment" | "completed";
 export type SeverityLevel = "mild" | "moderate" | "severe";
@@ -295,6 +296,9 @@ function SpecialistContent() {
   const [revisitDateInput, setRevisitDateInput] = useState("");
   const [doctorNotesInput, setDoctorNotesInput] = useState("");
   const [modalProducts, setModalProducts] = useState<RoutineProduct[]>([]);
+  const [aiDraft, setAiDraft] = useState<AiClinicalDraft | null>(null);
+  const [aiDraftConfirmed, setAiDraftConfirmed] = useState(false);
+  const [showAiDraftPanel, setShowAiDraftPanel] = useState(true);
 
   const [isAddProductOpen, setIsAddProductOpen] = useState(false);
   const [productSource, setProductSource] = useState<"preset" | "custom">("preset");
@@ -324,6 +328,9 @@ function SpecialistContent() {
   function handleOpenPrescribeModal(patientCase: PatientCase) {
     if(patientCase.canManage===false)return void toast.error("Chỉ bác sĩ phụ trách được kê phác đồ.");
     setPrescribeTargetCase(patientCase);
+    setAiDraft(generateAiClinicalDraft(patientCase));
+    setAiDraftConfirmed(false);
+    setShowAiDraftPanel(true);
     if (patientCase.currentRoutine) {
       setRoutineTitleInput(patientCase.currentRoutine.routineTitle);
       setStartDateInput(patientCase.currentRoutine.startDate);
@@ -430,6 +437,8 @@ function SpecialistContent() {
           routineTitle: updatedRoutine.routineTitle,
           startDate:updatedRoutine.startDate,
           doctorNotes: updatedRoutine.doctorNotes,
+          draftDoctorNotes: aiDraft?.draftDoctorNotes,
+          confirmedByDoctor: true,
           revisitDate: updatedRoutine.revisitDate,
           products: modalProducts,
         }),
@@ -1017,9 +1026,12 @@ function SpecialistContent() {
                             className="flex sm:flex-col items-center gap-2 shrink-0 sm:w-[190px]"
                             onClick={(e) => e.stopPropagation()}
                           >
-                            <Identity item={patientCase}/>
-                            <span className="text-xs text-foreground">{[patientCase.assignedDoctor,patientCase.specialty,patientCase.clinicName,patientCase.regionName].filter(Boolean).join(" · ")}</span>
-                            <button className="rounded-lg border border-border bg-card px-2 py-1 text-xs text-foreground" onClick={()=>setTransfer(patientCase)}>Chuyển bác sĩ</button>
+                            {scope === "clinic" && patientCase.assignedDoctor && (
+                              <span className="text-[11px] text-muted-foreground text-center truncate w-full">
+                                BS: <strong className="text-foreground">{patientCase.assignedDoctor}</strong>
+                              </span>
+                            )}
+                            <button className="h-9 w-full rounded-xl border border-border bg-card px-3 text-xs font-semibold text-foreground hover:bg-background transition cursor-pointer" onClick={()=>setTransfer(patientCase)}>Chuyển bác sĩ</button>
                             <button
                               type="button"
                               onClick={() => {
@@ -1494,6 +1506,76 @@ function SpecialistContent() {
             </div>
 
             <form onSubmit={handleSaveRoutineSubmit} className="space-y-4 text-sm">
+              {/* AI CLINICAL ASSISTANT DRAFT (HUMAN-IN-THE-LOOP) */}
+              {aiDraft && showAiDraftPanel && (
+                <div className="rounded-2xl border border-emerald-700/30 bg-emerald-700/8 p-4 space-y-3 text-xs">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2 font-bold text-emerald-900 dark:text-emerald-300">
+                      <Sparkles className="size-4 shrink-0" />
+                      <span>Trợ lý AI LAVIEM — Gợi ý Lời khuyên Lâm sàng</span>
+                    </div>
+                    {aiDraftConfirmed ? (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-700/15 border border-emerald-700/30 px-2.5 py-0.5 text-[11px] font-bold text-emerald-900 dark:text-emerald-300">
+                        <CheckCircle2 className="size-3" />
+                        Bác sĩ đã xác nhận — có thể chỉnh sửa bên dưới
+                      </span>
+                    ) : (
+                      <span className="rounded-full bg-amber-700/15 border border-amber-700/30 px-2.5 py-0.5 text-[11px] font-bold text-amber-900 dark:text-amber-300">
+                        Bản nháp AI · Chờ Bác sĩ xác nhận
+                      </span>
+                    )}
+                  </div>
+
+                  <p className="text-foreground/90 font-medium">{aiDraft.summary}</p>
+
+                  {aiDraft.warnings.length > 0 && (
+                    <ul className="space-y-1 rounded-xl border border-amber-700/25 bg-amber-700/10 p-2.5 text-amber-950 dark:text-amber-200">
+                      {aiDraft.warnings.map((w, idx) => (
+                        <li key={idx} className="flex items-start gap-1.5">
+                          <AlertTriangle className="size-3.5 shrink-0 mt-0.5 text-amber-800 dark:text-amber-300" />
+                          <span>{w}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  <div className="rounded-xl border border-border bg-background/90 p-3 space-y-1.5">
+                    <div className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                      Lời khuyên AI đề xuất từ kết quả chẩn đoán:
+                    </div>
+                    <p className="text-xs text-foreground leading-relaxed">{aiDraft.draftDoctorNotes}</p>
+                    <div className="text-[11px] text-muted-foreground pt-1 border-t border-border/60">
+                      Gợi ý tên phác đồ: <strong className="text-foreground">{aiDraft.suggestedRoutineTitle}</strong>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2 pt-0.5">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setDoctorNotesInput(aiDraft.draftDoctorNotes);
+                        if (!routineTitleInput.trim()) {
+                          setRoutineTitleInput(aiDraft.suggestedRoutineTitle);
+                        }
+                        setAiDraftConfirmed(true);
+                        toast.success("Đã áp dụng gợi ý AI vào ô Lời dặn. Bác sĩ có thể chỉnh sửa trước khi gửi.");
+                      }}
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#2D5A43] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#234835] transition cursor-pointer"
+                    >
+                      <Check className="size-3.5" />
+                      <span>Xác nhận & Áp dụng để chỉnh sửa</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setShowAiDraftPanel(false)}
+                      className="rounded-xl border border-border bg-background px-3 py-2 text-xs font-semibold text-muted-foreground hover:text-foreground transition cursor-pointer"
+                    >
+                      Bỏ qua, tự soạn
+                    </button>
+                  </div>
+                </div>
+              )}
+
               <div>
                 <label className="block text-foreground font-semibold mb-1">Tên Phác đồ điều trị</label>
                 <input
@@ -1530,13 +1612,25 @@ function SpecialistContent() {
               </div>
 
               <div>
-                <label className="block text-foreground font-semibold mb-1">Lời dặn của Bác sĩ gửi Bệnh nhân</label>
-                <input
-                  type="text"
+                <div className="flex items-center justify-between gap-2 mb-1">
+                  <label className="block text-foreground font-semibold">Lời dặn của Bác sĩ gửi Bệnh nhân</label>
+                  {!showAiDraftPanel && aiDraft && (
+                    <button
+                      type="button"
+                      onClick={() => setShowAiDraftPanel(true)}
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-800 dark:text-emerald-300 hover:underline cursor-pointer"
+                    >
+                      <Sparkles className="size-3.5" />
+                      <span>Mở lại gợi ý AI</span>
+                    </button>
+                  )}
+                </div>
+                <textarea
+                  rows={3}
                   value={doctorNotesInput}
                   onChange={(e) => setDoctorNotesInput(e.target.value)}
                   placeholder="Lời dặn kiêng cữ hoặc lưu ý thoa kem..."
-                  className="w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:outline-none focus:border-[#2D5A43]"
+                  className="w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:outline-none focus:border-[#2D5A43] resize-y leading-relaxed"
                 />
               </div>
 

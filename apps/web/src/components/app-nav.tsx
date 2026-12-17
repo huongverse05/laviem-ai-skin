@@ -7,6 +7,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { Sidebar, SidebarContent, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarFooter } from "@/components/ui/sidebar";
 import { LocaleSwitch } from "@/components/locale-switch";
 import { LogoMark } from "@/components/site-header";
+import { User } from "lucide-react";
 
 // Icons from the canvas NAV/TABS snippets (design-2/build.mjs ICONS).
 const ITEMS = [
@@ -114,6 +115,13 @@ function DesktopNav() {
         </nav>
       </SidebarContent>
       <SidebarFooter className="p-0 pt-3 border-t border-border flex flex-col gap-2">
+        <Link
+          href="/user/profile"
+          className="flex min-h-10 items-center gap-2.5 rounded-lg border border-border bg-card px-3 text-[13.5px] font-medium text-foreground hover:bg-surface-2 transition"
+        >
+          <User className="size-4 text-primary shrink-0" />
+          <span>Hồ sơ cá nhân</span>
+        </Link>
         <div className="px-2 flex items-center justify-center">
           <LocaleSwitch className="w-full justify-between px-2" />
         </div>

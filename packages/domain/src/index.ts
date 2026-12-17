@@ -107,3 +107,19 @@ export {
   validateDoctorApprovalInput,
   validateShopApprovalInput,
 } from "./approval";
+export type {
+  Clinic,
+  ClinicalAiAdviceContract,
+  DermatologySpecialtyId,
+  IdentityVerification,
+  PublicSpecialistProfile,
+  Region,
+  SpecialistDirectoryQuery,
+} from "./clinics";
+export {
+  DEFAULT_SEED_CLINICS,
+  DERMATOLOGY_SPECIALTIES,
+  filterPublicSpecialists,
+  maskCccd,
+  sanitizeIdentityVerification,
+} from "./clinics";

@@ -79,6 +79,10 @@ export async function GET() {
       full_name?: string;
       name?: string;
       phone_number?: string;
+      date_of_birth?: string;
+      gender?: string;
+      skin_type?: string;
+      allergies?: string;
       shop_name?: string;
       license?: string;
       category?: string;
@@ -130,6 +134,12 @@ export async function GET() {
           (isSpecialist ? "Chưa cập nhật" : isShop ? "Chủ Gian Hàng" : email.split("@")[0]),
         role,
         status,
+        phone: professionalField(meta.phone_number, user.phone) ?? "",
+        dateOfBirth: professionalField(meta.date_of_birth) ?? "",
+        gender: professionalField(meta.gender) ?? "",
+        address: professionalField(meta.address) ?? "",
+        skinType: professionalField(meta.skin_type) ?? "",
+        allergies: professionalField(meta.allergies) ?? "",
         shopDetails,
         licenseId: professionalField(specialistRecord?.licenseId, meta.license_id),
         hospital: professionalField(specialistRecord?.hospital, meta.hospital),

@@ -6,7 +6,6 @@ import { getLocale, getTranslations } from "next-intl/server";
 import "@fontsource-variable/manrope";
 import "@fontsource-variable/noto-serif-display";
 import { ThemeProvider } from "next-themes";
-import { DemoFlowBar } from "@/components/demo-flow-bar";
 import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 
@@ -39,7 +38,6 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <NextIntlClientProvider>
             {children}
-            <DemoFlowBar />
           </NextIntlClientProvider>
           {/* Root, not AppShell: a toast fired before router.push survives the page change. Phone width clears the 72px tab bar. */}
           <Toaster offset={32} mobileOffset={{ bottom: 88 }} />

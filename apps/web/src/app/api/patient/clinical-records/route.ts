@@ -1,7 +1,7 @@
 import { updateStorageJsonList } from "@/lib/supabase/storage-json";
 import { canViewPhotoCase, type PhotoAccess } from "@/lib/clinical-photo";
 import { assignment, directory } from "@/lib/clinic-directory";
-import { ownImageUrl } from "@skinsense/domain";
+import { ownImageUrl, sanitizeIdentityVerification } from "@skinsense/domain";
 import { NextResponse } from "next/server";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { requireRoleActor } from "@/lib/session-auth";
@@ -96,10 +96,13 @@ export async function POST(request: Request) {
       symptoms,
       allergies,
       skinPhotoUrl,
+      skinPhotoPath,
       rednessIndex,
       spotsCount,
       affectedZones,
       assignedDoctorId,
+      clinicId,
+      specialty,
     } = body;
 
     if (!patientName?.trim() || !symptoms?.trim()) {
@@ -111,10 +114,28 @@ export async function POST(request: Request) {
 
     const supabase = getSupabaseAdmin();
 
+    const dir = await directory(supabase);
     const doctor = assignedDoctorId
-      ? (await directory(supabase)).specialists.find((d) => d.id === assignedDoctorId)
+      ? dir.specialists.find((d) => d.id === assignedDoctorId)
       : undefined;
-    if (!doctor) return NextResponse.json({ error: "Bác sĩ không còn khả dụng" }, { status: 400 });
+    const clinic =
+      !doctor && clinicId
+        ? dir.clinics.find((c) => c.clinicId === clinicId)
+        : undefined;
+    if (!doctor && !clinic) {
+      return NextResponse.json({ error: "Bác sĩ hoặc phòng khám tiếp nhận không khả dụng." }, { status: 400 });
+    }
+    const routingPayload = doctor
+      ? assignment(doctor)
+      : {
+          assignedDoctorId: "",
+          assignedDoctor: "",
+          clinicId: clinic!.clinicId,
+          clinicName: clinic!.clinicName,
+          regionId: clinic!.regionId,
+          regionName: clinic!.regionName,
+          specialty: typeof specialty === "string" ? specialty.trim() : "",
+        };
     return await updateStorageJsonList<ClinicalRecordEntry, Response>(
       "clinical_records/cases_registry.json",
       supabase,
@@ -127,6 +148,14 @@ export async function POST(request: Request) {
           actor.role === "customer" ? actor.userId : body.patientUserId || body.userId;
 
         const resolvedPatientEmail = actor.role === "customer" ? actor.email : patientEmail?.trim() || "";
+
+        const safeSkinPhotoPath =
+          typeof skinPhotoPath === "string" &&
+          resolvedPatientUserId &&
+          skinPhotoPath.startsWith(`${resolvedPatientUserId}/`) &&
+          !skinPhotoPath.includes("..")
+            ? skinPhotoPath
+            : undefined;
 
         const newCase = {
           id: newCaseId,
@@ -153,6 +182,7 @@ export async function POST(request: Request) {
           symptoms: symptoms.trim(),
           allergies: allergies?.trim() || "",
           skinPhotoUrl: ownImageUrl(skinPhotoUrl) ?? "",
+          ...(safeSkinPhotoPath ? { skinPhotoPath: safeSkinPhotoPath } : {}),
           aiAnalysis: {
             skinHealthScore: null,
             rednessIndex: rednessIndex ?? null,
@@ -160,9 +190,11 @@ export async function POST(request: Request) {
             comedoneSpots: null,
             affectedZones: Array.isArray(affectedZones) && affectedZones.length ? affectedZones : [],
           },
-          ...assignment(doctor),
+          ...routingPayload,
           identityVerification:
-            resolvedPatientUserId === actor.userId ? actor.identityVerification : undefined,
+            resolvedPatientUserId === actor.userId && actor.identityVerification
+              ? sanitizeIdentityVerification(actor.identityVerification)
+              : undefined,
           createdAt: new Date().toISOString(),
         };
 

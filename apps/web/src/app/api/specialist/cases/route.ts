@@ -94,11 +94,24 @@ export async function GET(request: Request) {
             c.assignedDoctorId === auth.actor.userId ||
             (region && c.regionId === region),
         )
-        .map(async (c) => ({
-          ...c,
-          ...(c.privateTestPhoto ? { skinPhotoUrl: await testPhotoUrl(supabase, c, auth.actor.userId) } : {}),
-          canManage: auth.actor.role === "admin" || c.assignedDoctorId === auth.actor.userId,
-        }))),
+        .map(async (c) => {
+          let resolvedPhotoUrl = typeof c.skinPhotoUrl === "string" ? c.skinPhotoUrl : "";
+          if (c.privateTestPhoto) {
+            resolvedPhotoUrl = await testPhotoUrl(supabase, c, auth.actor.userId);
+          } else if (typeof c.skinPhotoPath === "string" && c.skinPhotoPath && !c.skinPhotoPath.includes("..")) {
+            try {
+              const { data: signed } = await supabase.storage
+                .from("photos")
+                .createSignedUrl(c.skinPhotoPath, 3600);
+              if (signed?.signedUrl) resolvedPhotoUrl = signed.signedUrl;
+            } catch {}
+          }
+          return {
+            ...c,
+            skinPhotoUrl: resolvedPhotoUrl,
+            canManage: auth.actor.role === "admin" || c.assignedDoctorId === auth.actor.userId,
+          };
+        })),
     }, { headers: { "Cache-Control": "private, no-store" } });
   } catch (err) {
     return NextResponse.json(
@@ -115,7 +128,7 @@ export async function POST(request: Request) {
 
   try {
     const body = await request.json();
-    const { userId, caseId, routineTitle, revisitDate, doctorNotes, products } = body;
+    const { userId, caseId, routineTitle, revisitDate, doctorNotes, draftDoctorNotes, confirmedByDoctor, products } = body;
 
     if (!Array.isArray(products) || products.length === 0) {
       return NextResponse.json(
@@ -185,6 +198,10 @@ export async function POST(request: Request) {
       startDate,
       revisitDate,
       doctorNotes: typeof doctorNotes === "string" ? doctorNotes.trim() : "",
+      ...(typeof draftDoctorNotes === "string" && draftDoctorNotes.trim()
+        ? { draftDoctorNotes: draftDoctorNotes.trim() }
+        : {}),
+      confirmedByDoctor: confirmedByDoctor !== false,
       prescribedBy,
       prescribedAt: new Date().toISOString(),
       products: (products as PrescribedProductPayload[]).map((p, idx: number) => ({

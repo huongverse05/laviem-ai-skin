@@ -40,19 +40,27 @@ export type Still = {
 let engine: Promise<Engine> | undefined;
 
 export function loadEngine(): Promise<Engine> {
-  return (engine ??= createEngine());
+  if (!engine) {
+    engine = createEngine().catch((err) => {
+      engine = undefined;
+      throw err;
+    });
+  }
+  return engine;
 }
 
-async function createEngine(): Promise<Engine> {
-  const vision = await FilesetResolver.forVisionTasks(WASM_URL);
+async function createEngineWithDelegate(
+  vision: Awaited<ReturnType<typeof FilesetResolver.forVisionTasks>>,
+  delegate: "GPU" | "CPU",
+): Promise<Engine> {
   const [landmarker, segmenter] = await Promise.all([
     FaceLandmarker.createFromOptions(vision, {
-      baseOptions: { modelAssetPath: FACE_MODEL_URL, delegate: "GPU" },
+      baseOptions: { modelAssetPath: FACE_MODEL_URL, delegate },
       runningMode: "VIDEO",
       numFaces: 1,
     }),
     ImageSegmenter.createFromOptions(vision, {
-      baseOptions: { modelAssetPath: SEGMENTER_MODEL_URL, delegate: "GPU" },
+      baseOptions: { modelAssetPath: SEGMENTER_MODEL_URL, delegate },
       runningMode: "IMAGE",
       outputCategoryMask: true,
       outputConfidenceMasks: false,
@@ -61,11 +69,30 @@ async function createEngine(): Promise<Engine> {
   return { landmarker, segmenter };
 }
 
+async function createEngine(): Promise<Engine> {
+  const vision = await FilesetResolver.forVisionTasks(WASM_URL);
+  try {
+    return await createEngineWithDelegate(vision, "GPU");
+  } catch {
+    // Windows laptops / browsers without WebGL2 GPU delegate fall back cleanly to CPU.
+    return await createEngineWithDelegate(vision, "CPU");
+  }
+}
+
 export async function startCamera(video: HTMLVideoElement): Promise<MediaStream> {
-  const stream = await navigator.mediaDevices.getUserMedia({
-    audio: false,
-    video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 960 } },
-  });
+  if (!navigator.mediaDevices?.getUserMedia) {
+    throw new Error("Camera API unavailable (use https:// or http://localhost:3000)");
+  }
+  let stream: MediaStream;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({
+      audio: false,
+      video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 960 } },
+    });
+  } catch (err) {
+    if (err instanceof DOMException && err.name === "NotAllowedError") throw err;
+    stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: true });
+  }
   video.srcObject = stream;
   await video.play();
   return stream;
@@ -179,6 +206,44 @@ export async function captureStill(engine: Engine, video: HTMLVideoElement, stre
     sharpness: sharpness(rgba, width, height, boundingBox(landmarks)),
   });
   return { image, previewUrl, brightness, awbLocked, readings, issues };
+}
+
+/**
+ * Analyses a user-uploaded portrait photo file using the exact same MediaPipe
+ * landmark + skin segmentation + 5-zone redness pipeline as live camera capture.
+ */
+export async function analyseImageFile(engine: Engine, file: File): Promise<Still> {
+  const objectUrl = URL.createObjectURL(file);
+  try {
+    const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+      const el = new Image();
+      el.onload = () => resolve(el);
+      el.onerror = () => reject(new Error("Không đọc được file ảnh."));
+      el.src = objectUrl;
+    });
+    const full = draw(img, img.naturalWidth, img.naturalHeight);
+    const scale = Math.min(1, ANALYSIS_MAX_SIDE / Math.max(full.width, full.height));
+    const analysis = scale < 1 ? draw(full, Math.round(full.width * scale), Math.round(full.height * scale)) : full;
+    const { width, height } = analysis;
+    const rgba = pixels(analysis);
+    const landmarks = detect(engine, analysis, performance.now());
+    const image = await toJpegUnder(full, MAX_UPLOAD_BYTES);
+    const previewUrl = URL.createObjectURL(image);
+    if (!landmarks) {
+      return { image, previewUrl, brightness: meanLuma(rgba), awbLocked: false, readings: null, issues: ["noFace"] };
+    }
+    const skinMask = segmentFaceSkin(engine, analysis);
+    const readings = readZones(partitionSkinPixels({ width, height, landmarks, skinMask }, rgba));
+    const brightness = meanLuma(rgba, skinMask);
+    const issues = captureIssues({
+      brightness,
+      framing: faceFraming(landmarks),
+      sharpness: sharpness(rgba, width, height, boundingBox(landmarks)),
+    });
+    return { image, previewUrl, brightness, awbLocked: false, readings, issues };
+  } finally {
+    URL.revokeObjectURL(objectUrl);
+  }
 }
 
 // Landmarks of a stored photo (mark-spots): the raw, unmirrored JPEG is analysed
