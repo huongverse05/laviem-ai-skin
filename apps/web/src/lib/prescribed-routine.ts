@@ -99,7 +99,7 @@ export function prescribedRoutineFromCases(
     };
   });
 
-  const doctorName = routine.prescribedBy?.trim() || "Bác sĩ chuyên khoa";
+  const doctorName = routine.prescribedBy?.trim() || "Chưa cập nhật";
   return {
     patientName: latest.patientName || "",
     diagnosisShort: routine.routineTitle || "Phác đồ điều trị",
@@ -111,7 +111,7 @@ export function prescribedRoutineFromCases(
     prescribedDate: formatDate(routine.prescribedAt ?? routine.startDate),
     revisitDate: formatDate(routine.revisitDate),
     doctorInstructions: routine.doctorNotes ? [routine.doctorNotes] : [],
-    doctor: { name: doctorName, title: "Bác sĩ Da liễu", avatar: "", hospital: "", licenseNumber: "" },
+    doctor: { name: doctorName, title: "", avatar: "", hospital: "", licenseNumber: "" },
     products,
   };
 }

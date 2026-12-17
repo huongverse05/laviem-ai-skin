@@ -81,6 +81,7 @@ describe("AuthModal", () => {
   it("lets a signed-in Google user submit a doctor application without entering a password", async () => {
     global.fetch = vi.fn().mockImplementation(async (input: string | URL | Request) => {
       const url = String(input);
+      if(url==="/api/specialists/public")return {ok:true,json:async()=>({specialists:[],clinics:[{regionId:"r",regionName:"Huế",clinicId:"c",clinicName:"An Tâm"}]})} as Response;
       if (url.startsWith("/api/auth/me")) {
         return {
           ok: true,
@@ -101,13 +102,16 @@ describe("AuthModal", () => {
     fireEvent.click(screen.getByRole("button", { name: "Nộp hồ sơ BS" }));
 
     await waitFor(() => {
-      expect(screen.getByPlaceholderText("bacsi.tuan@gmail.com")).toHaveValue("signedin.doc@gmail.com");
+      expect(screen.getByPlaceholderText("Email liên hệ của bác sĩ")).toHaveValue("signedin.doc@gmail.com");
     });
     expect(screen.queryByPlaceholderText("••••••••")).not.toBeInTheDocument();
 
-    fireEvent.change(screen.getByPlaceholderText("CCHN-008812/BYT"), { target: { value: "CCHN-123456" } });
-    fireEvent.change(screen.getByPlaceholderText("Bệnh viện Da Liễu Trung Ương"), { target: { value: "BV Da Liễu" } });
-    fireEvent.change(screen.getByPlaceholderText("0918 222 333"), { target: { value: "0912345678" } });
+    fireEvent.change(screen.getByPlaceholderText("Nhập số CCHN"), { target: { value: "CCHN-123456" } });
+    fireEvent.change(screen.getByPlaceholderText("Tên cơ sở công tác"), { target: { value: "BV Da Liễu" } });
+    fireEvent.change(screen.getByPlaceholderText("Số điện thoại của bác sĩ"), { target: { value: "0912345678" } });
+    fireEvent.change(await screen.findByLabelText("Khu vực"),{target:{value:"r"}});
+    fireEvent.change(screen.getByLabelText("Phòng khám"),{target:{value:"c"}});
+    fireEvent.change(screen.getByLabelText("Chuyên ngành da liễu"),{target:{value:"Mụn trứng cá"}});
     fireEvent.click(screen.getByRole("button", { name: "Gửi yêu cầu duyệt Bác sĩ" }));
 
     await waitFor(() => {
@@ -123,6 +127,7 @@ describe("AuthModal", () => {
   it("offers 1-click Google login back to doctor application when 409 existing email happens while signed out", async () => {
     global.fetch = vi.fn().mockImplementation(async (input: string | URL | Request) => {
       const url = String(input);
+      if(url==="/api/specialists/public")return {ok:true,json:async()=>({specialists:[],clinics:[{regionId:"r",regionName:"Huế",clinicId:"c",clinicName:"An Tâm"}]})} as Response;
       if (url.startsWith("/api/auth/me")) {
         return { ok: true, status: 200, json: async () => ({ authenticated: false, role: "guest" }) } as Response;
       }
@@ -139,12 +144,15 @@ describe("AuthModal", () => {
     render(<AuthModal defaultTab="doctor-approval" triggerLabel="Nộp hồ sơ BS" />);
     fireEvent.click(screen.getByRole("button", { name: "Nộp hồ sơ BS" }));
 
-    fireEvent.change(screen.getByPlaceholderText("ThS. BS Trần Quốc Tuấn"), { target: { value: "BS. Hà" } });
-    fireEvent.change(screen.getByPlaceholderText("CCHN-008812/BYT"), { target: { value: "CCHN-123" } });
-    fireEvent.change(screen.getByPlaceholderText("Bệnh viện Da Liễu Trung Ương"), { target: { value: "BV Bạch Mai" } });
-    fireEvent.change(screen.getByPlaceholderText("bacsi.tuan@gmail.com"), { target: { value: "existing@gmail.com" } });
-    fireEvent.change(screen.getByPlaceholderText("0918 222 333"), { target: { value: "0912345678" } });
+    fireEvent.change(screen.getByPlaceholderText("Họ và tên bác sĩ"), { target: { value: "BS. Hà" } });
+    fireEvent.change(screen.getByPlaceholderText("Nhập số CCHN"), { target: { value: "CCHN-123" } });
+    fireEvent.change(screen.getByPlaceholderText("Tên cơ sở công tác"), { target: { value: "BV Bạch Mai" } });
+    fireEvent.change(screen.getByPlaceholderText("Email liên hệ của bác sĩ"), { target: { value: "existing@gmail.com" } });
+    fireEvent.change(screen.getByPlaceholderText("Số điện thoại của bác sĩ"), { target: { value: "0912345678" } });
     fireEvent.change(screen.getByPlaceholderText("••••••••"), { target: { value: "Password123!" } });
+    fireEvent.change(await screen.findByLabelText("Khu vực"),{target:{value:"r"}});
+    fireEvent.change(screen.getByLabelText("Phòng khám"),{target:{value:"c"}});
+    fireEvent.change(screen.getByLabelText("Chuyên ngành da liễu"),{target:{value:"Mụn trứng cá"}});
     fireEvent.click(screen.getByRole("button", { name: "Gửi yêu cầu duyệt Bác sĩ" }));
 
     expect(await screen.findByRole("alert")).toHaveTextContent(/Email đã được đăng ký/);

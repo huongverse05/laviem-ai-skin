@@ -21,7 +21,7 @@ const MOCK_USERS = [
     createdAt: "2026-11-10",
     submittedAt: "2026-11-19T07:30:00Z",
     specialistDetails: {
-      licenseId: "CCHN-008812/BYT",
+      regionName:"Hà Nội",clinicName:"An Tâm",licenseId: "CCHN-008812/BYT",
       hospital: "Bệnh viện Da Liễu Trung Ương",
       specialty: "Da liễu & Điều trị mụn",
     },
@@ -87,6 +87,7 @@ describe("Admin Dashboard Doctor Approval Visibility", () => {
 
     const specialistRows = screen.getAllByRole("row").slice(1);
     expect(specialistRows[0]).toHaveTextContent("bs.tuan@gmail.com");
+    expect(specialistRows[0]).toHaveTextContent("Hà Nội · An Tâm");
     expect(within(specialistRows[0]).getByRole("button", { name: /Phê duyệt/i })).toBeInTheDocument();
   });
 });

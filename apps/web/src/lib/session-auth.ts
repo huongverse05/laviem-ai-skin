@@ -14,6 +14,7 @@ export interface AuthenticatedActor {
   role: ActorRole;
   shopName?: string;
   shopId?: string;
+  identityVerification?:{verified:true;last4?:string};
 }
 
 /**
@@ -79,7 +80,10 @@ export async function getAuthenticatedActor(request?: Request): Promise<Authenti
       shopId = normalizeShopId(rawShopId);
     }
 
+    const identity=appMeta.identityVerification as {verified?:boolean;last4?:string;cccdLast4?:string}|undefined;
+    const last4=String(identity?.last4??identity?.cccdLast4??"").slice(-4);
     return {
+      ...(identity?.verified===true?{identityVerification:{verified:true as const,last4:/^\d{4}$/.test(last4)?last4:undefined}}:{}),
       userId: user.id,
       email,
       fullName,

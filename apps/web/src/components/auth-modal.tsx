@@ -1,5 +1,6 @@
 "use client";
 
+import {Directory,type Doctor} from "./doctor-directory";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
@@ -90,7 +91,8 @@ export function AuthModal({
   const [docPhone, setDocPhone] = useState("");
   const [docLicenseId, setDocLicenseId] = useState("");
   const [docHospital, setDocHospital] = useState("");
-  const [docSpecialty, setDocSpecialty] = useState("Da liễu & Điều trị mụn");
+  const [locationChoice,setLocationChoice]=useState<Doctor|null>(null);
+  const docSpecialty=locationChoice?.specialty??"";
   const [docPassword, setDocPassword] = useState("");
 
   // Shop Approval Form (Bảng đăng ký xin làm gian hàng)
@@ -104,6 +106,7 @@ export function AuthModal({
   const [shopPassword, setShopPassword] = useState("");
 
   function openWithTab(targetTab: AuthModalTab) {
+    setLocationChoice(null);
     setTab(targetTab);
     setError(null);
     setSuccess(null);
@@ -164,17 +167,6 @@ export function AuthModal({
       return;
     }
 
-    const isDirectDoctorEmail =
-      email === "bacsi.hoa@skinsense.vn" ||
-      email === "dr.ha@gmail.com" ||
-      email === "dr.lananh@skinsense.vn" ||
-      email === "thuydung.doctor@gmail.com" ||
-      email.includes("doctor") ||
-      email.includes("bacsi") ||
-      email.startsWith("dr.") ||
-      email.includes("dr_") ||
-      email.includes("dr-");
-
     setLoading(true);
     try {
       const supabase = createClient();
@@ -217,7 +209,7 @@ export function AuthModal({
         return;
       }
 
-      const isDoctor = role === "specialist" || isDirectDoctorEmail;
+      const isDoctor = role === "specialist";
 
       if (isDoctor) {
         setSuccess("Đăng nhập Bác sĩ thành công! Đang mở Cổng Bác sĩ Chuyên khoa...");
@@ -386,6 +378,7 @@ export function AuthModal({
       setError(validation.error || "Thông tin gửi duyệt không hợp lệ.");
       return;
     }
+    if(!locationChoice)return setError("Vui lòng chọn khu vực, phòng khám và chuyên ngành.");
 
     const payload = sanitizeDoctorApprovalInput({
       fullName: docName,
@@ -406,6 +399,8 @@ export function AuthModal({
         role: "specialist",
         phoneNumber: payload.phoneNumber,
         specialty: payload.specialty,
+        clinicId:locationChoice.clinicId,clinicName:locationChoice.clinicName,
+        regionId:locationChoice.regionId,regionName:locationChoice.regionName,
         licenseId: payload.licenseId,
         hospital: payload.hospital,
       },
@@ -488,7 +483,7 @@ export function AuthModal({
           make a fixed child position against the header instead of the screen, pushing the dialog (and
           its close button) off the top of the viewport. */}
       {isOpen && typeof document !== "undefined" && createPortal(
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm animate-in fade-in-0 duration-200">
+        <div className="clinical-ui fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm animate-in fade-in-0 duration-200">
           <div
             className="relative flex max-h-[92vh] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-2xl"
             role="dialog"
@@ -547,7 +542,7 @@ export function AuthModal({
               <button
                 type="button"
                 onClick={() => {
-                  setTab("doctor-approval");
+                  setLocationChoice(null);setTab("doctor-approval");
                   setError(null);
                   setSuccess(null);
                 }}
@@ -880,7 +875,7 @@ export function AuthModal({
                         required
                         value={docName}
                         onChange={(e) => setDocName(e.target.value)}
-                        placeholder="ThS. BS Trần Quốc Tuấn"
+                        placeholder="Họ và tên bác sĩ"
                         className="h-9.5 w-full rounded-lg border border-border bg-background pr-3 pl-9 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
                       />
                     </div>
@@ -898,7 +893,7 @@ export function AuthModal({
                           required
                           value={docLicenseId}
                           onChange={(e) => setDocLicenseId(e.target.value)}
-                          placeholder="CCHN-008812/BYT"
+                          placeholder="Nhập số CCHN"
                           className="h-9.5 w-full rounded-lg border border-border bg-background pr-3 pl-9 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
                         />
                       </div>
@@ -915,7 +910,7 @@ export function AuthModal({
                           required
                           value={docHospital}
                           onChange={(e) => setDocHospital(e.target.value)}
-                          placeholder="Bệnh viện Da Liễu Trung Ương"
+                          placeholder="Tên cơ sở công tác"
                           className="h-9.5 w-full rounded-lg border border-border bg-background pr-3 pl-9 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
                         />
                       </div>
@@ -926,13 +921,7 @@ export function AuthModal({
                     <label className="mb-1 block text-xs font-medium text-foreground">
                       Chuyên khoa điều trị
                     </label>
-                    <input
-                      type="text"
-                      value={docSpecialty}
-                      onChange={(e) => setDocSpecialty(e.target.value)}
-                      placeholder="Trị mụn viêm, Phục hồi tổn thương da, Thẩm mỹ nội khoa"
-                      className="h-9.5 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
-                    />
+                    <Directory registration onPick={setLocationChoice}/>
                   </div>
 
                   <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -947,7 +936,7 @@ export function AuthModal({
                           required
                           value={docEmail}
                           onChange={(e) => setDocEmail(e.target.value)}
-                          placeholder="bacsi.tuan@gmail.com"
+                          placeholder="Email liên hệ của bác sĩ"
                           className="h-9.5 w-full rounded-lg border border-border bg-background pr-3 pl-9 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
                         />
                       </div>
@@ -964,7 +953,7 @@ export function AuthModal({
                           required
                           value={docPhone}
                           onChange={(e) => setDocPhone(e.target.value)}
-                          placeholder="0918 222 333"
+                          placeholder="Số điện thoại của bác sĩ"
                           className="h-9.5 w-full rounded-lg border border-border bg-background pr-3 pl-9 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
                         />
                       </div>

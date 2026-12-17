@@ -32,7 +32,10 @@ describe("ExportClinicalRecordModal", () => {
       Promise.resolve({
         ok: true,
         json: async () =>
-          url === "/api/auth/me"
+          url === "/api/specialists/public"?{specialists:[
+            {id:"d",name:"BS An",regionId:"r",regionName:"Hà Nội",clinicId:"c",clinicName:"An Tâm",specialty:"Mụn",licenseId:"123"},
+            {id:"other",name:"BS Bình",regionId:"s",regionName:"Huế",clinicId:"b",clinicName:"Bình An",specialty:"Nám",licenseId:"456"}
+          ]}:url === "/api/auth/me"
             ? { authenticated: true, user: { id: "u1", fullName: "Nguyễn Văn Test", email: "test@example.com" } }
             : { ok: true, caseCode: "BA-2026-9999", message: "Đã lưu hồ sơ bệnh án thành công vào Supabase." },
       } as Response),
@@ -56,6 +59,15 @@ describe("ExportClinicalRecordModal", () => {
       target: { value: "Mụn viêm vùng cằm" },
     });
 
+    expect(screen.queryByText(/Nguyễn Mai Hoa/)).toBeNull();
+    expect(screen.queryByRole("radio")).toBeNull();
+    fireEvent.change(await screen.findByLabelText("Khu vực"),{target:{value:"r"}});
+    expect(screen.queryByText("Bình An")).toBeNull();
+    fireEvent.change(screen.getByLabelText("Phòng khám"),{target:{value:"c"}});
+    fireEvent.change(screen.getByLabelText("Chuyên ngành da liễu"),{target:{value:"Mụn"}});
+    const doctor=screen.getByRole("radio",{name:/BS An/});
+    expect(doctor).not.toBeChecked();
+    fireEvent.click(doctor);
     const submitBtn = screen.getByRole("button", {
       name: /Xuất & Gửi Bệnh Án Tới Bác Sĩ/i,
     });
@@ -65,7 +77,7 @@ describe("ExportClinicalRecordModal", () => {
       expect(global.fetch).toHaveBeenCalledWith(
         "/api/patient/clinical-records",
         expect.objectContaining({
-          method: "POST",
+          method: "POST",body:expect.stringContaining('"assignedDoctorId":"d"'),
           headers: { "Content-Type": "application/json" },
         }),
       );

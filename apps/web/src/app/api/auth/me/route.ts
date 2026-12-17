@@ -6,6 +6,13 @@ import { downloadStorageJson } from "@/lib/supabase/storage-json";
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
+function professionalField(...values: unknown[]): string | null {
+  for (const value of values) {
+    if (typeof value === "string" && value.trim()) return value.trim();
+  }
+  return null;
+}
+
 export async function GET() {
   try {
     const supabase = await createClient();
@@ -62,7 +69,7 @@ export async function GET() {
         downloadStorageJson<SpecialistRecord[]>("specialists/specialists_registry.json", adminClient).catch(() => null),
         downloadStorageJson<ShopRecord[]>("shops/shops_registry.json", adminClient).catch(() => null),
       ]);
-      if (Array.isArray(specialists)) specialistRecord = specialists.find((s) => s.email?.toLowerCase() === email) ?? null;
+      if (email && Array.isArray(specialists)) specialistRecord = specialists.find((s) => s.email?.toLowerCase() === email) ?? null;
       if (Array.isArray(shops)) shopRecord = shops.find((s) => s.email?.toLowerCase() === email) ?? null;
     }
 
@@ -120,13 +127,13 @@ export async function GET() {
           (isShop ? shopRecord?.shopName || meta.shop_name : undefined) ||
           meta.full_name ||
           meta.name ||
-          (isSpecialist ? "Bác sĩ Da liễu" : isShop ? "Chủ Gian Hàng" : email.split("@")[0]),
+          (isSpecialist ? "Chưa cập nhật" : isShop ? "Chủ Gian Hàng" : email.split("@")[0]),
         role,
         status,
         shopDetails,
-        licenseId: specialistRecord?.licenseId || meta.license_id || (isSpecialist ? "014289/BYT-CCHN" : undefined),
-        hospital: specialistRecord?.hospital || meta.hospital || (isSpecialist ? "Bệnh viện Da Liễu Trung Ương" : undefined),
-        specialty: specialistRecord?.specialty || meta.specialty || (isSpecialist ? "Chuyên khoa Da liễu & Thẩm mỹ Da" : undefined),
+        licenseId: professionalField(specialistRecord?.licenseId, meta.license_id),
+        hospital: professionalField(specialistRecord?.hospital, meta.hospital),
+        specialty: professionalField(specialistRecord?.specialty, meta.specialty),
       },
     });
   } catch (err) {

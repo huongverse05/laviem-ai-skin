@@ -1,5 +1,8 @@
 "use client";
 
+import { supabaseEnv } from "@/lib/env";
+
+import {ClinicManager} from "@/components/clinic-manager";
 import { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
 import {
@@ -68,9 +71,11 @@ export interface SystemUser {
     address: string;
   };
   specialistDetails?: {
-    hospital: string;
-    licenseId: string;
-    specialty: string;
+    hospital: string | null;
+    licenseId: string | null;
+    clinicName?:string;
+    regionName?:string;
+    specialty: string | null;
   };
 }
 
@@ -238,7 +243,7 @@ export default function AdminDashboardPage() {
         const matchEmail = u.email.toLowerCase().includes(q);
         const matchPhone = u.phone.includes(q);
         const matchShop = u.shopDetails?.shopName.toLowerCase().includes(q);
-        const matchCchn = u.specialistDetails?.licenseId.toLowerCase().includes(q);
+        const matchCchn = u.specialistDetails?.licenseId?.toLowerCase().includes(q);
         return matchName || matchEmail || matchPhone || matchShop || matchCchn;
       }
       return true;
@@ -262,8 +267,8 @@ export default function AdminDashboardPage() {
         return (
           u.name.toLowerCase().includes(q) ||
           u.email.toLowerCase().includes(q) ||
-          (u.specialistDetails?.licenseId.toLowerCase().includes(q) ?? false) ||
-          (u.specialistDetails?.hospital.toLowerCase().includes(q) ?? false)
+          (u.specialistDetails?.licenseId?.toLowerCase().includes(q) ?? false) ||
+          (u.specialistDetails?.hospital?.toLowerCase().includes(q) ?? false)
         );
       }
       return true;
@@ -597,7 +602,7 @@ export default function AdminDashboardPage() {
   }
 
   return (
-    <div className="min-h-screen bg-background text-foreground flex flex-col font-sans">
+    <div className="clinical-ui min-h-screen bg-background text-foreground flex flex-col font-sans">
       {/* Top Header - Rộng 1440px cân đối */}
       <header className="sticky top-0 z-40 border-b border-border bg-card/90 backdrop-blur-md px-4 sm:px-8 py-3.5 flex items-center justify-between">
         <div className="max-w-[1440px] w-full mx-auto flex items-center justify-between">
@@ -1005,8 +1010,8 @@ export default function AdminDashboardPage() {
                                 {user.specialistDetails && (
                                   <span className="text-[11px] text-emerald-900 dark:text-emerald-300 font-medium mt-1 flex items-center gap-1.5">
                                     <Stethoscope className="size-3" />
-                                    {user.specialistDetails.licenseId || "Chờ đối soát CCHN"}
-                                    {user.specialistDetails.hospital ? ` · ${user.specialistDetails.hospital}` : ""}
+                                    {user.specialistDetails.licenseId || "Chưa cập nhật"}
+                                    {` · ${user.specialistDetails.hospital || "Chưa cập nhật"}`}
                                   </span>
                                 )}
                               </div>
@@ -1250,9 +1255,11 @@ export default function AdminDashboardPage() {
               </div>
               <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
                 Khi Bác sĩ đăng ký, tài khoản mặc định ở trạng thái <strong>Chờ duyệt (Pending)</strong>. Sau khi Super Admin Trần Thị Ngọc Hà kiểm tra số CCHN trên Cổng thông tin Bộ Y tế và bấm <strong>&quot;Phê duyệt&quot;</strong>, Bác sĩ mới có thể truy cập cổng <code>/specialist</code> để kê phác đồ da và tư vấn bệnh nhân.
+
               </p>
             </div>
 
+            <ClinicManager users={users.filter(u=>u.role==="specialist")} refresh={refreshUsersQuietly}/>
             {/* Specialists Table */}
             <div className="rounded-2xl border border-border bg-card overflow-hidden shadow-xs">
               <div className="overflow-x-auto">
@@ -1261,7 +1268,7 @@ export default function AdminDashboardPage() {
                     <tr>
                       <th className="py-4 px-6 min-w-[220px] whitespace-nowrap">Bác sĩ Chuyên khoa</th>
                       <th className="py-4 px-6 min-w-[180px] whitespace-nowrap">Chứng chỉ CCHN</th>
-                      <th className="py-4 px-6 min-w-[220px] whitespace-nowrap">Bệnh viện / Đơn vị</th>
+                      <th className="py-4 px-6 min-w-[220px] whitespace-nowrap">Bệnh viện · Khu vực · Phòng khám</th>
                       <th className="py-4 px-6 min-w-[180px] whitespace-nowrap">Chuyên khoa</th>
                       <th className="py-4 px-6 min-w-[140px] whitespace-nowrap">Trạng thái</th>
                       <th className="py-4 px-6 min-w-[200px] text-right whitespace-nowrap">Thao tác Admin</th>
@@ -1297,13 +1304,14 @@ export default function AdminDashboardPage() {
                             </div>
                           </td>
                           <td className="py-4.5 px-6 font-mono text-xs font-semibold text-primary">
-                            {doc.specialistDetails?.licenseId || "CCHN-PENDING"}
+                            {doc.specialistDetails?.licenseId || "Chưa cập nhật"}
                           </td>
                           <td className="py-4.5 px-6 text-xs text-foreground font-medium">
-                            {doc.specialistDetails?.hospital || "Bệnh viện Da Liễu"}
+                            <div>{doc.specialistDetails?.hospital||"Chưa cập nhật"}</div>
+                            <div className="text-xs text-muted-foreground">{doc.specialistDetails?.regionName||"Chưa gán khu vực"} · {doc.specialistDetails?.clinicName||"Chưa gán phòng khám"}</div>
                           </td>
                           <td className="py-4.5 px-6 text-xs text-muted-foreground">
-                            {doc.specialistDetails?.specialty || "Da liễu tổng quát"}
+                            {doc.specialistDetails?.specialty||"Chưa cập nhật"}
                           </td>
                           <td className="py-4.5 px-6 whitespace-nowrap">
                             {doc.status === "active" && (
@@ -1427,7 +1435,7 @@ export default function AdminDashboardPage() {
                 <div className="flex items-center gap-2">
                   <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-border bg-card text-xs">
                     <Server className="size-3.5 text-emerald-700 dark:text-emerald-400" />
-                    <span>PostgreSQL: <strong>gzecjsqnehgrvkgnznec</strong></span>
+                    <span>Supabase · <strong>{supabaseEnv().url.replace(/^https?:\/\//, "").split("/")[0].replace(/\.supabase\.co$/, "")}</strong></span>
                   </div>
                 </div>
               </div>
@@ -2472,19 +2480,19 @@ export default function AdminDashboardPage() {
               <div className="flex justify-between py-1.5 border-b border-border">
                 <span className="text-muted-foreground">Số Chứng chỉ hành nghề (CCHN):</span>
                 <span className="font-mono font-bold text-primary text-sm">
-                  {inspectingSpecialist.specialistDetails?.licenseId || "CCHN-008812/BYT"}
+                    {inspectingSpecialist.specialistDetails?.licenseId||"Chưa cập nhật"}
                 </span>
               </div>
               <div className="flex justify-between py-1.5 border-b border-border">
                 <span className="text-muted-foreground">Bệnh viện / Cơ sở y tế công tác:</span>
                 <span className="font-medium text-foreground">
-                  {inspectingSpecialist.specialistDetails?.hospital || "Bệnh viện Da Liễu Trung Ương"}
+                    {[inspectingSpecialist.specialistDetails?.hospital || "Chưa cập nhật",inspectingSpecialist.specialistDetails?.regionName,inspectingSpecialist.specialistDetails?.clinicName].filter(Boolean).join(" · ")||"—"}
                 </span>
               </div>
               <div className="flex justify-between py-1.5 border-b border-border">
                 <span className="text-muted-foreground">Chuyên khoa điều trị:</span>
                 <span className="font-medium text-foreground">
-                  {inspectingSpecialist.specialistDetails?.specialty || "Trị mụn viêm & Thẩm mỹ da"}
+                    {inspectingSpecialist.specialistDetails?.specialty||"Chưa cập nhật"}
                 </span>
               </div>
               <div className="flex justify-between py-1.5 border-b border-border">

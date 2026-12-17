@@ -82,26 +82,8 @@ const DEFAULT_ROLE_PROFILES: Record<string, RoleProfileDefault> = {
     },
   },
   specialist: {
-    id: "spec_01",
-    email: "maihoa.dermatology@skinsense.vn",
-    role: "specialist",
-    fullName: "BS. CKI Nguyễn Mai Hoa",
-    avatarUrl: "",
-    phone: "0905 123 456",
-    status: "approved",
-    createdAt: "2026-11-05T00:00:00Z",
-    specialist: {
-      id: "spec_01",
-      hospital: "Bệnh viện Da Liễu Trung Ương",
-      licenseNumber: "014289/BYT-CCHN",
-      specialty: "Chuyên khoa Da liễu & Thẩm mỹ Da",
-      experienceYears: 10,
-      bio: "Hơn 10 năm kinh nghiệm điều trị mụn trứng cá chuyên sâu, phục hồi hàng rào màng đáy da nhạy cảm và điều trị tăng sắc tố sau viêm.",
-      rating: 5.0,
-      reviewCount: 142,
-      casesCount: 890,
-      approvedBy: "Trần Thị Ngọc Hà (Super Admin)",
-    },
+    id: "", email: "", role: "specialist", fullName: "", avatarUrl: "", phone: "", status: "", createdAt: "",
+    specialist: { hospital: null, licenseNumber: null, specialty: null },
   },
   shop: {
     id: "shop_01",
@@ -214,7 +196,11 @@ export async function GET(req: Request) {
       });
     }
 
-    // 4. A Bearer-token actor without a cookie session: the sample for its role.
+    if (actor && activeRole === "specialist") {
+      return NextResponse.json({ ok: true, source: "account", user: {
+        ...DEFAULT_ROLE_PROFILES.specialist, id: actor.userId, email: actor.email, fullName: actor.fullName,
+      } });
+    }
     const fallback = DEFAULT_ROLE_PROFILES[activeRole] || DEFAULT_ROLE_PROFILES.customer;
     return NextResponse.json({ ok: true, user: fallback, source: "default" });
   } catch (err: unknown) {
@@ -314,11 +300,11 @@ export async function PUT(req: Request) {
             {
               id: specId,
               full_name: body.fullName,
-              license_number: body.specialist.licenseNumber || "014289/BYT-CCHN",
-              specialty: body.specialist.specialty || "Chuyên khoa Da liễu & Thẩm mỹ Da",
-              hospital: body.specialist.hospital || "Bệnh viện Da Liễu Trung Ương",
-              experience_years: Number(body.specialist.experienceYears || 5),
-              phone: body.phone || "0905 123 456",
+              license_number: body.specialist.licenseNumber?.trim() ?? "",
+              specialty: body.specialist.specialty?.trim() ?? "",
+              hospital: body.specialist.hospital?.trim() || null,
+              experience_years: Number(body.specialist.experienceYears ?? 0),
+              phone: body.phone || null,
               email: effectiveEmail,
               avatar_url: body.avatarUrl,
               bio: body.specialist.bio || "",

@@ -1,3 +1,6 @@
+import { updateStorageJsonList } from "@/lib/supabase/storage-json";
+import { canViewPhotoCase, type PhotoAccess } from "@/lib/clinical-photo";
+import { assignment, directory } from "@/lib/clinic-directory";
 import { ownImageUrl } from "@skinsense/domain";
 import { NextResponse } from "next/server";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
@@ -12,7 +15,10 @@ function getSupabaseAdmin() {
   return createClient(url, key, { auth: { autoRefreshToken: false, persistSession: false } });
 }
 
-async function downloadJsonFromStorage<T = unknown>(supabase: SupabaseClient, path: string): Promise<T | null> {
+async function downloadJsonFromStorage<T = unknown>(
+  supabase: SupabaseClient,
+  path: string,
+): Promise<T | null> {
   try {
     const { data: signData } = await supabase.storage.from("photos").createSignedUrl(path, 60);
     if (signData?.signedUrl) {
@@ -29,7 +35,7 @@ async function downloadJsonFromStorage<T = unknown>(supabase: SupabaseClient, pa
   return null;
 }
 
-interface ClinicalRecordEntry extends Record<string, unknown> {
+interface ClinicalRecordEntry extends Record<string, unknown>, PhotoAccess {
   id?: string;
   userId?: string;
   patientUserId?: string;
@@ -58,12 +64,13 @@ export async function GET(request: Request) {
             (c) =>
               c.patientUserId === actor.userId ||
               c.userId === actor.userId ||
-              (typeof c.patientEmail === "string" &&
-                c.patientEmail.trim().toLowerCase() === actor.email),
+              (typeof c.patientEmail === "string" && c.patientEmail.trim().toLowerCase() === actor.email),
           )
-        : allCases;
+        : actor.role === "admin"
+          ? allCases
+          : allCases.filter((c) => c.assignedDoctorId === actor.userId);
 
-    return NextResponse.json({ ok: true, cases });
+    return NextResponse.json({ ok: true, cases: cases.filter(c => canViewPhotoCase(c, actor.userId)) });
   } catch (err) {
     return NextResponse.json(
       { error: err instanceof Error ? err.message : "Lỗi tải hồ sơ bệnh án" },
@@ -92,10 +99,10 @@ export async function POST(request: Request) {
       rednessIndex,
       spotsCount,
       affectedZones,
-      doctorId,
+      assignedDoctorId,
     } = body;
 
-    if (!patientName || !symptoms) {
+    if (!patientName?.trim() || !symptoms?.trim()) {
       return NextResponse.json(
         { error: "Vui lòng nhập họ tên bệnh nhân và mô tả triệu chứng lâm sàng." },
         { status: 400 },
@@ -104,72 +111,73 @@ export async function POST(request: Request) {
 
     const supabase = getSupabaseAdmin();
 
-    // 1. Download existing cases registry from Supabase Storage with cache busting
-    const existingCases = (await downloadJsonFromStorage<Array<Record<string, unknown>>>(supabase, "clinical_records/cases_registry.json")) || [];
-
-    const newCaseId = `case_${Date.now()}`;
-    const caseIndex = existingCases.length + 1;
-    const caseCode = `BA-2026-${String(caseIndex).padStart(4, "0")}`;
-
-    const resolvedPatientUserId =
-      actor.role === "customer"
-        ? actor.userId
-        : body.patientUserId || body.userId || (patientEmail === "trandinhhai0936039127@gmail.com" ? "365d9ffb-0ee5-41d2-879c-37ef337fe262" : undefined);
-
-    const resolvedPatientEmail =
-      actor.role === "customer"
-        ? actor.email
-        : patientEmail?.trim() || "khachhang@gmail.com";
-
-    const newCase = {
-      id: newCaseId,
-      caseCode,
-      patientUserId: resolvedPatientUserId,
-      patientName: patientName.trim(),
-      patientEmail: resolvedPatientEmail,
-      patientAge: Number(patientAge) || 21,
-      patientGender: patientGender || "Nữ",
-      phone: phone?.trim() || "0905 123 456",
-      skinType: skinType || "Hỗn hợp thiên dầu",
-      fitzpatrickScale: "Loại III (Châu Á)",
-      submittedDate: new Date().toLocaleDateString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh" }),
-      severity: (Number(rednessIndex) > 55 ? "severe" : Number(rednessIndex) > 30 ? "moderate" : "mild"),
-      status: "pending_routine",
-      treatmentDay: "Ngày 1/14",
-      symptoms: symptoms.trim(),
-      allergies: allergies?.trim() || "Không ghi nhận tiền sử dị ứng mỹ phẩm",
-      skinPhotoUrl: ownImageUrl(skinPhotoUrl) ?? "",
-      aiAnalysis: {
-        skinHealthScore: Math.max(30, Math.min(95, 100 - (Number(rednessIndex) || 45))),
-        rednessIndex: Number(rednessIndex) || 45,
-        inflammatorySpots: Number(spotsCount) || 8,
-        comedoneSpots: Math.round((Number(spotsCount) || 8) * 1.5),
-        affectedZones: Array.isArray(affectedZones) && affectedZones.length ? affectedZones : ["Má trái", "Má phải", "Cằm"],
-      },
-      assignedDoctor: doctorId || "BS. CKI Nguyễn Mai Hoa",
-      createdAt: new Date().toISOString(),
-    };
-
-    const updatedCases = [newCase, ...existingCases];
-
-    // 2. Save back to Supabase Storage as Buffer
-    const { error: uploadErr } = await supabase.storage.from("photos").upload(
+    const doctor = assignedDoctorId
+      ? (await directory(supabase)).specialists.find((d) => d.id === assignedDoctorId)
+      : undefined;
+    if (!doctor) return NextResponse.json({ error: "Bác sĩ không còn khả dụng" }, { status: 400 });
+    return await updateStorageJsonList<ClinicalRecordEntry, Response>(
       "clinical_records/cases_registry.json",
-      Buffer.from(JSON.stringify(updatedCases, null, 2)),
-      { upsert: true, contentType: "application/json" },
+      supabase,
+      (existingCases) => {
+        const newCaseId = `case_${Date.now()}`;
+        const caseIndex = existingCases.length + 1;
+        const caseCode = `BA-2026-${String(caseIndex).padStart(4, "0")}`;
+
+        const resolvedPatientUserId =
+          actor.role === "customer" ? actor.userId : body.patientUserId || body.userId;
+
+        const resolvedPatientEmail = actor.role === "customer" ? actor.email : patientEmail?.trim() || "";
+
+        const newCase = {
+          id: newCaseId,
+          caseCode,
+          patientUserId: resolvedPatientUserId,
+          patientName: patientName.trim(),
+          patientEmail: resolvedPatientEmail,
+          patientAge: Number(patientAge) || null,
+          patientGender: patientGender || "",
+          phone: phone?.trim() || "",
+          skinType: skinType || "",
+          fitzpatrickScale: "",
+          submittedDate: new Date().toLocaleDateString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh" }),
+          severity:
+            rednessIndex == null
+              ? null
+              : Number(rednessIndex) > 55
+                ? "severe"
+                : Number(rednessIndex) > 30
+                  ? "moderate"
+                  : "mild",
+          status: "pending_routine",
+          treatmentDay: "",
+          symptoms: symptoms.trim(),
+          allergies: allergies?.trim() || "",
+          skinPhotoUrl: ownImageUrl(skinPhotoUrl) ?? "",
+          aiAnalysis: {
+            skinHealthScore: null,
+            rednessIndex: rednessIndex ?? null,
+            inflammatorySpots: spotsCount ?? null,
+            comedoneSpots: null,
+            affectedZones: Array.isArray(affectedZones) && affectedZones.length ? affectedZones : [],
+          },
+          ...assignment(doctor),
+          identityVerification:
+            resolvedPatientUserId === actor.userId ? actor.identityVerification : undefined,
+          createdAt: new Date().toISOString(),
+        };
+
+        return {
+          next: [newCase, ...existingCases],
+          result: NextResponse.json({
+            ok: true,
+            caseId: newCaseId,
+            caseCode,
+            message: `Đã xuất và gửi bệnh án ${caseCode} thành công tới Bác sĩ chuyên khoa!`,
+            caseData: newCase,
+          }),
+        };
+      },
     );
-
-    if (uploadErr) {
-      throw new Error(uploadErr.message);
-    }
-
-    return NextResponse.json({
-      ok: true,
-      caseId: newCaseId,
-      caseCode,
-      message: `Đã xuất và gửi bệnh án ${caseCode} thành công tới Bác sĩ chuyên khoa!`,
-      caseData: newCase,
-    });
   } catch (err) {
     return NextResponse.json(
       { error: err instanceof Error ? err.message : "Gửi bệnh án thất bại" },

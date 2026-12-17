@@ -1,5 +1,6 @@
 "use client";
 
+import { Directory, type Doctor } from "./doctor-directory";
 import { useState, useEffect } from "react";
 import {
   FileText,
@@ -27,12 +28,15 @@ export interface ExportClinicalRecordModalProps {
   onSuccess?: (caseCode: string) => void;
 }
 
-export function ExportClinicalRecordModal({
+export function ExportClinicalRecordModal(props: ExportClinicalRecordModalProps) {
+  return props.isOpen ? <ExportForm {...props} /> : null;
+}
+function ExportForm({
   isOpen,
   onClose,
   defaultSkinPhotoUrl,
-  defaultRednessIndex = 52,
-  defaultSpotsCount = 8,
+  defaultRednessIndex,
+  defaultSpotsCount,
   onSuccess,
 }: ExportClinicalRecordModalProps) {
   // The patient's own details, filled from their session below. These used to default to one real
@@ -41,13 +45,13 @@ export function ExportClinicalRecordModal({
   // copies prescriptions for that name to her accounts.
   const [patientName, setPatientName] = useState("");
   const [patientEmail, setPatientEmail] = useState("");
-  const [patientAge, setPatientAge] = useState(21);
-  const [patientGender, setPatientGender] = useState<"Nữ" | "Nam">("Nữ");
+  const [patientAge, setPatientAge] = useState("");
+  const [patientGender, setPatientGender] = useState("");
   const [phone, setPhone] = useState("");
-  const [skinType, setSkinType] = useState("Hỗn hợp thiên dầu");
+  const [skinType, setSkinType] = useState("");
   const [symptoms, setSymptoms] = useState("");
   const [allergies, setAllergies] = useState("");
-  const [selectedDoctor, setSelectedDoctor] = useState("BS. CKI Nguyễn Mai Hoa");
+  const [selectedDoctor, setSelectedDoctor] = useState<Doctor | null>(null);
 
   const [loading, setLoading] = useState(false);
   const [currentUser, setCurrentUser] = useState<{
@@ -62,12 +66,15 @@ export function ExportClinicalRecordModal({
 
   useEffect(() => {
     fetch("/api/auth/me")
-      .then((r) => r.json())
+      .then((r) => {
+        if (!r.ok) throw Error();
+        return r.json();
+      })
       .then((res) => {
         if (res.authenticated && res.user) {
           setCurrentUser(res.user);
-          if (res.user.fullName) setPatientName(res.user.fullName);
-          if (res.user.email) setPatientEmail(res.user.email);
+          if (res.user.fullName) setPatientName((prev) => prev || res.user.fullName);
+          if (res.user.email) setPatientEmail((prev) => prev || res.user.email);
         }
       })
       .catch(() => {});
@@ -86,6 +93,7 @@ export function ExportClinicalRecordModal({
       return;
     }
 
+    if (!selectedDoctor) return void toast.error("Vui lòng chọn bác sĩ tiếp nhận.");
     setLoading(true);
     try {
       const res = await fetch("/api/patient/clinical-records", {
@@ -95,7 +103,7 @@ export function ExportClinicalRecordModal({
           patientUserId: currentUser?.id,
           patientName: patientName.trim(),
           patientEmail: patientEmail.trim(),
-          patientAge,
+          patientAge: patientAge ? Number(patientAge) : null,
           patientGender,
           phone: phone.trim(),
           skinType,
@@ -104,8 +112,13 @@ export function ExportClinicalRecordModal({
           skinPhotoUrl: defaultSkinPhotoUrl ?? "",
           rednessIndex: defaultRednessIndex,
           spotsCount: defaultSpotsCount,
-          affectedZones: ["Má trái", "Má phải", "Cằm"],
-          doctorId: selectedDoctor,
+          assignedDoctorId: selectedDoctor.id,
+          assignedDoctor: selectedDoctor.name,
+          clinicId: selectedDoctor.clinicId,
+          clinicName: selectedDoctor.clinicName,
+          regionId: selectedDoctor.regionId,
+          regionName: selectedDoctor.regionName,
+          specialty: selectedDoctor.specialty,
         }),
       });
 
@@ -128,7 +141,7 @@ export function ExportClinicalRecordModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-in fade-in">
+    <div className="clinical-ui fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-in fade-in">
       <div className="relative w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-3xl border border-border bg-card shadow-2xl p-6 sm:p-8 text-foreground">
         {/* Close Button */}
         <button
@@ -148,12 +161,10 @@ export function ExportClinicalRecordModal({
               <span className="text-xs font-bold uppercase tracking-widest text-emerald-800 dark:text-emerald-400">
                 Đã Lưu Trữ Lên Supabase Cloud Thành Công
               </span>
-              <h2 className="font-display text-2xl font-bold">
-                Bệnh Án Y Khoa: {submittedCase.caseCode}
-              </h2>
+              <h2 className="font-display text-2xl font-bold">Bệnh Án Y Khoa: {submittedCase.caseCode}</h2>
               <p className="text-sm text-muted-foreground max-w-md mx-auto leading-relaxed">
                 Hồ sơ bệnh án và phân tích chỉ số viêm đỏ AI của bạn đã được chuyển trực tiếp tới{" "}
-                <strong className="text-foreground">{selectedDoctor}</strong>. Bác sĩ sẽ phản hồi và kê phác đồ Routine cho bạn.
+                <strong>{selectedDoctor?.name}</strong>.
               </p>
             </div>
 
@@ -168,7 +179,7 @@ export function ExportClinicalRecordModal({
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Bác sĩ tiếp nhận:</span>
-                <span className="font-semibold text-foreground">{selectedDoctor}</span>
+                <strong>{selectedDoctor?.name}</strong>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Trạng thái:</span>
@@ -200,7 +211,8 @@ export function ExportClinicalRecordModal({
                 Hồ Sơ Lâm Sàng & Phân Tích Da Y Khoa
               </h2>
               <p className="text-xs sm:text-[13px] text-muted-foreground leading-relaxed">
-                Thông số viêm đỏ AI và ảnh soi da sẽ được mã hóa và gửi tới Bác sĩ chuyên khoa tiếp nhận để phân tích triệu chứng và chỉ định phác đồ điều trị.
+                Thông số viêm đỏ AI và ảnh soi da sẽ được mã hóa và gửi tới Bác sĩ chuyên khoa tiếp nhận để
+                phân tích triệu chứng và chỉ định phác đồ điều trị.
               </p>
             </div>
 
@@ -220,17 +232,13 @@ export function ExportClinicalRecordModal({
                     <span>Chỉ Số AI Redness Index:</span>
                   </span>
                   <span className="font-mono font-bold text-amber-900 dark:text-amber-300 bg-amber-700/10 px-2 py-0.5 rounded-md">
-                    {defaultRednessIndex}% (Độ viêm {defaultRednessIndex > 50 ? "Trung bình - Nặng" : "Nhẹ"})
+                    {defaultRednessIndex == null ? "Chưa đo" : defaultRednessIndex + "%"}
                   </span>
                 </div>
-                <div className="grid grid-cols-2 gap-2 text-[11.5px]">
+                <div className="grid gap-2 text-[11.5px]">
                   <div className="bg-card/80 p-2 rounded-lg border border-border/60">
                     <span className="text-muted-foreground">Mụn viêm bọc: </span>
-                    <strong className="text-destructive font-mono">{defaultSpotsCount} nốt</strong>
-                  </div>
-                  <div className="bg-card/80 p-2 rounded-lg border border-border/60">
-                    <span className="text-muted-foreground">Vùng da ảnh hưởng: </span>
-                    <strong className="text-foreground">Má trái, Má phải, Cằm</strong>
+                    <strong>{defaultSpotsCount == null ? "Chưa đo" : defaultSpotsCount + " nốt"}</strong>
                   </div>
                 </div>
               </div>
@@ -267,7 +275,10 @@ export function ExportClinicalRecordModal({
                   <input
                     type="number"
                     value={patientAge}
-                    onChange={(e) => setPatientAge(Number(e.target.value))}
+                    min="1"
+                    max="130"
+                    placeholder="Tuổi"
+                    onChange={(e) => setPatientAge(e.target.value)}
                     className="w-20 px-3 py-2 rounded-xl border border-border bg-surface-2 text-foreground outline-none focus:border-primary"
                   />
                   <select
@@ -275,6 +286,7 @@ export function ExportClinicalRecordModal({
                     onChange={(e) => setPatientGender(e.target.value as "Nữ" | "Nam")}
                     className="flex-1 px-3 py-2 rounded-xl border border-border bg-surface-2 text-foreground outline-none focus:border-primary"
                   >
+                    <option value="">Giới tính</option>
                     <option value="Nữ">Nữ</option>
                     <option value="Nam">Nam</option>
                   </select>
@@ -285,6 +297,7 @@ export function ExportClinicalRecordModal({
                 <label className="font-semibold text-foreground/90">Loại da chỉ định</label>
                 <input
                   type="text"
+                  placeholder="Nhập loại da nếu biết"
                   value={skinType}
                   onChange={(e) => setSkinType(e.target.value)}
                   className="w-full px-3 py-2 rounded-xl border border-border bg-surface-2 text-foreground outline-none focus:border-primary"
@@ -298,21 +311,7 @@ export function ExportClinicalRecordModal({
                 <ShieldCheck className="size-3.5 text-primary" />
                 <span>Bác sĩ Chuyên khoa tiếp nhận bệnh án *</span>
               </label>
-              <select
-                value={selectedDoctor}
-                onChange={(e) => setSelectedDoctor(e.target.value)}
-                className="w-full px-3 py-2.5 rounded-xl border border-border bg-surface-2 text-foreground outline-none focus:border-primary font-medium"
-              >
-                <option value="BS. CKII Trần Minh Khang">
-                  BS. CKII Trần Minh Khang — BV Da Liễu TP. HCM (CCHN: CCHN-009988/BYT)
-                </option>
-                <option value="BS. CKI Nguyễn Mai Hoa">
-                  BS. CKI Nguyễn Mai Hoa — BV Da Liễu Trung Ương (CCHN: 014289/BYT-CCHN)
-                </option>
-                <option value="BS. Trần Thị Ngọc Hà">
-                  BS. Trần Thị Ngọc Hà — Cố vấn Y khoa LAVIEM (CCHN: 034189/BYT-CCHN)
-                </option>
-              </select>
+              <Directory onPick={setSelectedDoctor} />
             </div>
 
             {/* Clinical Symptoms */}

@@ -154,13 +154,13 @@ export async function GET(request: Request) {
 
     // 3. Find if this user has a personalized clinical prescription from specialist
     let prescribedRoutine: RoutineProtocolRecord | null = null;
-    let prescriberName = "BS. CKI Nguyễn Mai Hoa";
+    let prescriberName = "Chưa cập nhật";
 
     // Priority A: Check clinical records registry
     const registryCases = (await downloadJsonFromStorage<ClinicalCaseEntry[]>(supabaseAdmin, "clinical_records/cases_registry.json")) || [];
     
-    const userRole = meta.role || (userEmail === "hattn.23itb@vku.udn.vn" ? "admin" : "customer");
-    const isDoctor = userRole === "specialist" || userEmail.includes("doctor") || userEmail.includes("bacsi") || userEmail.includes("lananh");
+    const userRole = user.app_metadata?.role || meta.role || (userEmail === "hattn.23itb@vku.udn.vn" ? "admin" : "customer");
+    const isDoctor = userRole === "specialist";
     const isAdmin = userRole === "admin" || userEmail === "admin@skinsense.vn";
 
     // Phân quyền độc lập (của ai hiển thị cái đó, không mẫu, nếu chưa có thì để trống):
@@ -239,10 +239,10 @@ export async function GET(request: Request) {
           brand: p.brand || "Dược mỹ phẩm chỉ định",
           category: p.category || "Đặc trị phục hồi",
           imageUrl: ownImageUrl(p.imageUrl) ?? "",
-          activeIngredients: p.activeIngredients || "Hoạt chất chuẩn y khoa",
+          activeIngredients: p.activeIngredients || "Chưa cập nhật",
           stepTime: p.stepTime || timeOfDay,
-          dosage: p.dosage || "1 lượng vừa đủ",
-          usageGuide: p.usageGuide || "Thoa đều và vỗ nhẹ cho ngấm sâu.",
+          dosage: p.dosage || "Chưa cập nhật",
+          usageGuide: p.usageGuide || "Chưa cập nhật",
           isCompleted: Boolean(isCompleted),
         };
       });

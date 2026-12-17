@@ -150,7 +150,7 @@ export const DEFAULT_ROLE_ROUTINES: Record<string, RoleRoutine> = {
     title: "Phác Đồ Kê Đơn Chuyên Khoa: Kiểm Soát Mụn Bọc & Giảm Đỏ Cấp Tốc (21 Ngày)",
     description: "Chỉ định chuyên khoa y tế: Kháng sinh bôi ổ viêm vi khuẩn C.acnes, làm dịu ban đỏ sau tổn thương màng đáy.",
     targetUser: "Bệnh nhân lâm sàng: Trần Thị Ngọc Hà (Mã BA-2026-0001)",
-    allocatedBy: "BS. CKI Nguyễn Mai Hoa (CCHN-003419/BYT) & Super Admin duyệt",
+    allocatedBy: "Chưa cập nhật",
     treatmentDuration: "21 ngày (tái khám ngày thứ 14)",
     skinConcern: "Mụn mủ bọc sưng viêm, da mỏng đỏ sau khi dùng cushion có cồn",
     steps: [

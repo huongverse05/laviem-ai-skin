@@ -32,7 +32,7 @@ vi.mock("@supabase/supabase-js", () => {
               text: async () => JSON.stringify([
                 {
                   id: "case-01",
-                  patientUserId: "patient-01",
+                  assignedDoctorId:"spec-01",patientUserId: "patient-01",
                   caseCode: "BA-2026-0891",
                   patientName: "Trần Thị Ngọc Hà",
                   patientAge: 21,
@@ -154,7 +154,7 @@ describe("Specialist Cases API (/api/specialist/cases)", () => {
         caseId: "case-01",
         routineTitle: "Phác đồ phục hồi da test",
         doctorNotes: "Thoa kem đều đặn",
-        revisitDate: "2026-12-01",
+        startDate:"2026-11-01",revisitDate: "2026-12-01",
         products: [
           {
             id: "p1",
