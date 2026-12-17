@@ -33,7 +33,13 @@ export interface UserProfile {
   phone: string;
   status: "active";
   createdAt?: string;
-  customer?: { address: string; skinType: string; allergies: string };
+  customer?: {
+    dateOfBirth: string;
+    gender: string;
+    address: string;
+    skinType: string;
+    allergies: string;
+  };
   specialist?: {
     id?: string;
     hospital: string;
@@ -96,6 +102,8 @@ export function profileFromAuthUser(
     };
   } else {
     profile.customer = {
+      dateOfBirth: text(meta.date_of_birth),
+      gender: text(meta.gender),
       address: text(meta.address),
       skinType: text(meta.skin_type),
       allergies: text(meta.allergies),

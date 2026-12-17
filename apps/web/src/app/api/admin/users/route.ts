@@ -44,7 +44,7 @@ export async function GET(request: Request) {
       readStorageJsonList<RegistryEntry>(REGISTRY_PATHS.shop, supabaseAdmin).catch(() => []),
     ]);
 
-    const mapped = rawUsers.map((u) => {
+    const mapped = rawUsers.filter((u) => process.env.NODE_ENV !== "production" || !u.app_metadata?.seedTag).map((u) => {
       const meta = (u.user_metadata || {}) as Record<string, unknown>;
       const appMeta = (u.app_metadata || {}) as Record<string, unknown>;
       const shopDetails = (meta.shop_details as Record<string, unknown> | undefined) ?? {};
@@ -112,6 +112,8 @@ export async function GET(request: Request) {
         specialistDetails:
           role === "specialist"
             ? {
+                regionName:text(specEntry?.regionName),
+                clinicName:text(specEntry?.clinicName),
                 hospital: text(specEntry?.hospital) || text(meta.hospital),
                 licenseId: text(specEntry?.licenseId) || text(meta.license_id),
                 specialty: text(specEntry?.specialty) || text(meta.specialty),

@@ -1,5 +1,9 @@
 import { describe, expect, it, vi, beforeEach } from "vitest";
 
+vi.mock("@/lib/clinic-directory",async importOriginal=>({
+  ...await importOriginal<typeof import("@/lib/clinic-directory")>(),
+  directory:async()=>({specialists:[{id:"d",name:"BS An",clinicId:"c",regionId:"r",clinicName:"An Tâm",regionName:"Huế",specialty:"Mụn"}]})
+}));
 interface MockAuthUser {
   id: string;
   email: string;
@@ -83,7 +87,7 @@ describe("Patient Clinical Records API (/api/patient/clinical-records)", () => {
     expect(postRes.status).toBe(401);
   });
 
-  it("scopes GET to own records for customer and returns all for specialist", async () => {
+  it("scopes GET to own records for customer and excludes unassigned cases for specialist", async () => {
     const { GET } = await import("./route");
 
     const custRes = await GET(new Request("http://localhost:3000/api/patient/clinical-records"));
@@ -102,7 +106,7 @@ describe("Patient Clinical Records API (/api/patient/clinical-records)", () => {
     const specRes = await GET(new Request("http://localhost:3000/api/patient/clinical-records"));
     expect(specRes.status).toBe(200);
     const specJson = await specRes.json();
-    expect(specJson.cases).toHaveLength(2);
+    expect(specJson.cases).toHaveLength(0);
   });
 
   it("rejects POST when missing required patientName or symptoms", async () => {
@@ -125,7 +129,7 @@ describe("Patient Clinical Records API (/api/patient/clinical-records)", () => {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        patientUserId: "spoofed_other_user",
+        assignedDoctorId:"d",assignedDoctor:"spoofed",patientUserId: "spoofed_other_user",
         patientName: "Trần Thị Ngọc Hà",
         patientEmail: "hattn.23itb@vku.udn.vn",
         patientAge: 21,
@@ -143,7 +147,7 @@ describe("Patient Clinical Records API (/api/patient/clinical-records)", () => {
     const json = await res.json();
     expect(json.ok).toBe(true);
     expect(json.caseCode).toMatch(/^BA-2026-\d{4}$/);
-    expect(json.caseData).toBeDefined();
+    expect(json.caseData).toMatchObject({assignedDoctor:"BS An",regionId:"r",clinicId:"c"});
     expect(json.caseData.patientName).toBe("Trần Thị Ngọc Hà");
     expect(json.caseData.patientUserId).toBe("cust_01");
   });

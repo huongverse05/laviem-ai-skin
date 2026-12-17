@@ -109,9 +109,9 @@ export function UserPrescribedRoutine({ routine }: { routine: PrescribedRoutineD
           <div className="flex items-center gap-3.5">
             {ownImageUrl(routine.doctor.avatar) ? (
               <InitialsAvatar
-                name={routine.doctor.name}
+                name={routine.doctor.name || "Chưa cập nhật"}
                 src={routine.doctor.avatar}
-                label={routine.doctor.name}
+                label={routine.doctor.name || "Chưa cập nhật"}
                 className="size-14 rounded-2xl border-2 border-emerald-600 shadow-xs"
               />
             ) : (
@@ -125,13 +125,13 @@ export function UserPrescribedRoutine({ routine }: { routine: PrescribedRoutineD
                   <BadgeCheck className="size-3" />
                   <span>Bác Sĩ Phụ Trách</span>
                 </span>
-                <span className="text-xs text-muted-foreground font-mono">{routine.doctor.licenseNumber}</span>
+                <span className="text-xs text-muted-foreground font-mono">{routine.doctor.licenseNumber || "Chưa cập nhật"}</span>
               </div>
               <h3 className="font-serif text-lg font-bold text-foreground mt-0.5">
-                {routine.doctor.name}
+                {routine.doctor.name || "Chưa cập nhật"}
               </h3>
               <p className="text-xs text-muted-foreground">
-                {[routine.doctor.hospital, routine.doctor.title].filter(Boolean).join(" • ")}
+                {[routine.doctor.hospital, routine.doctor.title].map(value => value || "Chưa cập nhật").join(" • ")}
               </p>
             </div>
           </div>

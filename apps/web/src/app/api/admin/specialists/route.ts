@@ -23,6 +23,10 @@ interface SpecialistRegistryItem {
   specialty?: string;
   licenseId?: string;
   hospital?: string;
+  clinicId?: string;
+  clinicName?: string;
+  regionId?: string;
+  regionName?: string;
   submittedAt?: string;
   approvedAt?: string;
   approvedBy?: string;
@@ -71,6 +75,10 @@ export async function GET(request: Request) {
           specialty: entry?.specialty || meta.specialty || "",
           licenseId: entry?.licenseId || meta.license_id || "",
           hospital: entry?.hospital || meta.hospital || "",
+          clinicId: entry?.clinicId || meta.clinic_id || "",
+          clinicName: entry?.clinicName || meta.clinic_name || "",
+          regionId: entry?.regionId || meta.region_id || "",
+          regionName: entry?.regionName || meta.region_name || "",
           submittedAt: entry?.submittedAt || meta.submitted_at || u.created_at,
           createdAt: u.created_at,
           status,

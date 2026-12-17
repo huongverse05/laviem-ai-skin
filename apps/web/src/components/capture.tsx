@@ -94,6 +94,8 @@ export function Capture({ api = realApi }: { api?: CaptureApi }) {
   const [still, setStill] = useState<Still | null>(null);
   const [saveFailed, setSaveFailed] = useState(false);
   const [saved, setSaved] = useState<{ id: string; at: Date } | null>(null);
+  const [uploadError, setUploadError] = useState<string | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     liveRef.current = phase === "live";
@@ -141,11 +143,34 @@ export function Capture({ api = realApi }: { api?: CaptureApi }) {
     }
   }
 
+  async function handleUploadFile(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    setUploadError(null);
+    setPhase("analysing");
+    try {
+      const eng = engineRef.current ?? (await api.loadEngine());
+      engineRef.current = eng;
+      const result = await engineLib.analyseImageFile(eng, file);
+      setStill(result);
+      setPhase("review");
+    } catch {
+      setUploadError(
+        locale === "vi"
+          ? "Không thể phân tích ảnh vừa chọn. Vui lòng thử ảnh chân dung rõ mặt khác."
+          : "Could not analyse the selected photo. Please try another clear portrait.",
+      );
+      setPhase(streamRef.current ? "live" : "cameraError");
+    }
+  }
+
   function retake() {
     if (still) URL.revokeObjectURL(still.previewUrl);
     setStill(null);
     setSaveFailed(false);
-    setPhase("live");
+    setUploadError(null);
+    setPhase(streamRef.current ? "live" : "cameraError");
   }
 
   async function save() {
@@ -335,15 +360,32 @@ export function Capture({ api = realApi }: { api?: CaptureApi }) {
         <div className={`flex gap-14 ${phase === "saved" ? "items-start" : "items-center"}`}>
           {phase === "cameraError" ? (
             // Canvas WebCameraDenied: the card takes the viewfinder's place.
-            <div role="alert" className={`flex aspect-[4/3] min-w-0 max-w-[720px] flex-1 flex-col items-center justify-center gap-5 px-[120px] text-center ${CARD}`}>
+            <div role="alert" className={`flex aspect-[4/3] min-w-0 max-w-[720px] flex-1 flex-col items-center justify-center gap-5 px-8 sm:px-20 text-center ${CARD}`}>
               <span className="grid size-[72px] place-items-center rounded-4xl border border-foreground/30">
                 <Glyph name="cameraOff" size={30} />
               </span>
               <p className="text-[17px] leading-[1.55] font-light text-pretty">{t("cameraError")}</p>
-              <button type="button" onClick={() => { setPhase("loading"); retryCamera(); }} className={BTN_O}>
-                <Glyph name="refresh" size={18} />
-                {tc("retry")}
-              </button>
+              {uploadError && <p className="text-sm text-destructive">{uploadError}</p>}
+              <div className="flex flex-wrap items-center justify-center gap-3">
+                <button type="button" onClick={() => { setUploadError(null); setPhase("loading"); retryCamera(); }} className={BTN_O}>
+                  <Glyph name="refresh" size={18} />
+                  {tc("retry")}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  className={`${BTN_FILL} cursor-pointer`}
+                >
+                  {locale === "vi" ? "Tải ảnh khuôn mặt từ máy" : "Upload face photo"}
+                </button>
+              </div>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/*"
+                onChange={handleUploadFile}
+                className="hidden"
+              />
             </div>
           ) : (
             viewfinder

@@ -64,6 +64,6 @@ export function sanitizeDoctorApprovalInput(input: DoctorApprovalInput): DoctorA
     email: input.email.trim().toLowerCase(),
     password: input.password,
     phoneNumber: input.phoneNumber ? input.phoneNumber.trim().replace(/[\s.-]/g, "") : "",
-    specialty: input.specialty ? input.specialty.trim() : "Da liễu & Điều trị mụn",
+    specialty: input.specialty?.trim() ?? "",
   };
 }

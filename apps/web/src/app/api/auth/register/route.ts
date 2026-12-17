@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import {readClinics} from "@/lib/clinic-directory";
 import { createClient } from "@supabase/supabase-js";
 import { getAuthenticatedActor } from "@/lib/session-auth";
 import { authzClaims, SUPER_ADMIN_EMAIL } from "@/lib/actor-role";
@@ -17,6 +18,8 @@ export async function POST(request: Request) {
       doctorName,
       role = "customer",
       phoneNumber,
+      dateOfBirth,
+      gender,
       shopName,
       specialty,
       licenseId,
@@ -54,7 +57,32 @@ export async function POST(request: Request) {
     }
     const effectiveRole = role as "customer" | "shop" | "specialist";
 
+    if (effectiveRole === "customer") {
+      const cleanedPhone = typeof phoneNumber === "string" ? phoneNumber.trim().replace(/[\s.-]/g, "") : "";
+      if (!/^\+?[0-9]{9,12}$/.test(cleanedPhone)) {
+        return NextResponse.json(
+          { error: "Vui lòng nhập số điện thoại liên hệ hợp lệ (9–12 chữ số)." },
+          { status: 400 },
+        );
+      }
+      if (typeof dateOfBirth !== "string" || !dateOfBirth.trim()) {
+        return NextResponse.json({ error: "Vui lòng chọn ngày tháng năm sinh." }, { status: 400 });
+      }
+      if (typeof gender !== "string" || !gender.trim()) {
+        return NextResponse.json({ error: "Vui lòng chọn giới tính." }, { status: 400 });
+      }
+      if (typeof address !== "string" || address.trim().length < 5) {
+        return NextResponse.json(
+          { error: "Vui lòng nhập địa chỉ thực tế đầy đủ (số nhà, đường, phường/xã, quận/huyện, tỉnh/TP)." },
+          { status: 400 },
+        );
+      }
+    }
+
     // Specialists & Shops start as "pending" until an admin approves them.
+    const clinic=effectiveRole==="specialist" && body.clinicId
+      ? (await readClinics(supabaseAdmin)).find(c=>c.clinicId===body.clinicId) : undefined;
+    if(body.clinicId&&!clinic)return NextResponse.json({error:"Phòng khám không hợp lệ"},{status:400});
     const status = effectiveRole === "specialist" || effectiveRole === "shop" ? "pending" : "active";
 
     const effectiveFullName = (fullName || ownerName || doctorName || shopName || normalizedEmail.split("@")[0]).trim();
@@ -65,13 +93,15 @@ export async function POST(request: Request) {
       role: effectiveRole,
       status,
       phone_number: phoneNumber?.trim() || "",
+      date_of_birth: typeof dateOfBirth === "string" ? dateOfBirth.trim() : "",
+      gender: typeof gender === "string" ? gender.trim() : "",
       shop_name: shopName?.trim() || fullName?.trim() || "",
       license: license?.trim() || licenseId?.trim() || "",
       category: category?.trim() || specialty?.trim() || "",
       address: address?.trim() || hospital?.trim() || "",
-      specialty: specialty?.trim() || "Chuyên khoa Da liễu & Thẩm mỹ Da",
-      license_id: licenseId?.trim() || license?.trim() || "Đang chờ duyệt CCHN",
-      hospital: hospital?.trim() || address?.trim() || "Bệnh viện Da liễu",
+      specialty: specialty?.trim() || null,
+      license_id: licenseId?.trim() || null,
+      hospital: hospital?.trim() || null,
       shop_details: effectiveRole === "shop" ? {
         shopName: shopName?.trim() || fullName?.trim() || "Gian hàng mới",
         license: license?.trim() || licenseId?.trim() || "GPKD-Đang chờ duyệt",
@@ -106,6 +136,7 @@ export async function POST(request: Request) {
         );
       }
       const alreadyApproved = currentApp.role === effectiveRole && currentApp.status === "active";
+      if(alreadyApproved && effectiveRole==="specialist")return NextResponse.json({error:"Vui lòng liên hệ quản trị viên để đổi phòng khám."},{status:409});
       const { data: updated, error: updateErr } = await supabaseAdmin.auth.admin.updateUserById(existingUser.id, {
         user_metadata: {
           ...existingUser.user_metadata,
@@ -151,25 +182,22 @@ export async function POST(request: Request) {
 
     // 2. If specialist, also record in Supabase Storage specialists_registry.json
     if (effectiveRole === "specialist") {
-      try {
-        const specialistEntry = {
-          id: savedUser?.id || `spec_${Date.now()}`,
-          email: normalizedEmail,
-          name: userMetadata.full_name,
-          title: "Bác sĩ Chuyên khoa Da liễu",
-          licenseId: userMetadata.license_id,
-          hospital: userMetadata.hospital,
-          phone: userMetadata.phone_number,
-          specialty: userMetadata.specialty,
-          status: registryStatus,
-          avatarUrl: "",
-          submittedAt: userMetadata.submitted_at,
-        };
+      const specialistEntry = {
+        ...clinic,
+        id: savedUser?.id || `spec_${Date.now()}`,
+        email: normalizedEmail,
+        name: userMetadata.full_name,
+        title: "Bác sĩ Chuyên khoa Da liễu",
+        licenseId: userMetadata.license_id,
+        hospital: userMetadata.hospital,
+        phone: userMetadata.phone_number,
+        specialty: userMetadata.specialty,
+        status: registryStatus,
+        avatarUrl: "",
+        submittedAt: userMetadata.submitted_at,
+      };
 
-        await replaceRegistryEntry("specialists/specialists_registry.json", specialistEntry);
-      } catch (e: unknown) {
-        console.warn("Lỗi lưu specialists_registry:", e instanceof Error ? e.message : String(e));
-      }
+      await replaceRegistryEntry("specialists/specialists_registry.json", specialistEntry);
     }
 
     // 3. If shop, also record in Supabase Storage shops_registry.json

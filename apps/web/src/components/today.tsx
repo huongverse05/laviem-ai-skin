@@ -10,7 +10,8 @@ import { RoutineChecklist, type RoutineApi } from "@/components/routine-checklis
 import { Skeleton } from "@/components/ui/skeleton";
 import { FLAT_TOLERANCE, type loadTrends, type TrendData } from "@/lib/trends";
 import { ExportClinicalRecordModal } from "@/components/export-clinical-record-modal";
-import { Stethoscope } from "lucide-react";
+import { latestPhotoUrl } from "@/lib/photos";
+import { Stethoscope, User } from "lucide-react";
 
 // The route binds these: Supabase-backed when signed in, generated sample data in the demo.
 export type TodayApi = { loadTrends: typeof loadTrends; routine: RoutineApi };
@@ -48,10 +49,19 @@ function Frame({ photo, date, loading = false, children }: { photo: boolean; dat
     <div className="relative flex flex-1 flex-col motion-safe:animate-in fade-in">
       <Band photo={photo} />
       <div className="relative flex flex-1 flex-col gap-3 px-[18px] pt-16 pb-24 md:gap-4 md:px-16 md:pb-14" role={loading ? "status" : undefined}>
-        <header className="flex flex-col gap-0.5 px-1 pb-[18px] md:px-0 md:pb-6">
-          <span className="min-h-[17px] text-[11.5px] font-medium tracking-[0.14em] uppercase">{date}</span>
-          <h1 className="font-display text-[54px] leading-[60px] font-light">{t("title")}</h1>
-          {loading && <span className="pt-1.5 text-[13px] font-light text-muted-foreground">{tc("loading")}</span>}
+        <header className="flex items-start justify-between gap-4 px-1 pb-[18px] md:px-0 md:pb-6">
+          <div className="flex flex-col gap-0.5">
+            <span className="min-h-[17px] text-[11.5px] font-medium tracking-[0.14em] uppercase">{date}</span>
+            <h1 className="font-display text-[54px] leading-[60px] font-light">{t("title")}</h1>
+            {loading && <span className="pt-1.5 text-[13px] font-light text-muted-foreground">{tc("loading")}</span>}
+          </div>
+          <Link
+            href="/user/profile"
+            className="mt-2 inline-flex h-10 shrink-0 items-center gap-2 rounded-xl border border-border bg-card/85 px-3.5 text-xs font-semibold text-foreground shadow-2xs backdrop-blur-xs hover:bg-surface-2 transition"
+          >
+            <User className="size-4 text-primary shrink-0" />
+            <span>Hồ sơ cá nhân</span>
+          </Link>
         </header>
         {children}
       </div>
@@ -105,6 +115,7 @@ export function Today({ api }: { api: TodayApi }) {
   const [attempt, retry] = useReducer((n: number) => n + 1, 0);
   const [isExportModalOpen, setIsExportModalOpen] = useState(false);
   const [userRole, setUserRole] = useState<string | null>(null);
+  const [latestPhotoPreviewUrl, setLatestPhotoPreviewUrl] = useState<string | null>(null);
 
   useEffect(() => {
     fetch("/api/auth/me")
@@ -130,6 +141,19 @@ export function Today({ api }: { api: TodayApi }) {
       cancelled = true;
     };
   }, [api, today, attempt]);
+
+  useEffect(() => {
+    if (!isExportModalOpen) return;
+    let cancelled = false;
+    latestPhotoUrl()
+      .then((url) => {
+        if (!cancelled) setLatestPhotoPreviewUrl(url);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [isExportModalOpen]);
 
   const date = today && format.dateTime(new Date(today), { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
 
@@ -284,7 +308,19 @@ export function Today({ api }: { api: TodayApi }) {
       <ExportClinicalRecordModal
         isOpen={isExportModalOpen}
         onClose={() => setIsExportModalOpen(false)}
-        defaultSkinPhotoUrl={last?.storage_path.startsWith("http") ? last.storage_path : undefined}
+        defaultSkinPhotoUrl={
+          last?.storage_path.startsWith("http")
+            ? last.storage_path
+            : latestPhotoPreviewUrl ?? undefined
+        }
+        defaultSkinPhotoPath={
+          last && !last.storage_path.startsWith("http") ? last.storage_path : undefined
+        }
+        defaultRednessIndex={
+          latest.length > 0
+            ? Math.round(latest.reduce((sum, r) => sum + r.redness, 0) / latest.length)
+            : undefined
+        }
         defaultSpotsCount={last ? data.spots.filter((s) => s.photo_id === last.id).length : undefined}
       />
     </Frame>

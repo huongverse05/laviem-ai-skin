@@ -103,9 +103,9 @@ export async function GET(request: Request) {
                 ...meta,
                 role: "specialist",
                 status: specialistStatus,
-                full_name: specialistRecord?.name || meta.full_name || meta.name || "Bác sĩ Da liễu",
-                license_id: specialistRecord?.licenseId || meta.license_id || "014289/BYT-CCHN",
-                hospital: specialistRecord?.hospital || meta.hospital || "Bệnh viện Da Liễu Trung Ương",
+                full_name: specialistRecord?.name || meta.full_name || meta.name || null,
+                license_id: specialistRecord?.licenseId || meta.license_id || null,
+                hospital: specialistRecord?.hospital || meta.hospital || null,
               },
             });
           } catch {}

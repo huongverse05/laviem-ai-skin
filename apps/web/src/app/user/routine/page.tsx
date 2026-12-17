@@ -82,7 +82,7 @@ function usePrescribedRoutine(): RoutineState {
           submittedDate: c.submittedDate || "",
           status: c.status || "pending_routine",
           symptoms: c.symptoms || "",
-          assignedDoctor: c.assignedDoctor || "Bác sĩ chuyên khoa",
+          assignedDoctor: c.assignedDoctor || "Chưa cập nhật",
           skinHealthScore: c.aiAnalysis?.skinHealthScore,
           rednessIndex: c.aiAnalysis?.rednessIndex,
         }));

@@ -230,6 +230,8 @@ export function RoleProfileView({ role }: { role: RoleType }) {
 
   // Role Specific States
   // Customer
+  const [custDateOfBirth, setCustDateOfBirth] = useState("");
+  const [custGender, setCustGender] = useState("");
   const [custAddress, setCustAddress] = useState("");
   const [custSkinType, setCustSkinType] = useState("");
   const [custAllergies, setCustAllergies] = useState("");
@@ -268,6 +270,8 @@ export function RoleProfileView({ role }: { role: RoleType }) {
         setAvatarUrl(u.avatarUrl || "");
 
         if (role === "customer" && u.customer) {
+          setCustDateOfBirth(u.customer.dateOfBirth || "");
+          setCustGender(u.customer.gender || "");
           setCustAddress(u.customer.address || "");
           setCustSkinType(u.customer.skinType || "");
           setCustAllergies(u.customer.allergies || "");
@@ -769,6 +773,8 @@ export function RoleProfileView({ role }: { role: RoleType }) {
 
       if (role === "customer") {
         payload.customer = {
+          dateOfBirth: custDateOfBirth.trim(),
+          gender: custGender.trim(),
           address: custAddress.trim(),
           skinType: custSkinType.trim(),
           allergies: custAllergies.trim(),
@@ -1761,8 +1767,25 @@ export function RoleProfileView({ role }: { role: RoleType }) {
                         {/* Khách hàng */}
                         {role === "customer" && (
                           <div className="space-y-3">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                              <div className="rounded-xl border border-border bg-surface-2/40 p-3.5">
+                                <span className="text-[11px] font-semibold text-muted-foreground block">Ngày tháng năm sinh</span>
+                                <p className="text-sm font-bold text-foreground mt-1">
+                                  {custDateOfBirth
+                                    ? custDateOfBirth.split("-").reverse().join("/")
+                                    : "Chưa cập nhật"}
+                                </p>
+                              </div>
+                              <div className="rounded-xl border border-border bg-surface-2/40 p-3.5">
+                                <span className="text-[11px] font-semibold text-muted-foreground block">Giới tính</span>
+                                <p className="text-sm font-bold text-foreground mt-1">
+                                  {custGender || "Chưa cập nhật"}
+                                </p>
+                              </div>
+                            </div>
+
                             <div className="rounded-xl border border-border bg-surface-2/40 p-3.5">
-                              <span className="text-[11px] font-semibold text-muted-foreground block">Địa chỉ nhận hàng mặc định</span>
+                              <span className="text-[11px] font-semibold text-muted-foreground block">Địa chỉ thực tế / nhận hàng</span>
                               <p className="text-sm font-bold text-foreground mt-1 flex items-center gap-2">
                                 <MapPin className="size-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
                                 <span>{custAddress || "Chưa cập nhật"}</span>
@@ -1971,13 +1994,38 @@ export function RoleProfileView({ role }: { role: RoleType }) {
                         {/* Customer form */}
                         {role === "customer" && (
                           <div className="space-y-4">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                              <div className="space-y-1.5">
+                                <label className="text-xs font-semibold text-foreground">Ngày tháng năm sinh</label>
+                                <input
+                                  type="date"
+                                  value={custDateOfBirth}
+                                  onChange={(e) => setCustDateOfBirth(e.target.value)}
+                                  className="h-10 w-full rounded-xl border border-border bg-background px-3.5 text-sm text-foreground focus:border-primary focus:outline-none transition"
+                                />
+                              </div>
+                              <div className="space-y-1.5">
+                                <label className="text-xs font-semibold text-foreground">Giới tính</label>
+                                <select
+                                  aria-label="Giới tính"
+                                  value={custGender}
+                                  onChange={(e) => setCustGender(e.target.value)}
+                                  className="h-10 w-full rounded-xl border border-border bg-background px-3.5 text-sm text-foreground focus:border-primary focus:outline-none transition"
+                                >
+                                  <option value="">Chọn giới tính</option>
+                                  <option value="Nữ">Nữ</option>
+                                  <option value="Nam">Nam</option>
+                                  <option value="Khác">Khác</option>
+                                </select>
+                              </div>
+                            </div>
                             <div className="space-y-1.5">
-                              <label className="text-xs font-semibold text-foreground">Địa chỉ giao hàng mặc định</label>
+                              <label className="text-xs font-semibold text-foreground">Địa chỉ thực tế / nhận hàng</label>
                               <input
                                 type="text"
                                 value={custAddress}
                                 onChange={(e) => setCustAddress(e.target.value)}
-                                placeholder="Số nhà, đường, phường, quận..."
+                                placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/TP..."
                                 className="h-10 w-full rounded-xl border border-border bg-background px-3.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none transition"
                               />
                             </div>
