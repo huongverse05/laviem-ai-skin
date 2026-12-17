@@ -123,3 +123,5 @@ export {
   maskCccd,
   sanitizeIdentityVerification,
 } from "./clinics";
+export type { ParseCccdQrResult, ParsedCccdQr } from "./cccd-qr";
+export { maskCccdNumber, parseCccdQrPayload, toPublicIdentityVerification } from "./cccd-qr";

@@ -134,6 +134,7 @@ export async function GET() {
           (isSpecialist ? "Chưa cập nhật" : isShop ? "Chủ Gian Hàng" : email.split("@")[0]),
         role,
         status,
+        identityVerification: appMeta.identityVerification ?? undefined,
         phone: professionalField(meta.phone_number, user.phone) ?? "",
         dateOfBirth: professionalField(meta.date_of_birth) ?? "",
         gender: professionalField(meta.gender) ?? "",

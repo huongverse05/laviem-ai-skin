@@ -8,7 +8,6 @@ import { Image } from 'expo-image';
 import { useRouter, type Href } from 'expo-router';
 import {
   AlertTriangle,
-  Calendar,
   CheckCircle2,
   Eye,
   FileText,
@@ -48,11 +47,14 @@ import {
 import { Text } from '@/components/ui/text';
 import {
   fetchApprovedMarketplaceProducts,
+  fetchPublicSpecialistsRemote,
   loadSpecialistCasesRemote,
   prescribeSpecialistCaseRemote,
+  reassignSpecialistCaseRemote,
   updateSpecialistCaseStatusRemote,
   type ClinicalCaseRecordItem,
   type MarketplaceApiProduct,
+  type PublicSpecialistRemote,
   type RoutineProtocolProductPayload,
 } from '@/lib/api';
 import { setStaffTodayViewMode, signOut, useCurrentUser } from '@/lib/auth';
@@ -90,12 +92,6 @@ const DEFAULT_PRESET_ITEMS: RoutineProtocolProductPayload[] = [
   },
 ];
 
-function getDefaultRevisitDate(): string {
-  const d = new Date();
-  d.setDate(d.getDate() + 14);
-  return d.toISOString().split('T')[0];
-}
-
 export function SpecialistPortal({ embedded = false }: { embedded?: boolean }) {
   const router = useRouter();
   const { top, bottom } = useSafeAreaInsets();
@@ -116,12 +112,16 @@ export function SpecialistPortal({ embedded = false }: { embedded?: boolean }) {
 
   const [prescribeCase, setPrescribeCase] = useState<ClinicalCaseRecordItem | null>(null);
   const [routineTitle, setRoutineTitle] = useState('');
-  const [startDate] = useState(() => new Date().toISOString().split('T')[0]);
-  const [revisitDate, setRevisitDate] = useState(getDefaultRevisitDate);
+  const [startDate, setStartDate] = useState('');
+  const [revisitDate, setRevisitDate] = useState('');
   const [doctorNotes, setDoctorNotes] = useState('');
-  const [selectedProducts, setSelectedProducts] = useState<RoutineProtocolProductPayload[]>([
-    DEFAULT_PRESET_ITEMS[0],
-  ]);
+  const [selectedProducts, setSelectedProducts] = useState<RoutineProtocolProductPayload[]>([]);
+
+  // Reassign / transfer case modal state
+  const [reassignCase, setReassignCase] = useState<ClinicalCaseRecordItem | null>(null);
+  const [colleagues, setColleagues] = useState<PublicSpecialistRemote[]>([]);
+  const [selectedColleagueId, setSelectedColleagueId] = useState('');
+  const [reassignReason, setReassignReason] = useState('');
 
   // Custom product composer inside prescribe modal (matching Web)
   const [showCustomProductForm, setShowCustomProductForm] = useState(false);
@@ -129,8 +129,8 @@ export function SpecialistPortal({ embedded = false }: { embedded?: boolean }) {
   const [customBrand, setCustomBrand] = useState('');
   const [customActives, setCustomActives] = useState('');
   const [customTime, setCustomTime] = useState<'morning' | 'evening' | 'both'>('both');
-  const [customDosage, setCustomDosage] = useState('1 lượng bằng hạt đậu');
-  const [customGuide, setCustomGuide] = useState('Thoa sau bước làm sạch, vỗ nhẹ thẩm thấu.');
+  const [customDosage, setCustomDosage] = useState('');
+  const [customGuide, setCustomGuide] = useState('');
 
   const [saving, setSaving] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
@@ -229,46 +229,99 @@ export function SpecialistPortal({ embedded = false }: { embedded?: boolean }) {
       return;
     }
     setPrescribeCase(target);
-    setRoutineTitle(
-      target.currentRoutine?.routineTitle ||
-        `Phác đồ điều trị cho ${target.patientName} (${target.caseCode})`,
-    );
-    setRevisitDate(target.currentRoutine?.revisitDate || getDefaultRevisitDate());
-    setDoctorNotes(
-      target.currentRoutine?.doctorNotes ||
-        `Tuân thủ routine Sáng/Tối đúng hướng dẫn, chống nắng kỹ và tái khám đúng hẹn.`,
-    );
-    setSelectedProducts(
-      target.currentRoutine?.products?.length
-        ? target.currentRoutine.products.map((p, idx) => ({
-            id: p.id,
-            name: p.name,
-            brand: p.brand,
-            category: p.category,
-            imageUrl: p.imageUrl,
-            activeIngredients: p.activeIngredients,
-            stepTime: p.stepTime === 'morning' || p.stepTime === 'evening' ? p.stepTime : 'both',
-            stepNumber: p.stepNumber ?? idx + 1,
-            dosage: p.dosage,
-            usageGuide: p.usageGuide,
-          }))
-        : [DEFAULT_PRESET_ITEMS[0]],
-    );
+    if (target.currentRoutine) {
+      setRoutineTitle(target.currentRoutine.routineTitle || '');
+      setStartDate(target.currentRoutine.startDate || '');
+      setRevisitDate(target.currentRoutine.revisitDate || '');
+      setDoctorNotes(target.currentRoutine.doctorNotes || '');
+      setSelectedProducts(
+        target.currentRoutine.products?.length
+          ? target.currentRoutine.products.map((p, idx) => ({
+              id: p.id,
+              name: p.name,
+              brand: p.brand,
+              category: p.category,
+              imageUrl: p.imageUrl,
+              activeIngredients: p.activeIngredients,
+              stepTime: p.stepTime === 'morning' || p.stepTime === 'evening' ? p.stepTime : 'both',
+              stepNumber: p.stepNumber ?? idx + 1,
+              dosage: p.dosage,
+              usageGuide: p.usageGuide,
+            }))
+          : [],
+      );
+    } else {
+      setRoutineTitle('');
+      setStartDate('');
+      setRevisitDate('');
+      setDoctorNotes('');
+      setSelectedProducts([]);
+    }
+    setCustomName('');
+    setCustomBrand('');
+    setCustomActives('');
+    setCustomDosage('');
+    setCustomGuide('');
     setShowCustomProductForm(false);
+  }
+
+  async function openReassign(target: ClinicalCaseRecordItem) {
+    setReassignCase(target);
+    setSelectedColleagueId('');
+    setReassignReason('');
+    const res = await fetchPublicSpecialistsRemote(
+      target.regionId ? { region: target.regionId } : undefined,
+    );
+    if (res.ok && res.data?.ok && Array.isArray(res.data.specialists)) {
+      setColleagues(res.data.specialists.filter((d) => d.id !== target.assignedDoctorId));
+    } else {
+      setColleagues([]);
+    }
+  }
+
+  async function handleConfirmReassign() {
+    if (!reassignCase) return;
+    if (!selectedColleagueId) {
+      setToast('Vui lòng chọn bác sĩ nhận ca.');
+      return;
+    }
+    if (!reassignReason.trim()) {
+      setToast('Vui lòng nhập lý do chuyển ca.');
+      return;
+    }
+    setSaving(true);
+    const res = await reassignSpecialistCaseRemote({
+      caseId: reassignCase.id,
+      previousDoctorId: reassignCase.assignedDoctorId,
+      assignedDoctorId: selectedColleagueId,
+      reason: reassignReason.trim(),
+    });
+    setSaving(false);
+    if (!res.ok || !res.data?.ok) {
+      setToast(res.error || res.data?.error || 'Không thể chuyển ca bệnh.');
+      return;
+    }
+    setToast(`Đã chuyển ca ${reassignCase.caseCode} thành công!`);
+    setReassignCase(null);
+    setDetailCase(null);
+    await loadData();
   }
 
   function toggleCatalogProduct(item: RoutineProtocolProductPayload) {
     setSelectedProducts((prev) => {
       const exists = prev.some((p) => p.id === item.id || p.name === item.name);
       if (exists) {
-        return prev.length > 1 ? prev.filter((p) => p.id !== item.id && p.name !== item.name) : prev;
+        return prev.filter((p) => p.id !== item.id && p.name !== item.name);
       }
       return [...prev, { ...item, stepNumber: prev.length + 1 }];
     });
   }
 
   function addCustomProduct() {
-    if (!customName.trim()) return;
+    if (!customName.trim() || !customDosage.trim() || !customGuide.trim()) {
+      setToast('Vui lòng nhập đầy đủ tên sản phẩm, liều lượng và hướng dẫn sử dụng.');
+      return;
+    }
     const item: RoutineProtocolProductPayload = {
       id: `custom-${Date.now()}`,
       name: customName.trim(),
@@ -277,23 +330,38 @@ export function SpecialistPortal({ embedded = false }: { embedded?: boolean }) {
       activeIngredients: customActives.trim() || extractProductActives(undefined, customName).join(', '),
       stepTime: customTime,
       stepNumber: selectedProducts.length + 1,
-      dosage: customDosage.trim() || 'Vừa đủ',
-      usageGuide: customGuide.trim() || 'Theo hướng dẫn bác sĩ',
+      dosage: customDosage.trim(),
+      usageGuide: customGuide.trim(),
     };
     setSelectedProducts((prev) => [...prev, item]);
     setCustomName('');
     setCustomBrand('');
     setCustomActives('');
+    setCustomDosage('');
+    setCustomGuide('');
     setShowCustomProductForm(false);
   }
 
   async function handleSubmitPrescription() {
     if (!prescribeCase || isPendingDoctor) return;
+    if (!routineTitle.trim()) {
+      setToast('Vui lòng nhập tên phác đồ điều trị.');
+      return;
+    }
+    if (!startDate.trim() || !revisitDate.trim()) {
+      setToast('Vui lòng nhập ngày bắt đầu và ngày hẹn tái khám (YYYY-MM-DD).');
+      return;
+    }
+    if (selectedProducts.length === 0) {
+      setToast('Vui lòng chọn hoặc thêm ít nhất 1 sản phẩm vào phác đồ.');
+      return;
+    }
     setSaving(true);
     void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
     const res = await prescribeSpecialistCaseRemote({
       caseId: prescribeCase.id,
-      routineTitle: routineTitle.trim() || `Phác đồ ${selectedProducts.length} bước`,
+      routineTitle: routineTitle.trim(),
+      startDate: startDate.trim(),
       doctorNotes: doctorNotes.trim(),
       revisitDate: revisitDate.trim(),
       products: selectedProducts.map((p, idx) => ({ ...p, stepNumber: idx + 1 })),
@@ -708,6 +776,15 @@ export function SpecialistPortal({ embedded = false }: { embedded?: boolean }) {
           </ScrollView>
 
           <View className="mt-2 flex-row gap-2.5">
+            {detailCase && !isPendingDoctor && (
+              <Pressable
+                disabled={saving}
+                onPress={() => void openReassign(detailCase)}
+                className="flex-1 items-center justify-center rounded-[13px] border border-border/80 bg-surface-2 py-3 active:scale-[0.98]"
+              >
+                <Text className="text-[13px] font-semibold text-foreground">Chuyển bác sĩ</Text>
+              </Pressable>
+            )}
             {detailCase && detailCase.status !== 'completed' && !isPendingDoctor && (
               <Pressable
                 disabled={saving}
@@ -715,7 +792,7 @@ export function SpecialistPortal({ embedded = false }: { embedded?: boolean }) {
                 className="flex-1 flex-row items-center justify-center gap-1.5 rounded-[13px] border border-emerald-500/40 bg-emerald-500/15 py-3 active:scale-[0.98]"
               >
                 <Icon as={CheckCircle2} size={15} className="text-emerald-500" />
-                <Text className="text-[13px] font-semibold text-emerald-500">Hoàn tất liệu trình</Text>
+                <Text className="text-[13px] font-semibold text-emerald-500">Hoàn tất</Text>
               </Pressable>
             )}
             <Pressable
@@ -728,6 +805,88 @@ export function SpecialistPortal({ embedded = false }: { embedded?: boolean }) {
               className="flex-1 items-center justify-center rounded-[13px] bg-primary py-3 active:scale-[0.98] disabled:opacity-45"
             >
               <Text className="text-[13px] font-semibold text-primary-foreground">Kê phác đồ</Text>
+            </Pressable>
+          </View>
+        </BottomSheetFrame>
+      </Modal>
+
+      {/* Reassign / Transfer Case Modal */}
+      <Modal visible={reassignCase !== null} animationType="slide" transparent>
+        <BottomSheetFrame bottomInset={bottom} maxHeightClass="max-h-[82%]">
+          <View className="mb-3 flex-row items-center justify-between">
+            <View>
+              <Text className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-primary">
+                Chia lại / Chuyển bác sĩ · {reassignCase?.caseCode}
+              </Text>
+              <Text className="font-display text-[19px] font-normal text-foreground">
+                {reassignCase?.patientName}
+              </Text>
+            </View>
+            <Pressable
+              onPress={() => setReassignCase(null)}
+              className="size-8 items-center justify-center rounded-full bg-surface-2"
+            >
+              <Icon as={X} size={17} className="text-muted-foreground" />
+            </Pressable>
+          </View>
+
+          <ScrollView showsVerticalScrollIndicator={false} contentContainerClassName="gap-3 pb-3">
+            <View className="gap-2">
+              <Text className="text-[11.5px] font-semibold text-muted-foreground">
+                Chọn bác sĩ nhận ca trong khu vực *
+              </Text>
+              {colleagues.length === 0 ? (
+                <Text className="text-[12px] text-muted-foreground">
+                  Chưa có bác sĩ đồng nghiệp khả dụng trong cùng khu vực.
+                </Text>
+              ) : (
+                colleagues.map((doc) => {
+                  const active = selectedColleagueId === doc.id;
+                  return (
+                    <Pressable
+                      key={doc.id}
+                      onPress={() => setSelectedColleagueId(doc.id)}
+                      className={`rounded-[13px] border p-3 ${
+                        active ? 'border-primary bg-primary/10' : 'border-border/80 bg-surface-2'
+                      }`}
+                    >
+                      <Text className="text-[13px] font-semibold text-foreground">{doc.name}</Text>
+                      <Text className="text-[11.5px] text-muted-foreground">
+                        {doc.specialty} · {doc.clinicName}
+                      </Text>
+                    </Pressable>
+                  );
+                })
+              )}
+            </View>
+
+            <View className="gap-1.5">
+              <Text className="text-[11.5px] font-semibold text-muted-foreground">Lý do chuyển tuyến *</Text>
+              <TextInput
+                value={reassignReason}
+                onChangeText={setReassignReason}
+                multiline
+                numberOfLines={3}
+                placeholder="VD: Chuyển bác sĩ chuyên khoa Phục hồi da nhạy cảm..."
+                placeholderTextColor="#888"
+                className="min-h-[76px] rounded-[13px] border border-border/90 bg-background p-3 text-[13px] text-foreground"
+              />
+            </View>
+          </ScrollView>
+
+          <View className="mt-2 flex-row gap-2.5">
+            <Pressable
+              onPress={() => setReassignCase(null)}
+              className="flex-1 items-center justify-center rounded-[13px] border border-border/80 py-3"
+            >
+              <Text className="text-[13px] font-medium text-foreground">Hủy</Text>
+            </Pressable>
+            <Pressable
+              disabled={saving}
+              onPress={() => void handleConfirmReassign()}
+              className="flex-1 items-center justify-center rounded-[13px] bg-primary py-3 disabled:opacity-50"
+            >
+              <Text className="text-[13px] font-semibold text-primary-foreground">Xác nhận chuyển ca</Text>
             </Pressable>
           </View>
         </BottomSheetFrame>
@@ -759,24 +918,33 @@ export function SpecialistPortal({ embedded = false }: { embedded?: boolean }) {
               <TextInput
                 value={routineTitle}
                 onChangeText={setRoutineTitle}
+                placeholder="VD: Phác đồ phục hồi mụn viêm 4 tuần"
+                placeholderTextColor="#888"
+                accessibilityLabel="Tên phác đồ"
                 className={MODERN_INPUT}
               />
             </View>
 
             <View className="flex-row gap-2">
               <View className="flex-1 gap-1.5">
-                <Text className="text-[11px] font-semibold text-muted-foreground">Ngày bắt đầu</Text>
-                <View className="h-11 flex-row items-center gap-1.5 rounded-[13px] border border-border/80 bg-surface-2 px-3">
-                  <Icon as={Calendar} size={13} className="text-muted-foreground" />
-                  <Text className="text-[12.5px] text-foreground">{startDate}</Text>
-                </View>
+                <Text className="text-[11px] font-semibold text-muted-foreground">Ngày bắt đầu *</Text>
+                <TextInput
+                  value={startDate}
+                  onChangeText={setStartDate}
+                  placeholder="YYYY-MM-DD"
+                  placeholderTextColor="#888"
+                  accessibilityLabel="Ngày bắt đầu"
+                  className="h-11 rounded-[13px] border border-border/90 bg-background px-3 text-[12.5px] text-foreground"
+                />
               </View>
               <View className="flex-1 gap-1.5">
-                <Text className="text-[11px] font-semibold text-muted-foreground">Ngày tái khám</Text>
+                <Text className="text-[11px] font-semibold text-muted-foreground">Ngày tái khám *</Text>
                 <TextInput
                   value={revisitDate}
                   onChangeText={setRevisitDate}
                   placeholder="YYYY-MM-DD"
+                  placeholderTextColor="#888"
+                  accessibilityLabel="Ngày tái khám"
                   className="h-11 rounded-[13px] border border-border/90 bg-background px-3 text-[12.5px] text-foreground"
                 />
               </View>
